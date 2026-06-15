@@ -1,0 +1,27 @@
+{
+  "name": "@draft/api",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "migrate:local": "wrangler d1 migrations apply draft_conviction --local",
+    "migrate:remote": "wrangler d1 migrations apply draft_conviction --remote",
+    "seed:local": "wrangler d1 execute draft_conviction --local --file=./seed/big_board.sql",
+    "cron:local": "wrangler dev --test-scheduled",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@clerk/backend": "^1.21.0",
+    "@draft/shared": "*",
+    "hono": "^4.6.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20240909.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0",
+    "wrangler": "^3.80.0"
+  }
+}

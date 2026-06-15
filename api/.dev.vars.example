@@ -1,0 +1,9 @@
+# Copy to `.dev.vars` for local `wrangler dev`. Placeholder values are fine for local-only.
+# Real keys are a documented swap point — not required to boot the spine.
+
+# Clerk backend secret (networkless JWT verify). Local placeholder bypasses verification
+# when it starts with "placeholder" (see src/middleware/auth.ts).
+CLERK_SECRET_KEY=placeholder-clerk-secret
+
+# balldontlie.io API key — only needed once STATS_SOURCE="balldontlie".
+BALLDONTLIE_API_KEY=

@@ -1,0 +1,12 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["@cloudflare/workers-types"],
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "paths": {
+      "@draft/shared": ["../shared/src/index.ts"]
+    }
+  },
+  "include": ["src/**/*", "test/**/*"]
+}
