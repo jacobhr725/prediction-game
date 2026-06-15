@@ -19,11 +19,10 @@ import {
   H2,
   Label,
   Loading,
-  Pill,
   Screen,
 } from "@/components/ui";
 import { useApi, usePolledResource } from "@/api/useApi";
-import { colors, radius, spacing } from "@/theme";
+import { colors, font, radius, spacing } from "@/theme";
 
 function formatJoin(iso: string): string {
   const d = new Date(iso);
@@ -108,10 +107,9 @@ export default function PublicProfile() {
       {/* Header */}
       <View style={styles.header}>
         <H1>{user?.handle ?? id}</H1>
-        <View style={styles.pillRow}>
-          {user?.favorite_team ? <Pill text={user.favorite_team} /> : null}
-          {user?.location ? <Pill text={user.location} color={colors.accentSoft} /> : null}
-        </View>
+        <Body muted>
+          {[user?.favorite_team, user?.location].filter(Boolean).join(" · ") || "No team or location set."}
+        </Body>
         {user?.created_at ? <Label>Member since {formatJoin(user.created_at)}</Label> : null}
       </View>
 
@@ -156,7 +154,6 @@ export default function PublicProfile() {
 
 const styles = StyleSheet.create({
   header: { gap: spacing.sm },
-  pillRow: { flexDirection: "row", gap: spacing.sm, flexWrap: "wrap" },
   statsRow: { flexDirection: "row", gap: spacing.sm, marginTop: spacing.sm },
   statBox: {
     flex: 1,

@@ -1,15 +1,11 @@
-/**
- * Draft Board — the claim surface. Pick a tier, browse prospects, tap to commit.
- * One claim per tier, FOREVER: tiers the user has already claimed in render LOCKED.
- * The actual irreversible confirm lives on /claim/[playerId]; this screen only routes there.
- */
 import { useRouter } from "expo-router";
 import { useMemo, useState } from "react";
-import { Pressable, RefreshControl, ScrollView, StyleSheet, View } from "react-native";
+import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
 import type { Player, Tier } from "@draft/shared";
 import { useApi, usePolledResource } from "@/api/useApi";
-import { Body, Card, Divider, ErrorState, H1, Label, Loading, Pill } from "@/components/ui";
-import { colors, radius, spacing, tierLabel } from "@/theme";
+import { ClaimCarousel } from "@/components/claim/ClaimCarousel";
+import { Body, Button, Card, ErrorState, H1, Label, Loading, Screen } from "@/components/ui";
+import { colors, font, radius, spacing, tierLabel } from "@/theme";
 
 const TIERS: Tier[] = ["lottery", "first_round", "second_round"];
 
@@ -17,193 +13,144 @@ export default function BoardScreen() {
   const api = useApi();
   const router = useRouter();
   const [tier, setTier] = useState<Tier>("lottery");
+  const [selectedByTier, setSelectedByTier] = useState<Record<Tier, number>>({
+    lottery: 0,
+    first_round: 0,
+    second_round: 0,
+  });
 
-  const board = usePolledResource(() => api.getPlayers(tier), [tier], false);
   const me = usePolledResource(() => api.getMe(), [], false);
+  const lottery = usePolledResource(() => api.getPlayers("lottery"), [], false);
+  const firstRound = usePolledResource(() => api.getPlayers("first_round"), [], false);
+  const secondRound = usePolledResource(() => api.getPlayers("second_round"), [], false);
+
+  const playersByTier = {
+    lottery: lottery.data?.players ?? [],
+    first_round: firstRound.data?.players ?? [],
+    second_round: secondRound.data?.players ?? [],
+  } satisfies Record<Tier, Player[]>;
 
   const claimedTiers = useMemo(() => {
-    const set = new Set<Tier>();
-    for (const card of me.data?.cards ?? []) {
-      set.add(card.claim.slot_used);
-    }
-    return set;
+    return new Set((me.data?.cards ?? []).map((card) => card.claim.slot_used));
   }, [me.data]);
 
+  const activePlayers = playersByTier[tier];
+  const selectedPlayer = activePlayers[selectedByTier[tier] ?? 0] ?? null;
   const tierLocked = claimedTiers.has(tier);
-  const players = board.data?.players ?? [];
-
-  const refreshing = board.loading || me.loading;
-  const onRefresh = () => {
-    board.refresh();
-    me.refresh();
-  };
-
-  const openClaim = (p: Player) => {
-    const slot = p.draft_slot ?? "";
-    router.push(
-      `/claim/${p.id}?tier=${tier}&name=${encodeURIComponent(p.name)}&slot=${slot}&year=${p.draft_year}`,
-    );
-  };
 
   return (
-    <ScrollView
-      style={styles.screen}
-      contentContainerStyle={styles.pad}
-      showsVerticalScrollIndicator={false}
+    <Screen
+      scroll
       refreshControl={
         <RefreshControl
-          refreshing={refreshing}
-          onRefresh={onRefresh}
+          refreshing={me.loading || lottery.loading || firstRound.loading || secondRound.loading}
+          onRefresh={() => {
+            me.refresh();
+            lottery.refresh();
+            firstRound.refresh();
+            secondRound.refresh();
+          }}
           tintColor={colors.accent}
-          colors={[colors.accent]}
         />
       }
     >
-      <H1>Draft Board</H1>
-      <Body muted>One conviction call per tier. No take-backs.</Body>
+      <View style={styles.hero}>
+        <Text style={styles.eyebrow}>{claimedTiers.size}/3 claimed</Text>
+        <H1>Your Conviction Board</H1>
+        <Body muted>
+          Card-first rookie selection, one permanent claim per tier, with DC CERT reveals after
+          every lock.
+        </Body>
+      </View>
 
-      <Segmented value={tier} onChange={setTier} claimedTiers={claimedTiers} />
+      <View style={styles.segmentRow}>
+        {TIERS.map((item) => {
+          const active = item === tier;
+          const locked = claimedTiers.has(item);
+          return (
+            <Pressable
+              key={item}
+              onPress={() => setTier(item)}
+              style={[styles.segment, active && styles.segmentActive]}
+            >
+              <Text style={[styles.segmentText, active && styles.segmentTextActive]}>
+                {tierLabel[item]}
+              </Text>
+              <Text style={styles.segmentState}>{locked ? "Locked" : "Open"}</Text>
+            </Pressable>
+          );
+        })}
+      </View>
 
-      {tierLocked ? (
-        <Card style={styles.lockedBanner}>
-          <Label color={colors.warning}>Tier locked</Label>
-          <Body muted>
-            You already locked in your {tierLabel[tier] ?? tier} pick. It is permanent — view it in
-            your vault.
-          </Body>
-        </Card>
-      ) : null}
-
-      <Divider />
-
-      {board.error ? (
-        <ErrorState message={board.error} />
-      ) : board.loading && players.length === 0 ? (
+      {lottery.error || firstRound.error || secondRound.error ? (
+        <ErrorState message={lottery.error || firstRound.error || secondRound.error || "Could not load board."} />
+      ) : activePlayers.length === 0 ? (
         <Loading />
-      ) : players.length === 0 ? (
-        <View style={styles.empty}>
-          <Body muted>No prospects in this tier yet. Pull to refresh.</Body>
-        </View>
       ) : (
-        <View style={styles.list}>
-          {players.map((p) => (
-            <ProspectRow key={p.id} player={p} locked={tierLocked} onPress={() => openClaim(p)} />
-          ))}
-        </View>
+        <ClaimCarousel
+          players={activePlayers}
+          tier={tier}
+          locked={tierLocked}
+          selectedIndex={selectedByTier[tier] ?? 0}
+          onSelect={(index) => setSelectedByTier((current) => ({ ...current, [tier]: index }))}
+        />
       )}
-    </ScrollView>
-  );
-}
 
-function ProspectRow({
-  player,
-  locked,
-  onPress,
-}: {
-  player: Player;
-  locked: boolean;
-  onPress: () => void;
-}) {
-  const slotText = player.draft_slot != null ? `#${player.draft_slot}` : "—";
-  return (
-    <Pressable
-      onPress={locked ? undefined : onPress}
-      disabled={locked}
-      style={({ pressed }) => [styles.row, { opacity: locked ? 0.4 : pressed ? 0.8 : 1 }]}
-    >
-      <View style={styles.slotBadge}>
-        <Body>{slotText}</Body>
-      </View>
-      <View style={styles.rowMain}>
-        <Body>{player.name}</Body>
-        <Label>
-          {player.team ?? "FA"} · {player.draft_year}
-        </Label>
-      </View>
-      {locked ? (
-        <Pill text="LOCKED" color={colors.textFaint} />
-      ) : (
-        <Pill text="CLAIM ›" color={colors.accent} />
-      )}
-    </Pressable>
-  );
-}
+      <Card>
+        <Label>{tierLocked ? "Tier locked" : "Selected card"}</Label>
+        <Body muted>
+          {tierLocked
+            ? `Your ${tierLabel[tier]} slot is already sealed. Visit My Cards to inspect it.`
+            : selectedPlayer
+              ? `You’re lined up to lock ${selectedPlayer.name} for your ${tierLabel[tier]} slot.`
+              : "Choose a player to continue."}
+        </Body>
+      </Card>
 
-function Segmented({
-  value,
-  onChange,
-  claimedTiers,
-}: {
-  value: Tier;
-  onChange: (t: Tier) => void;
-  claimedTiers: Set<Tier>;
-}) {
-  return (
-    <View style={styles.segment}>
-      {TIERS.map((t) => {
-        const active = t === value;
-        const claimed = claimedTiers.has(t);
-        return (
-          <Pressable
-            key={t}
-            onPress={() => onChange(t)}
-            style={[styles.segItem, active && styles.segItemActive]}
-          >
-            <Body muted={!active}>{tierLabel[t] ?? t}</Body>
-            {claimed ? <View style={styles.segDot} /> : null}
-          </Pressable>
-        );
-      })}
-    </View>
+      <View style={styles.actions}>
+        <Button
+          title={tierLocked ? "View Certified Card" : selectedPlayer ? `Lock ${selectedPlayer.name}` : "Lock Claim"}
+          onPress={() => {
+            if (tierLocked) {
+              router.push("/(tabs)/cards");
+              return;
+            }
+            if (!selectedPlayer) return;
+            router.push({
+              pathname: "/claim/[playerId]",
+              params: {
+                playerId: selectedPlayer.id,
+                tier,
+                name: selectedPlayer.name,
+                slot: selectedPlayer.draft_slot != null ? String(selectedPlayer.draft_slot) : "",
+                year: String(selectedPlayer.draft_year),
+                team: selectedPlayer.team ?? "",
+              },
+            });
+          }}
+          disabled={!selectedPlayer}
+        />
+      </View>
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.bg },
-  pad: { padding: spacing.lg, gap: spacing.md },
+  hero: { gap: spacing.sm },
+  eyebrow: { ...font.micro, color: colors.textFaint, letterSpacing: 1.1, textTransform: "uppercase" },
+  segmentRow: { flexDirection: "row", gap: spacing.sm },
   segment: {
-    flexDirection: "row",
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: radius.md,
-    padding: spacing.xs,
-    gap: spacing.xs,
-  },
-  segItem: {
     flex: 1,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: spacing.xs,
-    paddingVertical: spacing.sm + 2,
-    borderRadius: radius.sm,
-  },
-  segItemActive: { backgroundColor: colors.surfaceAlt },
-  segDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: colors.warning },
-  lockedBanner: { borderColor: colors.warning },
-  list: { gap: spacing.sm },
-  row: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: spacing.md,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
     borderRadius: radius.md,
-    padding: spacing.md,
-  },
-  slotBadge: {
-    minWidth: 44,
-    height: 44,
-    paddingHorizontal: spacing.xs,
-    borderRadius: radius.sm,
-    backgroundColor: colors.bgElevated,
     borderWidth: 1,
     borderColor: colors.border,
-    alignItems: "center",
-    justifyContent: "center",
+    backgroundColor: colors.paperPure,
+    padding: spacing.md,
+    gap: 2,
   },
-  rowMain: { flex: 1, gap: 2 },
-  empty: { paddingVertical: spacing.xl, alignItems: "center" },
+  segmentActive: { backgroundColor: colors.softGreen, borderColor: colors.marketGreenLine },
+  segmentText: { ...font.label, color: colors.textMuted, textTransform: "none" },
+  segmentTextActive: { color: colors.marketGreenDark },
+  segmentState: { ...font.micro, color: colors.textFaint },
+  actions: { gap: spacing.sm, paddingBottom: spacing.xl },
 });

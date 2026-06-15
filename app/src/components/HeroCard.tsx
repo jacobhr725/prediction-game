@@ -1,167 +1,256 @@
-/**
- * THE HERO CARD — the visible product. A collectible "slab" rendering one CardView.
- *
- * RAW vs GRADED must read instantly from across a room:
- *   • RAW    → muted holo, "UNGRADED" plate, grade slot shows a pending shimmer. Most cards
- *              live RAW until games start in October. Cert + immutable timestamp already shown.
- *   • GRADED → band-colored glow, the grade is the focal point (huge), band label, slab seal.
- *
- * Interaction: subtle parallax tilt while pressed (gyro-free, pointer-driven) for the
- * "holding a slab" feel. Pure RN Animated — no extra deps. Grades are never computed here;
- * the card only renders server-provided grade state (guardrail).
- */
 import { useRef } from "react";
 import { Animated, Pressable, StyleSheet, Text, View } from "react-native";
 import type { CardView } from "@draft/shared";
 import { bandColors, bandLabel, colors, font, radius, spacing, tierLabel } from "../theme";
 
 function formatStamp(iso: string): string {
-  const d = new Date(iso);
-  return d.toLocaleString(undefined, {
-    year: "numeric",
+  const date = new Date(iso);
+  return date.toLocaleString(undefined, {
     month: "short",
     day: "numeric",
+    year: "numeric",
     hour: "2-digit",
     minute: "2-digit",
   });
 }
 
 export function HeroCard({ card, onPress }: { card: CardView; onPress?: () => void }) {
-  const { claim, player, grade } = card;
-  const graded = grade.state === "graded" && grade.grade != null;
-  const band = graded && grade.band ? grade.band : null;
-  const glow = band ? bandColors[band] : colors.raw;
-
   const tilt = useRef(new Animated.ValueXY({ x: 0, y: 0 })).current;
   const press = useRef(new Animated.Value(0)).current;
 
-  const onIn = (e: { nativeEvent: { locationX: number; locationY: number } }) => {
-    const { locationX, locationY } = e.nativeEvent;
-    Animated.spring(tilt, {
-      toValue: { x: (locationX / CARD_W - 0.5) * 12, y: -(locationY / CARD_H - 0.5) * 12 },
-      useNativeDriver: true,
-      friction: 7,
-    }).start();
-    Animated.spring(press, { toValue: 1, useNativeDriver: true, friction: 7 }).start();
+  const graded = card.grade.state === "graded" && card.grade.grade != null;
+  const accent = graded && card.grade.band ? bandColors[card.grade.band] : colors.marketGreen;
+
+  const onIn = () => {
+    Animated.parallel([
+      Animated.spring(press, { toValue: 1, useNativeDriver: true }),
+      Animated.spring(tilt, { toValue: { x: 6, y: -6 }, useNativeDriver: true }),
+    ]).start();
   };
+
   const onOut = () => {
-    Animated.spring(tilt, { toValue: { x: 0, y: 0 }, useNativeDriver: true, friction: 7 }).start();
-    Animated.spring(press, { toValue: 0, useNativeDriver: true, friction: 7 }).start();
+    Animated.parallel([
+      Animated.spring(press, { toValue: 0, useNativeDriver: true }),
+      Animated.spring(tilt, { toValue: { x: 0, y: 0 }, useNativeDriver: true }),
+    ]).start();
   };
 
   const rotateY = tilt.x.interpolate({ inputRange: [-12, 12], outputRange: ["-12deg", "12deg"] });
   const rotateX = tilt.y.interpolate({ inputRange: [-12, 12], outputRange: ["-12deg", "12deg"] });
-  const scale = press.interpolate({ inputRange: [0, 1], outputRange: [1, 1.03] });
+  const scale = press.interpolate({ inputRange: [0, 1], outputRange: [1, 1.02] });
 
   return (
     <Pressable onPress={onPress} onPressIn={onIn} onPressOut={onOut}>
       <Animated.View
         style={[
-          styles.card,
+          styles.slab,
           {
-            borderColor: glow,
-            shadowColor: glow,
             transform: [{ perspective: 900 }, { rotateX }, { rotateY }, { scale }],
           },
         ]}
       >
-        {/* holo sheen */}
-        <View style={[styles.sheen, { backgroundColor: glow, opacity: graded ? 0.16 : 0.06 }]} />
-
-        {/* top plate: tier + state */}
-        <View style={styles.topRow}>
-          <View style={[styles.statePlate, { borderColor: glow }]}>
-            <Text style={[styles.stateText, { color: glow }]}>
-              {graded ? "GRADED" : "UNGRADED"}
-            </Text>
-          </View>
-          <Text style={styles.tier}>{tierLabel[claim.slot_used] ?? claim.slot_used}</Text>
-        </View>
-
-        {/* focal area */}
-        <View style={styles.focal}>
-          {graded ? (
-            <>
-              <Text style={[styles.grade, { color: glow, textShadowColor: glow }]}>
-                {grade.grade!.toFixed(1)}
+        <View style={styles.shadow} />
+        <View style={styles.reflection} />
+        <View style={styles.shell}>
+          <View style={styles.label}>
+            <View style={styles.labelInner}>
+              <Text style={styles.labelTop}>2026 DRAFT CONVICTION</Text>
+              <Text style={styles.labelName} numberOfLines={1}>
+                {card.player.name} {card.player.team ? `— ${card.player.team}` : ""}
               </Text>
-              {band && (
-                <View style={[styles.bandPlate, { backgroundColor: glow }]}>
-                  <Text style={styles.bandText}>{bandLabel[band]}</Text>
-                </View>
-              )}
-            </>
-          ) : (
-            <View style={styles.rawSlot}>
-              <Text style={styles.rawDash}>—.—</Text>
-              <Text style={styles.rawHint}>
-                {grade.games_played > 0
-                  ? `${grade.games_played} GP · awaiting qualifying games`
-                  : "Locks in once games are played"}
+              <View style={styles.labelBottom}>
+                <Text style={styles.labelMeta}>
+                  {graded && card.grade.grade != null
+                    ? `${bandLabel[card.grade.band!]} ${card.grade.grade.toFixed(1)}`
+                    : "RAW"}
+                </Text>
+                <Text style={styles.labelMeta}>DC CERT</Text>
+              </View>
+            </View>
+          </View>
+
+          <View style={styles.card}>
+            <View style={styles.cardHeader}>
+              <Text style={styles.headerLeft}>2026 ROOKIE CLAIM</Text>
+              <Text style={[styles.headerRight, { color: accent }]}>
+                {graded ? `${bandLabel[card.grade.band!]} ${card.grade.grade!.toFixed(1)}` : "RAW"}
               </Text>
             </View>
-          )}
-        </View>
 
-        {/* player */}
-        <Text style={styles.name} numberOfLines={1}>
-          {player.name}
-        </Text>
-        <Text style={styles.meta}>
-          {player.draft_slot ? `Proj. #${player.draft_slot}` : "Undrafted"} · {player.draft_year}
-        </Text>
+            <Text style={styles.name}>{card.player.name}</Text>
+            <Text style={styles.meta}>
+              {card.player.team ?? "Team TBD"} ·{" "}
+              {card.player.draft_slot ? `#${card.player.draft_slot}` : "Slot TBD"} ·{" "}
+              {tierLabel[card.claim.slot_used]}
+            </Text>
 
-        {/* seal: cert + immutable timestamp */}
-        <View style={styles.seal}>
-          <Text style={styles.cert}>{claim.cert_number}</Text>
-          <Text style={styles.stamp}>LOCKED {formatStamp(claim.claimed_at)}</Text>
+            <View style={styles.heroArea}>
+              <View style={styles.photoMatte} />
+              <View style={[styles.holo, { opacity: graded ? 0.22 : 0.12 }]} />
+              <View style={styles.photoCard}>
+                <View style={styles.photoFigure} />
+                <View style={styles.photoShadow} />
+              </View>
+              <View style={styles.gradePlate}>
+                <Text style={styles.gradeState}>
+                  {graded ? `Grade ${card.grade.grade!.toFixed(1)}` : "PENDING"}
+                </Text>
+                <Text style={styles.subcopy}>
+                  {graded
+                    ? `${card.grade.grade_version} · ${card.grade.games_played} games played`
+                    : "Grades unlock after qualifying NBA games"}
+                </Text>
+              </View>
+            </View>
+
+            <View style={styles.scoreArea}>
+              <Text style={styles.scoreTitle}>CONVICTION SCORE</Text>
+              <Text style={styles.scoreCopy}>Locked before the league knew.</Text>
+            </View>
+
+            <View style={styles.footer}>
+              <Text style={styles.cert}>CERT {card.claim.cert_number}</Text>
+              <Text style={styles.cert}>{formatStamp(card.claim.claimed_at)}</Text>
+            </View>
+          </View>
         </View>
       </Animated.View>
     </Pressable>
   );
 }
 
-const CARD_W = 300;
-const CARD_H = 420;
-
 const styles = StyleSheet.create({
-  card: {
-    width: CARD_W,
-    height: CARD_H,
-    borderRadius: radius.lg,
-    borderWidth: 2,
-    backgroundColor: colors.bgElevated,
-    padding: spacing.lg,
+  slab: {
+    width: 312,
+    height: 520,
+    borderRadius: 30,
+    backgroundColor: "rgba(255,255,255,0.62)",
+    borderWidth: 1,
+    borderColor: "rgba(17,24,39,0.12)",
     overflow: "hidden",
-    shadowOpacity: 0.5,
-    shadowRadius: 20,
-    shadowOffset: { width: 0, height: 8 },
-    elevation: 10,
-    alignSelf: "center",
   },
-  sheen: { position: "absolute", top: -120, left: -60, right: -60, height: 260, transform: [{ rotate: "-18deg" }] },
-  topRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
-  statePlate: { borderWidth: 1, borderRadius: radius.pill, paddingHorizontal: 10, paddingVertical: 3 },
-  stateText: { ...font.mono, fontSize: 10 },
-  tier: { ...font.mono, color: colors.textMuted, fontSize: 10 },
-  focal: { flex: 1, alignItems: "center", justifyContent: "center", gap: spacing.sm },
-  grade: { fontSize: 110, fontWeight: "900", letterSpacing: -4, textShadowRadius: 24, textShadowOffset: { width: 0, height: 0 } },
-  bandPlate: { borderRadius: radius.sm, paddingHorizontal: spacing.md, paddingVertical: 4 },
-  bandText: { color: "#0B0B12", fontWeight: "900", letterSpacing: 2, fontSize: 14 },
-  rawSlot: { alignItems: "center", gap: spacing.sm },
-  rawDash: { fontSize: 72, fontWeight: "900", color: colors.raw, letterSpacing: -2 },
-  rawHint: { ...font.label, color: colors.textFaint, textAlign: "center", textTransform: "none" },
-  name: { ...font.title, color: colors.text, marginTop: spacing.sm },
-  meta: { ...font.body, color: colors.textMuted },
-  seal: {
-    marginTop: spacing.md,
-    borderTopWidth: 1,
-    borderTopColor: colors.border,
-    paddingTop: spacing.sm,
-    flexDirection: "row",
+  shadow: {
+    position: "absolute",
+    bottom: 26,
+    left: 44,
+    right: 44,
+    height: 36,
+    borderRadius: radius.pill,
+    backgroundColor: "rgba(17,24,39,0.14)",
+  },
+  reflection: {
+    position: "absolute",
+    bottom: 4,
+    left: 54,
+    right: 54,
+    height: 54,
+    borderRadius: radius.pill,
+    backgroundColor: "rgba(255,255,255,0.48)",
+  },
+  shell: { flex: 1, padding: spacing.md, gap: spacing.md },
+  label: {
+    height: 86,
+    borderRadius: 18,
+    backgroundColor: "#FBFAF7",
+  },
+  labelInner: {
+    flex: 1,
+    borderRadius: 14,
+    borderWidth: 1.5,
+    borderColor: "rgba(17,24,39,0.22)",
+    backgroundColor: colors.paperPure,
+    padding: spacing.md,
     justifyContent: "space-between",
-    alignItems: "center",
   },
-  cert: { ...font.mono, color: colors.accentSoft, fontSize: 11 },
-  stamp: { ...font.mono, color: colors.textFaint, fontSize: 9 },
+  labelTop: { ...font.micro, color: colors.textFaint },
+  labelName: { ...font.label, color: colors.text, textTransform: "none" },
+  labelBottom: { flexDirection: "row", justifyContent: "space-between" },
+  labelMeta: { ...font.micro, color: colors.textMuted },
+  card: {
+    flex: 1,
+    borderRadius: 24,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.paperPure,
+    padding: spacing.lg,
+    gap: spacing.md,
+  },
+  cardHeader: { flexDirection: "row", justifyContent: "space-between" },
+  headerLeft: { ...font.micro, color: colors.textFaint },
+  headerRight: { ...font.micro },
+  name: { ...font.title, color: colors.text },
+  meta: { ...font.body, color: colors.textMuted },
+  heroArea: {
+    flex: 1,
+    borderRadius: 22,
+    backgroundColor: "#EDE7DA",
+    overflow: "hidden",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  photoMatte: {
+    position: "absolute",
+    top: 16,
+    right: 16,
+    bottom: 16,
+    left: 16,
+    borderRadius: 18,
+    backgroundColor: "#DDD6C7",
+  },
+  holo: {
+    position: "absolute",
+    width: 220,
+    height: 220,
+    borderRadius: 999,
+    backgroundColor: "#F3EFE5",
+  },
+  photoCard: {
+    width: 176,
+    height: 220,
+    borderRadius: 22,
+    backgroundColor: "#F8F5EC",
+    borderWidth: 1,
+    borderColor: "rgba(17,24,39,0.08)",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  photoFigure: {
+    width: 126,
+    height: 168,
+    borderRadius: 64,
+    backgroundColor: "rgba(17,24,39,0.10)",
+  },
+  photoShadow: {
+    position: "absolute",
+    bottom: 18,
+    width: 118,
+    height: 12,
+    borderRadius: radius.pill,
+    backgroundColor: "rgba(17,24,39,0.12)",
+  },
+  gradePlate: {
+    position: "absolute",
+    bottom: 18,
+    left: 18,
+    right: 18,
+    borderRadius: 16,
+    backgroundColor: "rgba(255,255,255,0.90)",
+    borderWidth: 1,
+    borderColor: "rgba(17,24,39,0.08)",
+    padding: spacing.md,
+    gap: 2,
+  },
+  gradeState: { fontSize: 24, fontWeight: "800", color: colors.text, letterSpacing: -0.8 },
+  subcopy: { ...font.label, color: colors.textMuted, textTransform: "none" },
+  scoreArea: {
+    borderTopWidth: 1,
+    borderBottomWidth: 1,
+    borderColor: colors.border,
+    paddingVertical: spacing.md,
+    gap: 2,
+  },
+  scoreTitle: { ...font.label, color: colors.textFaint },
+  scoreCopy: { ...font.body, color: colors.text },
+  footer: { flexDirection: "row", justifyContent: "space-between" },
+  cert: { ...font.mono, color: colors.textMuted, fontSize: 10 },
 });

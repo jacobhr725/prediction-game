@@ -17,11 +17,10 @@ import {
   H2,
   Label,
   Loading,
-  Pill,
   Screen,
 } from "@/components/ui";
 import { useApi, usePolledResource } from "@/api/useApi";
-import { bandColors, bandLabel, colors, spacing } from "@/theme";
+import { bandColors, bandLabel, colors, font, spacing } from "@/theme";
 
 function formatStamp(iso: string | null): string {
   if (!iso) return "—";
@@ -104,7 +103,7 @@ export default function PlayerDetailScreen() {
       <Card style={{ borderColor: glow, alignItems: "center", gap: spacing.sm }}>
         {graded ? (
           <>
-            <Pill text={band ? bandLabel[band] : "GRADED"} color={glow} />
+            <Text style={[styles.eyebrow, { color: glow }]}>{band ? bandLabel[band] : "Graded"}</Text>
             <Text style={[styles.gradeText, { color: glow, textShadowColor: glow }]}>
               {grade.grade!.toFixed(1)}
             </Text>
@@ -112,7 +111,7 @@ export default function PlayerDetailScreen() {
           </>
         ) : (
           <>
-            <Pill text="RAW · UNGRADED" color={colors.raw} />
+            <Text style={styles.eyebrow}>Raw · Ungraded</Text>
             <View style={styles.rawWrap}>
               <H2>{grade.games_played} games played</H2>
               <Body muted>
@@ -170,6 +169,7 @@ export default function PlayerDetailScreen() {
 
 const styles = StyleSheet.create({
   retry: { marginTop: spacing.md },
+  eyebrow: { ...font.micro, color: colors.textFaint, textTransform: "uppercase", letterSpacing: 1.1 },
   rawWrap: { alignItems: "center", gap: spacing.sm, paddingVertical: spacing.md },
   kv: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   gradeText: {

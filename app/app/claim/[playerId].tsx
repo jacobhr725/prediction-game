@@ -1,29 +1,20 @@
-/**
- * LOCK IT IN — the irreversible confirm. This is the most dangerous screen in the app.
- * A claim is PERMANENT: it can never be changed, deleted, or traded. Misses stay on your
- * record forever. There are no coins, no packs, no take-backs.
- *
- * We render from query params passed by the board (no extra round-trip), but always send
- * slot_used = tier to postClaim. already_existed is handled gracefully (you already claimed
- * in this tier). Errors render inline.
- */
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { useState } from "react";
-import { Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { useMemo, useState } from "react";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import type { Tier } from "@draft/shared";
 import { useApi } from "@/api/useApi";
-import { Body, Button, Card, Divider, H1, H2, Label, Pill } from "@/components/ui";
-import { colors, radius, spacing, tierLabel } from "@/theme";
+import { Button, Body, Card, H1, Label } from "@/components/ui";
+import { setRevealCard } from "@/reveal/revealStore";
+import { colors, font, radius, spacing, tierLabel } from "@/theme";
 
 const TIERS: Tier[] = ["lottery", "first_round", "second_round"];
 
-function asString(v: string | string[] | undefined): string {
-  if (Array.isArray(v)) return v[0] ?? "";
-  return v ?? "";
+function asString(value: string | string[] | undefined): string {
+  return Array.isArray(value) ? value[0] ?? "" : value ?? "";
 }
 
-function isTier(v: string): v is Tier {
-  return (TIERS as string[]).includes(v);
+function isTier(value: string): value is Tier {
+  return (TIERS as string[]).includes(value);
 }
 
 export default function ClaimScreen() {
@@ -35,156 +26,122 @@ export default function ClaimScreen() {
     name?: string | string[];
     slot?: string | string[];
     year?: string | string[];
+    team?: string | string[];
   }>();
 
   const playerId = asString(params.playerId);
   const tierParam = asString(params.tier);
+  const tier = isTier(tierParam) ? tierParam : null;
   const name = asString(params.name) || "this prospect";
   const slot = asString(params.slot);
   const year = asString(params.year);
+  const team = asString(params.team) || "Team TBD";
 
   const [understood, setUnderstood] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [alreadyClaimed, setAlreadyClaimed] = useState(false);
 
-  const tier: Tier | null = isTier(tierParam) ? tierParam : null;
-  const canSubmit = understood && !submitting && tier != null && playerId.length > 0;
+  const canSubmit = useMemo(
+    () => understood && !submitting && tier != null && playerId.length > 0,
+    [playerId.length, submitting, tier, understood],
+  );
 
-  const onLockIn = async () => {
-    if (tier == null || playerId.length === 0) {
-      setError("Missing prospect or tier. Go back to the board and try again.");
-      return;
-    }
+  const onLock = async () => {
+    if (!canSubmit || tier == null) return;
     setSubmitting(true);
     setError(null);
     try {
-      const res = await api.postClaim({ player_id: playerId, slot_used: tier });
-      if (res.already_existed) {
-        // Idempotent replay: a claim for this tier already exists. Surface it, don't pretend.
-        setAlreadyClaimed(true);
+      const response = await api.postClaim({ player_id: playerId, slot_used: tier });
+      if (response.already_existed) {
+        setError(`You already locked your ${tierLabel[tier]} claim.`);
         setSubmitting(false);
         return;
       }
-      router.replace("/(tabs)/cards");
-    } catch (e) {
-      setError((e as Error).message || "Could not lock in your pick. Try again.");
+      setRevealCard(response.card);
+      router.replace("/reveal?from=board&next=vault");
+    } catch (err) {
+      setError((err as Error).message || "Could not lock this claim.");
       setSubmitting(false);
     }
   };
 
   return (
-    <ScrollView
-      style={styles.screen}
-      contentContainerStyle={styles.pad}
-      showsVerticalScrollIndicator={false}
-    >
-      <Pill text={tier ? (tierLabel[tier] ?? tier).toUpperCase() : "UNKNOWN TIER"} color={colors.accent} />
-      <H1>Lock it in?</H1>
+    <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
+      <Text style={styles.eyebrow}>{tier ? tierLabel[tier] : "Claim"}</Text>
+      <H1>Lock this claim?</H1>
+      <Body muted>
+        You are about to permanently claim {name} for your {tier ? tierLabel[tier] : "selected"} slot.
+      </Body>
 
-      {/* The prospect being committed to. */}
-      <Card style={styles.prospectCard}>
-        <Label color={colors.textMuted}>Your pick</Label>
-        <H2>{name}</H2>
-        <Body muted>
-          {slot ? `Projected #${slot}` : "Slot TBD"}
-          {year ? ` · ${year}` : ""}
+      <Card style={styles.playerCard}>
+        <Label>Your pick</Label>
+        <Text style={styles.playerName}>{name}</Text>
+        <Text style={styles.playerMeta}>
+          {team} · {slot ? `Projected #${slot}` : "Slot TBD"} {year ? `· ${year}` : ""}
+        </Text>
+      </Card>
+
+      <Card style={styles.warningCard}>
+        <Text style={styles.warningEyebrow}>Permanent</Text>
+        <Body>
+          This timestamp and cert number are immutable. No edits, no retries, and no switching
+          players later.
         </Body>
       </Card>
 
-      {/* The viscerally permanent warning block. */}
-      <Card style={styles.warnCard}>
-        <Label color={colors.danger}>This is permanent</Label>
-        <Body>
-          Once you lock this in, it can NEVER be changed, deleted, or traded. There are no coins,
-          no packs, and no take-backs.
-        </Body>
-        <Divider />
-        <Body>
-          If this pick misses, the miss stays on your record forever. You get one claim in the{" "}
-          {tier ? tierLabel[tier] ?? tier : "this"} tier — this is it.
-        </Body>
-      </Card>
+      <Pressable style={styles.checkboxRow} onPress={() => setUnderstood((value) => !value)}>
+        <View style={[styles.checkbox, understood && styles.checkboxOn]}>
+          {understood ? <Text style={styles.check}>✓</Text> : null}
+        </View>
+        <Body>I understand this is a permanent claim.</Body>
+      </Pressable>
 
-      {alreadyClaimed ? (
-        <Card style={styles.warnCard}>
-          <Label color={colors.warning}>Already claimed</Label>
-          <Body muted>
-            You have already locked in a pick in this tier. It is permanent and lives in your
-            vault.
-          </Body>
-          <View style={styles.spacer} />
-          <Button title="GO TO VAULT" onPress={() => router.replace("/(tabs)/cards")} />
-        </Card>
-      ) : (
-        <>
-          {/* Explicit confirmation gesture — required before LOCK IT IN enables. */}
-          <Pressable
-            onPress={() => setUnderstood((v) => !v)}
-            disabled={submitting}
-            style={({ pressed }) => [styles.consent, { opacity: pressed ? 0.85 : 1 }]}
-          >
-            <View style={[styles.checkbox, understood && styles.checkboxOn]}>
-              {understood ? <Body>✓</Body> : null}
-            </View>
-            <Body>I understand this pick is permanent and can never be undone.</Body>
-          </Pressable>
+      {error ? <Text style={styles.error}>{error}</Text> : null}
 
-          {error ? (
-            <Card style={styles.errorCard}>
-              <Label color={colors.danger}>Couldn’t lock in</Label>
-              <Body muted>{error}</Body>
-            </Card>
-          ) : null}
-
-          <View style={styles.actions}>
-            <Button
-              title="LOCK IT IN — FOREVER"
-              variant="danger"
-              onPress={onLockIn}
-              disabled={!canSubmit}
-              loading={submitting}
-            />
-            <Button
-              title="Cancel"
-              variant="ghost"
-              onPress={() => router.back()}
-              disabled={submitting}
-            />
-          </View>
-        </>
-      )}
+      <View style={styles.actions}>
+        <Button
+          title={submitting ? "Confirming Permanent Claim" : "Confirm Permanent Claim"}
+          onPress={onLock}
+          disabled={!canSubmit}
+          loading={submitting}
+        />
+        <Button title="Keep Browsing" onPress={() => router.back()} variant="secondary" />
+      </View>
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.bg },
-  pad: { padding: spacing.lg, gap: spacing.md },
-  prospectCard: { borderColor: colors.accent },
-  warnCard: { borderColor: colors.danger, backgroundColor: colors.bgElevated },
-  errorCard: { borderColor: colors.danger },
-  consent: {
+  content: { padding: spacing.lg, gap: spacing.md },
+  eyebrow: { ...font.micro, color: colors.textFaint, letterSpacing: 1.1, textTransform: "uppercase" },
+  playerCard: { backgroundColor: colors.paperPure },
+  playerName: { ...font.title, color: colors.text },
+  playerMeta: { ...font.body, color: colors.textMuted },
+  warningCard: { backgroundColor: colors.softRed, borderColor: colors.marketRedLine },
+  warningEyebrow: { ...font.micro, color: colors.marketRedDark, textTransform: "uppercase", letterSpacing: 1.1 },
+  checkboxRow: {
     flexDirection: "row",
     alignItems: "center",
     gap: spacing.md,
-    backgroundColor: colors.surface,
+    padding: spacing.md,
+    borderRadius: radius.md,
     borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: radius.md,
-    padding: spacing.md,
+    backgroundColor: colors.paperPure,
   },
   checkbox: {
-    width: 28,
-    height: 28,
-    borderRadius: radius.sm,
-    borderWidth: 2,
+    width: 30,
+    height: 30,
+    borderRadius: 9,
+    borderWidth: 1.5,
     borderColor: colors.border,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: colors.bg,
+    backgroundColor: colors.surfaceAlt,
   },
-  checkboxOn: { borderColor: colors.danger, backgroundColor: colors.surfaceAlt },
+  checkboxOn: { borderColor: colors.marketRedLine, backgroundColor: colors.softRed },
+  check: { color: colors.marketRedDark, fontWeight: "800" },
   actions: { gap: spacing.sm },
-  spacer: { height: spacing.xs },
+  error: { ...font.body, color: colors.danger, textAlign: "center" },
 });

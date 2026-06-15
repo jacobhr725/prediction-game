@@ -10,7 +10,7 @@ import { useCallback } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { useRouter } from "expo-router";
 import { useSignIn } from "@/auth/provider";
-import { Screen, H1, Body, Button, Pill } from "@/components/ui";
+import { Screen, H1, Body, Button } from "@/components/ui";
 import { colors, font, radius, spacing } from "@/theme";
 
 // Toggle when real Clerk keys are wired. While false, the dev path is always used.
@@ -34,7 +34,7 @@ export default function SignIn() {
       <View style={styles.root}>
         {/* Vault mark / hero stack */}
         <View style={styles.hero}>
-          <Pill text="ROOKIE DRAFT · CONVICTION ENGINE" />
+          <Text style={styles.eyebrow}>Rookie Draft · Conviction Engine</Text>
 
           <View style={styles.slab}>
             <View style={styles.slabSheen} />
@@ -85,6 +85,7 @@ function Point({ label, text }: { label: string; text: string }) {
 const styles = StyleSheet.create({
   root: { flex: 1, justifyContent: "space-between", gap: spacing.lg },
   hero: { gap: spacing.md },
+  eyebrow: { ...font.micro, color: colors.textFaint, letterSpacing: 1.1, textTransform: "uppercase" },
   slab: {
     backgroundColor: colors.bgElevated,
     borderRadius: radius.lg,

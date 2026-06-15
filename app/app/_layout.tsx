@@ -15,7 +15,7 @@ export default function RootLayout() {
     <AuthGate>
       <SafeAreaProvider>
         <View style={{ flex: 1, backgroundColor: colors.bg }}>
-          <StatusBar style="light" />
+          <StatusBar style="dark" />
           <Slot />
         </View>
       </SafeAreaProvider>

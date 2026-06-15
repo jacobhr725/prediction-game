@@ -1,16 +1,22 @@
-/**
- * Entry gate. Routes by auth state, and for signed-in users without a handle, sends them
- * through onboarding first. Everything below lives in (tabs) or (auth).
- */
-import { useAuth } from "../src/auth/provider";
 import { Redirect } from "expo-router";
 import { Loading } from "../src/components/ui";
+import { useApi, usePolledResource } from "../src/api/useApi";
+import { USE_REAL_CLERK, useAuth } from "../src/auth/provider";
 
 export default function Index() {
   const { isLoaded, isSignedIn } = useAuth();
-  if (!isLoaded) return <Loading />;
-  // Local placeholder mode: there is no real session, but the API accepts the dev identity,
-  // so we proceed into the app. With real Clerk keys this redirects to (auth) when signed out.
-  if (!isSignedIn) return <Redirect href="/(auth)/sign-in" />;
+  const api = useApi();
+  const me = usePolledResource(() => api.getMe(), [], false);
+
+  if (!isLoaded || me.loading) return <Loading />;
+  if (USE_REAL_CLERK && !isSignedIn) return <Redirect href="/(auth)/sign-in" />;
+
+  const handleReady = !!me.data?.user.handle;
+  const claimsReady = (me.data?.cards?.length ?? 0) >= 3;
+
+  if (!handleReady || !claimsReady) {
+    return <Redirect href="/onboarding" />;
+  }
+
   return <Redirect href="/(tabs)/board" />;
 }

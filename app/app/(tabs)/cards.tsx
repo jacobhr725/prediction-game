@@ -1,17 +1,12 @@
-/**
- * MY CARDS — the user's vault. Composes the HeroCard slab for every call the user has
- * locked. Polls /me every 60s so a RAW slab flips to GRADED in place once games are
- * played (the "watch it get graded" loop). Tapping a slab opens its player/grade detail.
- */
 import { useRouter } from "expo-router";
 import { useState } from "react";
-import { RefreshControl, ScrollView, StyleSheet, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { HeroCard } from "@/components/HeroCard";
-import { Body, Button, ErrorState, H1, Label, Loading } from "@/components/ui";
-import { useApi, usePolledResource } from "@/api/useApi";
-import { colors, spacing } from "@/theme";
+import { RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
 import type { CardView } from "@draft/shared";
+import { useApi, usePolledResource } from "@/api/useApi";
+import { HeroCard } from "@/components/HeroCard";
+import { Body, Button, Card, ErrorState, H1, Label, Loading } from "@/components/ui";
+import { font } from "@/theme";
+import { colors, spacing } from "@/theme";
 
 export default function CardsScreen() {
   const router = useRouter();
@@ -19,92 +14,67 @@ export default function CardsScreen() {
   const { data, loading, error, refresh } = usePolledResource(() => api.getMe(), [], true);
   const [refreshing, setRefreshing] = useState(false);
 
-  const onRefresh = () => {
-    setRefreshing(true);
-    refresh();
-    // The poller resolves quickly; release the spinner on the next tick so the
-    // RefreshControl doesn't hang if the request is already cached/fast.
-    setTimeout(() => setRefreshing(false), 600);
-  };
-
   const cards: CardView[] = data?.cards ?? [];
-  const gradedCount = cards.filter(
-    (c) => c.grade.state === "graded" && c.grade.grade != null,
-  ).length;
+  const gradedCount = cards.filter((card) => card.grade.state === "graded" && card.grade.grade != null).length;
 
   return (
-    <SafeAreaView style={styles.screen} edges={["top"]}>
-      <ScrollView
-        contentContainerStyle={styles.content}
-        showsVerticalScrollIndicator={false}
-        refreshControl={
-          <RefreshControl
-            refreshing={refreshing}
-            onRefresh={onRefresh}
-            tintColor={colors.accent}
-            colors={[colors.accent]}
-          />
-        }
-      >
-        <H1>My Cards</H1>
+    <ScrollView
+      style={styles.screen}
+      contentContainerStyle={styles.content}
+      refreshControl={
+        <RefreshControl
+          refreshing={refreshing}
+          onRefresh={() => {
+            setRefreshing(true);
+            refresh();
+            setTimeout(() => setRefreshing(false), 600);
+          }}
+          tintColor={colors.accent}
+        />
+      }
+    >
+      <Text style={styles.eyebrow}>{cards.length} sealed</Text>
+      <H1>Certified Cards</H1>
+      <Body muted>
+        Your immutable claim record lives here, with RAW cards maturing into graded slabs as the
+        season develops.
+      </Body>
 
-        {loading && cards.length === 0 ? (
-          <Loading />
-        ) : error && cards.length === 0 ? (
-          <ErrorState message={error} />
-        ) : cards.length === 0 ? (
-          <View style={styles.empty}>
-            <Body muted>No calls locked yet.</Body>
+      {loading && cards.length === 0 ? (
+        <Loading />
+      ) : error && cards.length === 0 ? (
+        <ErrorState message={error} />
+      ) : cards.length === 0 ? (
+        <Card>
+          <Body muted>No cards sealed yet.</Body>
+          <Button title="Start Claiming" onPress={() => router.push("/(tabs)/board")} />
+        </Card>
+      ) : (
+        <>
+          <Card>
+            <Label>Collection status</Label>
             <Body muted>
-              Claim a prospect from the board and your collectible slab lands here.
+              {cards.length} total cards · {gradedCount} graded · {cards.length - gradedCount} RAW
             </Body>
-            <View style={styles.emptyBtn}>
-              <Button title="Go to the board" onPress={() => router.push("/(tabs)/board")} />
-            </View>
+          </Card>
+
+          <View style={styles.stack}>
+            {cards.map((card) => (
+              <View key={card.claim.id} style={styles.cardWrap}>
+                <HeroCard card={card} onPress={() => router.push(`/player/${card.player.id}`)} />
+              </View>
+            ))}
           </View>
-        ) : (
-          <>
-            <View style={styles.summaryRow}>
-              <Label color={colors.accentSoft}>
-                {cards.length} {cards.length === 1 ? "call" : "calls"} locked
-              </Label>
-              <Label color={gradedCount > 0 ? colors.success : colors.textFaint}>
-                {gradedCount} graded
-              </Label>
-            </View>
-
-            <Body muted>
-              Grades update automatically once games are played — leave this open and watch a
-              RAW slab flip to GRADED.
-            </Body>
-
-            <View style={styles.stack}>
-              {cards.map((c) => (
-                <View key={c.claim.id} style={styles.slab}>
-                  <HeroCard
-                    card={c}
-                    onPress={() => router.push(`/player/${c.player.id}`)}
-                  />
-                </View>
-              ))}
-            </View>
-          </>
-        )}
-      </ScrollView>
-    </SafeAreaView>
+        </>
+      )}
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.bg },
   content: { padding: spacing.lg, gap: spacing.md, paddingBottom: spacing.xxl },
-  summaryRow: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-  },
-  stack: { gap: spacing.xl, marginTop: spacing.sm },
-  slab: { alignItems: "center" },
-  empty: { gap: spacing.sm, marginTop: spacing.xl, alignItems: "flex-start" },
-  emptyBtn: { alignSelf: "stretch", marginTop: spacing.md },
+  stack: { gap: spacing.xl },
+  cardWrap: { alignItems: "center" },
+  eyebrow: { ...font.micro, color: colors.textFaint, letterSpacing: 1.1, textTransform: "uppercase" },
 });

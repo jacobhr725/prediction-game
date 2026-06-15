@@ -15,8 +15,8 @@ export default function TabsLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarStyle: { backgroundColor: colors.bgElevated, borderTopColor: colors.border },
-        tabBarActiveTintColor: colors.accentSoft,
+        tabBarStyle: { backgroundColor: colors.paperPure, borderTopColor: colors.border },
+        tabBarActiveTintColor: colors.accent,
         tabBarInactiveTintColor: colors.textFaint,
         tabBarLabelStyle: { fontSize: 11, fontWeight: "600" },
       }}
@@ -27,11 +27,11 @@ export default function TabsLayout() {
       />
       <Tabs.Screen
         name="cards"
-        options={{ title: "My Cards", tabBarIcon: ({ color }) => <TabGlyph glyph="▣" color={color} /> }}
+        options={{ title: "Cards", tabBarIcon: ({ color }) => <TabGlyph glyph="▣" color={color} /> }}
       />
       <Tabs.Screen
         name="leaderboard"
-        options={{ title: "Ranks", tabBarIcon: ({ color }) => <TabGlyph glyph="▲" color={color} /> }}
+        options={{ title: "Leaderboard", tabBarIcon: ({ color }) => <TabGlyph glyph="▲" color={color} /> }}
       />
       <Tabs.Screen
         name="profile"

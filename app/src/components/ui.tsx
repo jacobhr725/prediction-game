@@ -1,7 +1,3 @@
-/**
- * Shared UI primitives. Every screen composes these so spacing/typography/colors stay
- * consistent. Pure presentational — no data fetching.
- */
 import {
   ActivityIndicator,
   Pressable,
@@ -13,13 +9,24 @@ import {
   type ViewStyle,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { colors, font, radius, spacing } from "../theme";
+import { colors, font, radius, spacing, uiShadow } from "../theme";
 
-export function Screen({ children, scroll, ...rest }: { children: React.ReactNode; scroll?: boolean } & ScrollViewProps) {
+export function Screen({
+  children,
+  scroll,
+  ...rest
+}: {
+  children: React.ReactNode;
+  scroll?: boolean;
+} & ScrollViewProps) {
   return (
     <SafeAreaView style={styles.screen} edges={["top"]}>
       {scroll ? (
-        <ScrollView contentContainerStyle={styles.scrollPad} showsVerticalScrollIndicator={false} {...rest}>
+        <ScrollView
+          contentContainerStyle={styles.scrollPad}
+          showsVerticalScrollIndicator={false}
+          {...rest}
+        >
           {children}
         </ScrollView>
       ) : (
@@ -32,13 +39,34 @@ export function Screen({ children, scroll, ...rest }: { children: React.ReactNod
 export function H1({ children }: { children: React.ReactNode }) {
   return <Text style={styles.h1}>{children}</Text>;
 }
+
 export function H2({ children }: { children: React.ReactNode }) {
   return <Text style={styles.h2}>{children}</Text>;
 }
-export function Body({ children, muted }: { children: React.ReactNode; muted?: boolean }) {
-  return <Text style={[styles.body, muted && { color: colors.textMuted }]}>{children}</Text>;
+
+export function Body({
+  children,
+  muted,
+  center,
+}: {
+  children: React.ReactNode;
+  muted?: boolean;
+  center?: boolean;
+}) {
+  return (
+    <Text style={[styles.body, muted && styles.bodyMuted, center && { textAlign: "center" }]}>
+      {children}
+    </Text>
+  );
 }
-export function Label({ children, color }: { children: React.ReactNode; color?: string }) {
+
+export function Label({
+  children,
+  color,
+}: {
+  children: React.ReactNode;
+  color?: string;
+}) {
   return <Text style={[styles.label, color ? { color } : null]}>{children}</Text>;
 }
 
@@ -51,26 +79,57 @@ export function Button({
 }: {
   title: string;
   onPress: () => void;
-  variant?: "primary" | "ghost" | "danger";
+  variant?: "primary" | "secondary" | "ghost" | "danger";
   disabled?: boolean;
   loading?: boolean;
 }) {
-  const bg =
-    variant === "primary" ? colors.accent : variant === "danger" ? colors.danger : "transparent";
-  const border = variant === "ghost" ? colors.border : "transparent";
+  const styleMap = {
+    primary: {
+      backgroundColor: colors.ink,
+      borderColor: colors.ink,
+      textColor: colors.paperPure,
+      spinner: colors.paperPure,
+    },
+    secondary: {
+      backgroundColor: colors.paperPure,
+      borderColor: colors.border,
+      textColor: colors.ink,
+      spinner: colors.ink,
+    },
+    ghost: {
+      backgroundColor: "transparent",
+      borderColor: colors.border,
+      textColor: colors.inkSoft,
+      spinner: colors.inkSoft,
+    },
+    danger: {
+      backgroundColor: colors.softRed,
+      borderColor: colors.marketRedLine,
+      textColor: colors.marketRedDark,
+      spinner: colors.marketRedDark,
+    },
+  } as const;
+
+  const current = styleMap[variant];
+
   return (
     <Pressable
       onPress={onPress}
       disabled={disabled || loading}
       style={({ pressed }) => [
         styles.button,
-        { backgroundColor: bg, borderColor: border, opacity: disabled ? 0.45 : pressed ? 0.85 : 1 },
+        {
+          backgroundColor: current.backgroundColor,
+          borderColor: current.borderColor,
+          opacity: disabled ? 0.45 : pressed ? 0.88 : 1,
+          transform: [{ scale: pressed ? 0.985 : 1 }],
+        },
       ]}
     >
       {loading ? (
-        <ActivityIndicator color={colors.text} />
+        <ActivityIndicator color={current.spinner} />
       ) : (
-        <Text style={[styles.buttonText, variant === "ghost" && { color: colors.text }]}>{title}</Text>
+        <Text style={[styles.buttonText, { color: current.textColor }]}>{title}</Text>
       )}
     </Pressable>
   );
@@ -80,9 +139,17 @@ export function Card({ children, style }: { children: React.ReactNode; style?: V
   return <View style={[styles.cardBox, style]}>{children}</View>;
 }
 
-export function Pill({ text, color = colors.accent }: { text: string; color?: string }) {
+export function Pill({
+  text,
+  color = colors.accent,
+  fill,
+}: {
+  text: string;
+  color?: string;
+  fill?: string;
+}) {
   return (
-    <View style={[styles.pill, { borderColor: color }]}>
+    <View style={[styles.pill, { borderColor: color, backgroundColor: fill ?? colors.paperPure }]}>
       <Text style={[styles.pillText, { color }]}>{text}</Text>
     </View>
   );
@@ -114,16 +181,17 @@ const styles = StyleSheet.create({
   h1: { ...font.display, color: colors.text },
   h2: { ...font.title, color: colors.text },
   body: { ...font.body, color: colors.text },
-  label: { ...font.label, color: colors.textMuted, textTransform: "uppercase" },
+  bodyMuted: { color: colors.textMuted },
+  label: { ...font.micro, color: colors.textMuted, textTransform: "uppercase" },
   button: {
     height: 54,
-    borderRadius: radius.md,
+    borderRadius: radius.pill,
     borderWidth: 1,
     alignItems: "center",
     justifyContent: "center",
     paddingHorizontal: spacing.lg,
   },
-  buttonText: { color: "#fff", fontSize: 16, fontWeight: "700" },
+  buttonText: { fontSize: 16, fontWeight: "700", letterSpacing: -0.2 },
   cardBox: {
     backgroundColor: colors.surface,
     borderRadius: radius.lg,
@@ -131,15 +199,16 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     padding: spacing.lg,
     gap: spacing.sm,
+    ...uiShadow.card,
   },
   pill: {
     borderWidth: 1,
     borderRadius: radius.pill,
-    paddingHorizontal: spacing.sm + 2,
-    paddingVertical: 3,
+    paddingHorizontal: spacing.md,
+    paddingVertical: 5,
     alignSelf: "flex-start",
   },
-  pillText: { ...font.mono, fontSize: 10 },
+  pillText: { ...font.micro },
   center: { flex: 1, alignItems: "center", justifyContent: "center", padding: spacing.xl },
-  divider: { height: 1, backgroundColor: colors.border, marginVertical: spacing.sm },
+  divider: { height: 1, backgroundColor: colors.border, marginVertical: spacing.xs },
 });
