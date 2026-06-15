@@ -53,6 +53,8 @@ export interface Player {
   /** Rookie / sophomore / veteran — the pick universe is any NBA player. */
   kind: PlayerKind;
   position: string | null; // "G" / "F" / "C" — useful as a search facet
+  /** NBA seasons of experience. 0 = rookie, null = incoming-draft prospect (not yet in league). */
+  experience_years: number | null;
   draft_year: number | null; // null for undrafted veterans
   draft_slot: number | null; // real pick number 1-60; null pre-draft / undrafted
   /**

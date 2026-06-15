@@ -13,7 +13,7 @@ import type { Player } from "@draft/shared";
 import { CONVICTION_SLOT_CAP, convictionSlots } from "@draft/shared";
 import { useApi, usePolledResource } from "@/api/useApi";
 import { Body, Button, Card, H1, Label, Loading } from "@/components/ui";
-import { colors, font, radius, slotLabel, spacing } from "@/theme";
+import { colors, experienceLabel, font, radius, slotLabel, spacing } from "@/theme";
 
 const CAP = CONVICTION_SLOT_CAP;
 const SLOTS = convictionSlots(CAP);
@@ -144,7 +144,8 @@ export default function BoardScreen() {
                 <View style={styles.rowMain}>
                   <Text style={styles.rowName}>{player.name}</Text>
                   <Text style={styles.rowMeta}>
-                    {player.team ?? "Free agent"} · {player.position ?? player.kind}
+                    {player.team ?? "Free agent"} · {player.position ?? "—"} ·{" "}
+                    {experienceLabel(player.experience_years)}
                   </Text>
                 </View>
                 <View style={styles.rowRight}>

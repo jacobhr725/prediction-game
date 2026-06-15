@@ -1,4 +1,5 @@
 import {
+  experienceLabel,
   font,
   milestoneColors,
   slotLabel,
@@ -28,4 +29,4 @@ export const colors = {
 
 export const spacing = uiSpacing;
 export const radius = uiRadii;
-export { font, milestoneColors, slotLabel, trajectoryColor, trajectoryColors, uiShadow };
+export { experienceLabel, font, milestoneColors, slotLabel, trajectoryColor, trajectoryColors, uiShadow };

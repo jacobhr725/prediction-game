@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { Animated, Pressable, StyleSheet, Text, View } from "react-native";
 import type { CardView } from "@draft/shared";
-import { colors, font, milestoneColors, radius, slotLabel, spacing, trajectoryColor } from "../theme";
+import { colors, experienceLabel, font, milestoneColors, radius, spacing, trajectoryColor } from "../theme";
 
 function formatStamp(iso: string): string {
   const date = new Date(iso);
@@ -81,8 +81,8 @@ export function HeroCard({ card, onPress }: { card: CardView; onPress?: () => vo
 
             <Text style={styles.name}>{card.player.name}</Text>
             <Text style={styles.meta}>
-              {card.player.team ?? "Team TBD"} ·{" "}
-              {card.player.position ?? card.player.kind} · {slotLabel(card.claim.slot_used)}
+              {card.player.team ?? "Team TBD"} · {card.player.position ?? "—"} ·{" "}
+              {experienceLabel(card.player.experience_years)}
             </Text>
 
             <View style={styles.heroArea}>

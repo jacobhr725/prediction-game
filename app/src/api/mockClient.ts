@@ -33,6 +33,7 @@ import type {
 } from "@draft/shared";
 import { CONVICTION_SLOT_CAP } from "@draft/shared";
 import { ApiError, type ApiClient } from "./client";
+import { NBA_PLAYERS } from "./players.data";
 
 const VALUE_VERSION = "v0-mock";
 const SLOT_CAP = CONVICTION_SLOT_CAP;
@@ -72,50 +73,6 @@ const ROOKIE_PROSPECTS: Array<[string, string]> = [
   ["Melvin Council Jr.", "Kansas"], ["Maliq Brown", "Duke"], ["Tobi Lawal", "Virginia Tech"],
 ];
 
-// Vets + sophomores so "back a player like a stock" works (incl. the founder's example).
-const PROS: Array<{ name: string; team: string; kind: PlayerKind; pos: string; value: number }> = [
-  { name: "Immanuel Quickley", team: "Toronto Raptors", kind: "veteran", pos: "G", value: 22.4 },
-  { name: "Dylan Harper", team: "San Antonio Spurs", kind: "sophomore", pos: "G", value: 18.1 },
-  { name: "Victor Wembanyama", team: "San Antonio Spurs", kind: "veteran", pos: "C", value: 41.0 },
-  { name: "Cooper Flagg", team: "Dallas Mavericks", kind: "sophomore", pos: "F", value: 26.5 },
-  { name: "Shai Gilgeous-Alexander", team: "Oklahoma City Thunder", kind: "veteran", pos: "G", value: 38.2 },
-  { name: "Anthony Edwards", team: "Minnesota Timberwolves", kind: "veteran", pos: "G", value: 33.7 },
-  { name: "Luka Doncic", team: "Los Angeles Lakers", kind: "veteran", pos: "G", value: 39.5 },
-  { name: "Jayson Tatum", team: "Boston Celtics", kind: "veteran", pos: "F", value: 34.1 },
-  { name: "Tyrese Haliburton", team: "Indiana Pacers", kind: "veteran", pos: "G", value: 28.9 },
-  { name: "Paolo Banchero", team: "Orlando Magic", kind: "veteran", pos: "F", value: 27.6 },
-  { name: "Chet Holmgren", team: "Oklahoma City Thunder", kind: "veteran", pos: "C", value: 24.8 },
-  { name: "Scoot Henderson", team: "Portland Trail Blazers", kind: "veteran", pos: "G", value: 16.2 },
-  { name: "Amen Thompson", team: "Houston Rockets", kind: "veteran", pos: "G", value: 23.4 },
-  { name: "Jalen Williams", team: "Oklahoma City Thunder", kind: "veteran", pos: "F", value: 25.1 },
-  { name: "Franz Wagner", team: "Orlando Magic", kind: "veteran", pos: "F", value: 26.0 },
-  { name: "Alperen Sengun", team: "Houston Rockets", kind: "veteran", pos: "C", value: 27.2 },
-  { name: "Evan Mobley", team: "Cleveland Cavaliers", kind: "veteran", pos: "F", value: 24.0 },
-  { name: "Cade Cunningham", team: "Detroit Pistons", kind: "veteran", pos: "G", value: 30.4 },
-  { name: "Jalen Brunson", team: "New York Knicks", kind: "veteran", pos: "G", value: 31.0 },
-  { name: "Devin Booker", team: "Phoenix Suns", kind: "veteran", pos: "G", value: 29.3 },
-  { name: "Jaylen Brown", team: "Boston Celtics", kind: "veteran", pos: "G", value: 27.5 },
-  { name: "Ja Morant", team: "Memphis Grizzlies", kind: "veteran", pos: "G", value: 28.0 },
-  { name: "Trae Young", team: "Atlanta Hawks", kind: "veteran", pos: "G", value: 27.9 },
-  { name: "Bam Adebayo", team: "Miami Heat", kind: "veteran", pos: "C", value: 25.4 },
-  { name: "Brandon Miller", team: "Charlotte Hornets", kind: "veteran", pos: "F", value: 22.1 },
-  { name: "Stephon Castle", team: "San Antonio Spurs", kind: "sophomore", pos: "G", value: 19.8 },
-  { name: "Zaccharie Risacher", team: "Atlanta Hawks", kind: "sophomore", pos: "F", value: 17.4 },
-  { name: "Reed Sheppard", team: "Houston Rockets", kind: "sophomore", pos: "G", value: 14.6 },
-  { name: "Jared McCain", team: "Philadelphia 76ers", kind: "sophomore", pos: "G", value: 18.9 },
-  { name: "Zach Edey", team: "Memphis Grizzlies", kind: "sophomore", pos: "C", value: 16.7 },
-  { name: "Donovan Clingan", team: "Portland Trail Blazers", kind: "sophomore", pos: "C", value: 15.3 },
-  { name: "Bilal Coulibaly", team: "Washington Wizards", kind: "veteran", pos: "F", value: 17.9 },
-  { name: "Keyonte George", team: "Utah Jazz", kind: "veteran", pos: "G", value: 18.5 },
-  { name: "Jaime Jaquez Jr.", team: "Miami Heat", kind: "veteran", pos: "F", value: 16.1 },
-  { name: "Dereck Lively II", team: "Dallas Mavericks", kind: "veteran", pos: "C", value: 15.8 },
-  { name: "GG Jackson", team: "Memphis Grizzlies", kind: "veteran", pos: "F", value: 14.2 },
-  { name: "Ausar Thompson", team: "Detroit Pistons", kind: "veteran", pos: "F", value: 16.4 },
-  { name: "Jalen Duren", team: "Detroit Pistons", kind: "veteran", pos: "C", value: 19.0 },
-  { name: "Walker Kessler", team: "Utah Jazz", kind: "veteran", pos: "C", value: 18.3 },
-  { name: "Jabari Smith Jr.", team: "Houston Rockets", kind: "veteran", pos: "F", value: 18.7 },
-];
-
 // Rookie current value from draft slot (mid-lottery high, late second low) + light jitter.
 const tierKindForSlot = (): PlayerKind => "rookie";
 const rookieValueForSlot = (slot: number, id: string): number => {
@@ -124,38 +81,31 @@ const rookieValueForSlot = (slot: number, id: string): number => {
   return round1(base + (hash01(id) - 0.5) * 3);
 };
 
-const PLAYERS: Player[] = [
-  ...ROOKIE_PROSPECTS.map(([name, team], index): Player => {
-    const slot = index + 1;
-    const id = `p${String(slot).padStart(3, "0")}`;
-    return {
-      id,
-      name,
-      team,
-      headshot: null,
-      kind: tierKindForSlot(),
-      position: null,
-      draft_year: 2026,
-      draft_slot: slot,
-      current_value: rookieValueForSlot(slot, id),
-      value_version: VALUE_VERSION,
-      value_updated_at: "2026-06-14T07:00:00.000Z",
-    };
-  }),
-  ...PROS.map((p, index): Player => ({
-    id: `v${String(index + 1).padStart(3, "0")}`,
-    name: p.name,
-    team: p.team,
+// Incoming 2026 draft prospects (not yet on an NBA roster) — experience_years null = "Prospect".
+const DRAFT_PROSPECTS: Player[] = ROOKIE_PROSPECTS.map(([name, team], index): Player => {
+  const slot = index + 1;
+  const id = `p${String(slot).padStart(3, "0")}`;
+  return {
+    id,
+    name,
+    team,
     headshot: null,
-    kind: p.kind,
-    position: p.pos,
-    draft_year: null,
-    draft_slot: null,
-    current_value: p.value,
+    kind: tierKindForSlot(),
+    position: null,
+    experience_years: null,
+    draft_year: 2026,
+    draft_slot: slot,
+    current_value: rookieValueForSlot(slot, id),
     value_version: VALUE_VERSION,
     value_updated_at: "2026-06-14T07:00:00.000Z",
-  })),
-];
+  };
+});
+
+// Full universe: every active NBA player (real ESPN roster) + incoming draft prospects,
+// sorted by value so recognizable stars surface first in the default (no-query) board view.
+const PLAYERS: Player[] = [...NBA_PLAYERS, ...DRAFT_PROSPECTS].sort(
+  (a, b) => (b.current_value ?? 0) - (a.current_value ?? 0),
+);
 
 const playerById = (id: string): Player => PLAYERS.find((p) => p.id === id) ?? PLAYERS[0];
 const playerByName = (name: string): Player =>
@@ -238,33 +188,35 @@ const nextCert = () => `DC-${(certSeq++).toString(32).toUpperCase()}`;
 /** value_at_pick captured ONCE per claim id — never recomputed (mock immutability). */
 const valueAtPick: Record<string, number> = {};
 
+// Seeded value_at_pick is a fraction of the player's CURRENT value, so the demo always shows
+// a "bought early, up now" trajectory regardless of the enriched current numbers.
 function seedClaim(
   userId: string,
   player: Player,
   slot: ConvictionSlot,
   claimedAt: string,
-  pickValue: number,
+  pickRatio: number,
 ): Claim {
   const id = `clm_${userId}_${slot}`;
-  valueAtPick[id] = pickValue;
+  valueAtPick[id] = round1((player.current_value ?? 0) * pickRatio);
   return { id, user_id: userId, player_id: player.id, slot_used: slot, claimed_at: claimedAt, cert_number: nextCert() };
 }
 
 // Dev user: two value calls that paid off (bought low, now higher) + open slots to test claiming.
 const myClaims: Claim[] = [
-  seedClaim(ME.id, playerByName("Immanuel Quickley"), "slot_1", "2024-11-15T18:30:00.000Z", 14.8),
-  seedClaim(ME.id, playerByName("Dylan Harper"), "slot_2", "2025-06-26T18:30:00.000Z", 12.0),
+  seedClaim(ME.id, playerByName("Immanuel Quickley"), "slot_1", "2024-11-15T18:30:00.000Z", 0.66),
+  seedClaim(ME.id, playerByName("Dylan Harper"), "slot_2", "2025-06-26T18:30:00.000Z", 0.7),
 ];
 
 // Other users' calls (drive leaderboard + "who else claimed").
 const otherClaims: Claim[] = [
-  seedClaim("u_jules", playerByName("Victor Wembanyama"), "slot_1", "2024-10-30T18:30:00.000Z", 28.0),
-  seedClaim("u_jules", playerByName("Immanuel Quickley"), "slot_2", "2025-01-10T18:30:00.000Z", 17.5),
-  seedClaim("u_marco", playerByName("Shai Gilgeous-Alexander"), "slot_1", "2024-10-25T18:30:00.000Z", 30.1),
-  seedClaim("u_marco", playerByName("Cooper Flagg"), "slot_2", "2025-06-26T18:30:00.000Z", 19.0),
-  seedClaim("u_nia", playerByName("Amen Thompson"), "slot_1", "2024-11-01T18:30:00.000Z", 12.5),
-  seedClaim("u_devs", playerByName("Dylan Harper"), "slot_1", "2025-06-26T18:30:00.000Z", 13.2),
-  seedClaim("u_priya", playerByName("Stephon Castle"), "slot_1", "2024-12-01T18:30:00.000Z", 11.0),
+  seedClaim("u_jules", playerByName("Victor Wembanyama"), "slot_1", "2024-10-30T18:30:00.000Z", 0.64),
+  seedClaim("u_jules", playerByName("Immanuel Quickley"), "slot_2", "2025-01-10T18:30:00.000Z", 0.78),
+  seedClaim("u_marco", playerByName("Shai Gilgeous-Alexander"), "slot_1", "2024-10-25T18:30:00.000Z", 0.79),
+  seedClaim("u_marco", playerByName("Cooper Flagg"), "slot_2", "2025-06-26T18:30:00.000Z", 0.62),
+  seedClaim("u_nia", playerByName("Amen Thompson"), "slot_1", "2024-11-01T18:30:00.000Z", 0.55),
+  seedClaim("u_devs", playerByName("Dylan Harper"), "slot_1", "2025-06-26T18:30:00.000Z", 0.72),
+  seedClaim("u_priya", playerByName("Stephon Castle"), "slot_1", "2024-12-01T18:30:00.000Z", 0.6),
 ];
 const claimsForUser = (userId: string): Claim[] =>
   userId === ME.id ? myClaims : otherClaims.filter((c) => c.user_id === userId);

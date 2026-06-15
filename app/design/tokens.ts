@@ -107,3 +107,16 @@ export function slotLabel(slot: ConvictionSlot): string {
   const n = slot.replace("slot_", "");
   return `Conviction Slot ${n}`;
 }
+
+function ordinal(n: number): string {
+  const s = ["th", "st", "nd", "rd"];
+  const v = n % 100;
+  return `${n}${s[(v - 20) % 10] ?? s[v] ?? s[0]}`;
+}
+
+/** Career-stage label from completed NBA seasons: null→Prospect, 0→Rookie, 5→"6th season". */
+export function experienceLabel(exp: number | null): string {
+  if (exp == null) return "Prospect";
+  if (exp <= 0) return "Rookie";
+  return `${ordinal(exp + 1)} season`;
+}
