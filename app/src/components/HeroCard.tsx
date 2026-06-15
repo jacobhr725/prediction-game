@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { Animated, Pressable, StyleSheet, Text, View } from "react-native";
 import type { CardView } from "@draft/shared";
-import { bandColors, bandLabel, colors, font, radius, spacing, tierLabel } from "../theme";
+import { colors, font, milestoneColors, radius, slotLabel, spacing, trajectoryColor } from "../theme";
 
 function formatStamp(iso: string): string {
   const date = new Date(iso);
@@ -14,12 +14,20 @@ function formatStamp(iso: string): string {
   });
 }
 
+function deltaText(pct: number | null): string | null {
+  if (pct == null) return null;
+  return `${pct >= 0 ? "+" : ""}${pct.toFixed(1)}%`;
+}
+
 export function HeroCard({ card, onPress }: { card: CardView; onPress?: () => void }) {
   const tilt = useRef(new Animated.ValueXY({ x: 0, y: 0 })).current;
   const press = useRef(new Animated.Value(0)).current;
 
-  const graded = card.grade.state === "graded" && card.grade.grade != null;
-  const accent = graded && card.grade.band ? bandColors[card.grade.band] : colors.marketGreen;
+  const traj = card.conviction;
+  const current = traj.current_value;
+  const delta = deltaText(traj.delta_pct);
+  const accent = trajectoryColor(traj.delta_pct);
+  const badges = card.milestones.slice(0, 3);
 
   const onIn = () => {
     Animated.parallel([
@@ -54,16 +62,12 @@ export function HeroCard({ card, onPress }: { card: CardView; onPress?: () => vo
         <View style={styles.shell}>
           <View style={styles.label}>
             <View style={styles.labelInner}>
-              <Text style={styles.labelTop}>2026 DRAFT CONVICTION</Text>
+              <Text style={styles.labelTop}>CONVICTION CALL</Text>
               <Text style={styles.labelName} numberOfLines={1}>
                 {card.player.name} {card.player.team ? `— ${card.player.team}` : ""}
               </Text>
               <View style={styles.labelBottom}>
-                <Text style={styles.labelMeta}>
-                  {graded && card.grade.grade != null
-                    ? `${bandLabel[card.grade.band!]} ${card.grade.grade.toFixed(1)}`
-                    : "RAW"}
-                </Text>
+                <Text style={[styles.labelMeta, { color: accent }]}>{delta ?? "NEW"}</Text>
                 <Text style={styles.labelMeta}>DC CERT</Text>
               </View>
             </View>
@@ -71,40 +75,48 @@ export function HeroCard({ card, onPress }: { card: CardView; onPress?: () => vo
 
           <View style={styles.card}>
             <View style={styles.cardHeader}>
-              <Text style={styles.headerLeft}>2026 ROOKIE CLAIM</Text>
-              <Text style={[styles.headerRight, { color: accent }]}>
-                {graded ? `${bandLabel[card.grade.band!]} ${card.grade.grade!.toFixed(1)}` : "RAW"}
-              </Text>
+              <Text style={styles.headerLeft}>VALUE CALL</Text>
+              <Text style={[styles.headerRight, { color: accent }]}>{delta ?? "NEW"}</Text>
             </View>
 
             <Text style={styles.name}>{card.player.name}</Text>
             <Text style={styles.meta}>
               {card.player.team ?? "Team TBD"} ·{" "}
-              {card.player.draft_slot ? `#${card.player.draft_slot}` : "Slot TBD"} ·{" "}
-              {tierLabel[card.claim.slot_used]}
+              {card.player.position ?? card.player.kind} · {slotLabel(card.claim.slot_used)}
             </Text>
 
             <View style={styles.heroArea}>
               <View style={styles.photoMatte} />
-              <View style={[styles.holo, { opacity: graded ? 0.22 : 0.12 }]} />
+              <View style={[styles.holo, { opacity: traj.delta_pct && traj.delta_pct > 0 ? 0.22 : 0.12 }]} />
               <View style={styles.photoCard}>
                 <View style={styles.photoFigure} />
                 <View style={styles.photoShadow} />
               </View>
               <View style={styles.gradePlate}>
-                <Text style={styles.gradeState}>
-                  {graded ? `Grade ${card.grade.grade!.toFixed(1)}` : "PENDING"}
+                <Text style={[styles.gradeState, { color: accent }]}>
+                  {current != null ? current.toFixed(1) : "—"}
                 </Text>
                 <Text style={styles.subcopy}>
-                  {graded
-                    ? `${card.grade.grade_version} · ${card.grade.games_played} games played`
-                    : "Grades unlock after qualifying NBA games"}
+                  from {traj.value_at_pick.toFixed(1)} at pick
+                  {delta ? ` · ${delta}` : ""}
                 </Text>
               </View>
             </View>
 
+            {badges.length > 0 ? (
+              <View style={styles.badgeRow}>
+                {badges.map((m) => (
+                  <View key={m.id} style={[styles.badge, { borderColor: milestoneColors[m.kind] }]}>
+                    <Text style={[styles.badgeText, { color: milestoneColors[m.kind] }]} numberOfLines={1}>
+                      {m.label}
+                    </Text>
+                  </View>
+                ))}
+              </View>
+            ) : null}
+
             <View style={styles.scoreArea}>
-              <Text style={styles.scoreTitle}>CONVICTION SCORE</Text>
+              <Text style={styles.scoreTitle}>CONVICTION VALUE</Text>
               <Text style={styles.scoreCopy}>Locked before the league knew.</Text>
             </View>
 
@@ -240,8 +252,17 @@ const styles = StyleSheet.create({
     padding: spacing.md,
     gap: 2,
   },
-  gradeState: { fontSize: 24, fontWeight: "800", color: colors.text, letterSpacing: -0.8 },
+  gradeState: { fontSize: 28, fontWeight: "800", color: colors.text, letterSpacing: -0.8 },
   subcopy: { ...font.label, color: colors.textMuted, textTransform: "none" },
+  badgeRow: { flexDirection: "row", flexWrap: "wrap", gap: spacing.xs },
+  badge: {
+    borderWidth: 1,
+    borderRadius: radius.pill,
+    paddingHorizontal: spacing.sm,
+    paddingVertical: 3,
+    backgroundColor: colors.paperPure,
+  },
+  badgeText: { ...font.micro, textTransform: "none" },
   scoreArea: {
     borderTopWidth: 1,
     borderBottomWidth: 1,

@@ -1,8 +1,9 @@
 import {
-  bandColors,
-  bandLabel,
   font,
-  tierLabel,
+  milestoneColors,
+  slotLabel,
+  trajectoryColor,
+  trajectoryColors,
   uiColors,
   uiRadii,
   uiShadow,
@@ -27,4 +28,4 @@ export const colors = {
 
 export const spacing = uiSpacing;
 export const radius = uiRadii;
-export { bandColors, bandLabel, font, tierLabel, uiShadow };
+export { font, milestoneColors, slotLabel, trajectoryColor, trajectoryColors, uiShadow };

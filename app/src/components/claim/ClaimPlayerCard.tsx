@@ -1,16 +1,14 @@
 import { StyleSheet, Text, View } from "react-native";
-import type { Player, Tier } from "@draft/shared";
-import { colors, font, radius, spacing, tierLabel, uiShadow } from "@/theme";
+import type { Player } from "@draft/shared";
+import { colors, font, radius, spacing, uiShadow } from "@/theme";
 
 export function ClaimPlayerCard({
   player,
-  tier,
   active,
   locked,
   width = 290,
 }: {
   player: Player;
-  tier: Tier;
   active?: boolean;
   locked?: boolean;
   width?: number;
@@ -25,14 +23,16 @@ export function ClaimPlayerCard({
       ]}
     >
       <View style={styles.topRow}>
-        <Text style={styles.year}>2026 DRAFT CONVICTION</Text>
-        <Text style={styles.tierText}>{locked ? "Claim locked" : tierLabel[tier]}</Text>
+        <Text style={styles.year}>CONVICTION CALL</Text>
+        <Text style={styles.tierText}>
+          {locked ? "Claim locked" : player.current_value != null ? `Value ${player.current_value.toFixed(1)}` : "—"}
+        </Text>
       </View>
 
       <View style={styles.header}>
         <Text style={styles.name}>{player.name}</Text>
         <Text style={styles.meta}>
-          {player.draft_slot ? `Projected #${player.draft_slot}` : "Slot TBD"} · {player.team ?? "Team TBD"}
+          {player.team ?? "Free agent"} · {player.position ?? player.kind}
         </Text>
       </View>
 

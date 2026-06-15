@@ -1,17 +1,15 @@
 import { FlatList, Pressable, StyleSheet, View, useWindowDimensions } from "react-native";
-import type { Player, Tier } from "@draft/shared";
+import type { Player } from "@draft/shared";
 import { spacing } from "@/theme";
 import { ClaimPlayerCard } from "./ClaimPlayerCard";
 
 export function ClaimCarousel({
   players,
-  tier,
   locked,
   selectedIndex,
   onSelect,
 }: {
   players: Player[];
-  tier: Tier;
   locked?: boolean;
   selectedIndex: number;
   onSelect: (index: number) => void;
@@ -35,7 +33,6 @@ export function ClaimCarousel({
           <View style={{ opacity: index === selectedIndex ? 1 : 0.76 }}>
             <ClaimPlayerCard
               player={item}
-              tier={tier}
               active={index === selectedIndex}
               locked={locked}
               width={cardWidth}

@@ -8,10 +8,11 @@
  */
 import Constants from "expo-constants";
 import type {
+  ConvictionSlot,
   GetFriendsResponse,
-  GetGradeResponse,
   GetLeaderboardResponse,
   GetMeResponse,
+  GetPlayerValueResponse,
   GetPlayersResponse,
   GetUserResponse,
   PatchMeRequest,
@@ -19,7 +20,6 @@ import type {
   PostClaimRequest,
   PostClaimResponse,
   PostFriendshipResponse,
-  Tier,
 } from "@draft/shared";
 
 const BASE_URL: string =
@@ -56,13 +56,19 @@ export function createApiClient(getToken: TokenGetter, devUser?: string) {
   return {
     getMe: () => request<GetMeResponse>("GET", "/me"),
     patchMe: (b: PatchMeRequest) => request<PatchMeResponse>("PATCH", "/me", b),
-    getPlayers: (tier: Tier) =>
-      request<GetPlayersResponse>("GET", `/players?tier=${tier}`),
-    postClaim: (b: PostClaimRequest) => request<PostClaimResponse>("POST", "/claims", b),
+    getPlayers: (query?: string, cursor?: string) => {
+      const params = new URLSearchParams();
+      if (query) params.set("query", query);
+      if (cursor) params.set("cursor", cursor);
+      const qs = params.toString();
+      return request<GetPlayersResponse>("GET", `/players${qs ? `?${qs}` : ""}`);
+    },
+    postClaim: (b: { player_id: string; slot_used: ConvictionSlot }) =>
+      request<PostClaimResponse>("POST", "/claims", b satisfies PostClaimRequest),
     getUser: (id: string) => request<GetUserResponse>("GET", `/users/${id}`),
     getLeaderboard: () => request<GetLeaderboardResponse>("GET", "/leaderboard"),
-    getGrade: (playerId: string) =>
-      request<GetGradeResponse>("GET", `/grades/${playerId}`),
+    getPlayerValue: (playerId: string) =>
+      request<GetPlayerValueResponse>("GET", `/players/${playerId}/value`),
     addFriend: (friend_id: string) =>
       request<PostFriendshipResponse>("POST", "/friendships", { friend_id }),
     getFriends: () => request<GetFriendsResponse>("GET", "/friends"),

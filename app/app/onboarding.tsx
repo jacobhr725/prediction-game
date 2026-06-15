@@ -9,9 +9,11 @@ import {
   TextInput,
   View,
 } from "react-native";
-import { useRouter } from "expo-router";
-import type { CardView, Player, Tier } from "@draft/shared";
+import { Redirect, useRouter } from "expo-router";
+import type { CardView, ConvictionSlot } from "@draft/shared";
+import { convictionSlots } from "@draft/shared";
 import { useApi, usePolledResource } from "@/api/useApi";
+import { DEV_SKIP_ONBOARDING } from "@/devConfig";
 import { ClaimCarousel } from "@/components/claim/ClaimCarousel";
 import { Body, Button, Card, H1, Label } from "@/components/ui";
 import { OnboardingFrame } from "@/components/onboarding/OnboardingFrame";
@@ -19,7 +21,7 @@ import { OnboardingPager } from "@/components/onboarding/OnboardingPager";
 import { OnboardingRoot } from "@/components/onboarding/OnboardingRoot";
 import { OnboardingSlide } from "@/components/onboarding/OnboardingSlide";
 import { setRevealCard } from "@/reveal/revealStore";
-import { colors, font, radius, spacing, tierLabel } from "@/theme";
+import { colors, font, radius, slotLabel, spacing } from "@/theme";
 
 type StepId =
   | "logo"
@@ -30,7 +32,8 @@ type StepId =
   | "claim";
 
 const STEPS: StepId[] = ["logo", "explain", "profile", "notifications", "location", "claim"];
-const CLAIM_TIERS: Tier[] = ["lottery", "first_round", "second_round"];
+// Onboarding seeds the first 3 conviction slots; the rest stay open for the board.
+const CLAIM_SLOTS: ConvictionSlot[] = convictionSlots(3);
 const NBA_TEAMS = [
   "Atlanta Hawks",
   "Boston Celtics",
@@ -70,9 +73,7 @@ export default function OnboardingScreen() {
   const fade = useRef(new Animated.Value(1)).current;
 
   const me = usePolledResource(() => api.getMe(), [], false);
-  const lottery = usePolledResource(() => api.getPlayers("lottery"), [], false);
-  const firstRound = usePolledResource(() => api.getPlayers("first_round"), [], false);
-  const secondRound = usePolledResource(() => api.getPlayers("second_round"), [], false);
+  const playersRes = usePolledResource(() => api.getPlayers(), [], false);
 
   const [stepIndex, setStepIndex] = useState(0);
   const [handle, setHandle] = useState("");
@@ -83,12 +84,8 @@ export default function OnboardingScreen() {
   const [claiming, setClaiming] = useState(false);
   const [teamMenuOpen, setTeamMenuOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [selectedTier, setSelectedTier] = useState<Tier>("lottery");
-  const [selectedPlayerByTier, setSelectedPlayerByTier] = useState<Record<Tier, number>>({
-    lottery: 0,
-    first_round: 0,
-    second_round: 0,
-  });
+  const [selectedSlot, setSelectedSlot] = useState<ConvictionSlot>(CLAIM_SLOTS[0]);
+  const [selectedPlayerBySlot, setSelectedPlayerBySlot] = useState<Record<ConvictionSlot, number>>({});
   const [localCards, setLocalCards] = useState<CardView[]>([]);
 
   useEffect(() => {
@@ -102,26 +99,22 @@ export default function OnboardingScreen() {
   }, [me.data]);
 
   const cards = localCards.length > 0 ? localCards : me.data?.cards ?? [];
-  const claimedTiers = useMemo(() => new Set(cards.map((card) => card.claim.slot_used)), [cards]);
+  const claimedSlots = useMemo(() => new Set(cards.map((card) => card.claim.slot_used)), [cards]);
 
-  const playersByTier = {
-    lottery: lottery.data?.players ?? [],
-    first_round: firstRound.data?.players ?? [],
-    second_round: secondRound.data?.players ?? [],
-  } satisfies Record<Tier, Player[]>;
+  const players = playersRes.data?.players ?? [];
 
-  const nextUnclaimedTier = CLAIM_TIERS.find((tier) => !claimedTiers.has(tier)) ?? "lottery";
+  const nextUnclaimedSlot = CLAIM_SLOTS.find((slot) => !claimedSlots.has(slot)) ?? CLAIM_SLOTS[0];
 
   useEffect(() => {
-    if (!claimedTiers.has(selectedTier)) return;
-    setSelectedTier(nextUnclaimedTier);
-  }, [claimedTiers, nextUnclaimedTier, selectedTier]);
+    if (!claimedSlots.has(selectedSlot)) return;
+    setSelectedSlot(nextUnclaimedSlot);
+  }, [claimedSlots, nextUnclaimedSlot, selectedSlot]);
 
   const step = STEPS[stepIndex] ?? "logo";
-  const activePlayers = playersByTier[selectedTier];
-  const selectedIndex = selectedPlayerByTier[selectedTier] ?? 0;
+  const activePlayers = players;
+  const selectedIndex = selectedPlayerBySlot[selectedSlot] ?? 0;
   const selectedPlayer = activePlayers[selectedIndex] ?? activePlayers[0] ?? null;
-  const allClaimsComplete = claimedTiers.size === CLAIM_TIERS.length;
+  const allClaimsComplete = claimedSlots.size >= CLAIM_SLOTS.length;
 
   const animateTo = useCallback(
     (nextIndex: number) => {
@@ -158,10 +151,10 @@ export default function OnboardingScreen() {
     try {
       const response = await api.postClaim({
         player_id: selectedPlayer.id,
-        slot_used: selectedTier,
+        slot_used: selectedSlot,
       });
       if (response.already_existed) {
-        setError(`You already locked your ${tierLabel[selectedTier]} claim.`);
+        setError(`You already locked ${slotLabel(selectedSlot)}.`);
         setClaiming(false);
         return;
       }
@@ -169,21 +162,21 @@ export default function OnboardingScreen() {
       setLocalCards((existing) => [...existing, response.card]);
       setRevealCard(response.card);
 
-      const nextTier = CLAIM_TIERS.find(
-        (tier) =>
-          !new Set([...cards, response.card].map((card) => card.claim.slot_used)).has(tier),
+      const nextSlot = CLAIM_SLOTS.find(
+        (slot) =>
+          !new Set([...cards, response.card].map((card) => card.claim.slot_used)).has(slot),
       );
 
       router.push(
-        `/reveal?from=onboarding&next=${nextTier ? "claim" : "complete"}&tier=${selectedTier}`,
+        `/reveal?from=onboarding&next=${nextSlot ? "claim" : "complete"}&slot=${selectedSlot}`,
       );
     } catch (err) {
-      setError((err as Error).message || "Could not lock this claim.");
+      setError((err as Error).message || "Could not lock this call.");
       setClaiming(false);
       return;
     }
     setClaiming(false);
-  }, [api, cards, router, selectedPlayer, selectedTier]);
+  }, [api, cards, router, selectedPlayer, selectedSlot]);
 
   const onPrimary = useCallback(() => {
     if (step === "profile") {
@@ -207,6 +200,9 @@ export default function OnboardingScreen() {
     claiming ||
     (step === "profile" && !profileReady) ||
     (step === "claim" && (!selectedPlayer || claimedTiers.has(selectedTier)));
+
+  // DEV: with the onboarding bypass on, never render this flow — bounce to the app shell.
+  if (DEV_SKIP_ONBOARDING) return <Redirect href="/(tabs)/board" />;
 
   return (
     <OnboardingRoot>
@@ -239,7 +235,7 @@ export default function OnboardingScreen() {
                 <H1>Pick rookies. Lock your conviction. Watch the season grade your call.</H1>
                 <Body muted>No trading. No marketplace. Just conviction.</Body>
                 <Card style={styles.explainCard}>
-                  <Bullet text="Choose one player per tier" />
+                  <Bullet text="Back one player per conviction slot" />
                   <Bullet text="Claims are permanent" />
                   <Bullet text="Grades update from performance" />
                 </Card>
@@ -339,17 +335,17 @@ export default function OnboardingScreen() {
                 </View>
 
                 <View style={styles.segmentRow}>
-                  {CLAIM_TIERS.map((tier) => {
-                    const active = tier === selectedTier;
-                    const locked = claimedTiers.has(tier);
+                  {CLAIM_SLOTS.map((slot) => {
+                    const active = slot === selectedSlot;
+                    const locked = claimedSlots.has(slot);
                     return (
                       <Pressable
-                        key={tier}
-                        onPress={() => setSelectedTier(tier)}
+                        key={slot}
+                        onPress={() => setSelectedSlot(slot)}
                         style={[styles.segment, active && styles.segmentActive]}
                       >
                         <Text style={[styles.segmentText, active && styles.segmentTextActive]}>
-                          {tierLabel[tier]}
+                          {slotLabel(slot)}
                         </Text>
                         <Text style={styles.segmentState}>{locked ? "Locked" : "Open"}</Text>
                       </Pressable>
@@ -360,27 +356,26 @@ export default function OnboardingScreen() {
                 {activePlayers.length > 0 ? (
                   <ClaimCarousel
                     players={activePlayers}
-                    tier={selectedTier}
-                    locked={claimedTiers.has(selectedTier)}
+                    locked={claimedSlots.has(selectedSlot)}
                     selectedIndex={selectedIndex}
                     onSelect={(index) =>
-                      setSelectedPlayerByTier((current) => ({ ...current, [selectedTier]: index }))
+                      setSelectedPlayerBySlot((current) => ({ ...current, [selectedSlot]: index }))
                     }
                   />
                 ) : (
                   <Card>
-                    <Body muted>Loading rookies for this tier.</Body>
+                    <Body muted>Loading players.</Body>
                   </Card>
                 )}
 
                 <Card>
-                  <Label>{claimedTiers.has(selectedTier) ? "Tier locked" : "Permanent claim"}</Label>
+                  <Label>{claimedSlots.has(selectedSlot) ? "Slot locked" : "Permanent call"}</Label>
                   <Body muted>
-                    {claimedTiers.has(selectedTier)
-                      ? `Your ${tierLabel[selectedTier]} slot is already sealed.`
+                    {claimedSlots.has(selectedSlot)
+                      ? `Your ${slotLabel(selectedSlot)} is already sealed.`
                       : selectedPlayer
-                        ? `You are about to permanently claim ${selectedPlayer.name} for your ${tierLabel[selectedTier]} slot.`
-                        : "Choose a player to lock your claim."}
+                        ? `You are about to permanently call ${selectedPlayer.name} for your ${slotLabel(selectedSlot)}.`
+                        : "Choose a player to lock your call."}
                   </Body>
                 </Card>
               </View>

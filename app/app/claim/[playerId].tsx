@@ -1,20 +1,13 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useMemo, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
-import type { Tier } from "@draft/shared";
 import { useApi } from "@/api/useApi";
 import { Button, Body, Card, H1, Label } from "@/components/ui";
 import { setRevealCard } from "@/reveal/revealStore";
-import { colors, font, radius, spacing, tierLabel } from "@/theme";
-
-const TIERS: Tier[] = ["lottery", "first_round", "second_round"];
+import { colors, font, radius, slotLabel, spacing } from "@/theme";
 
 function asString(value: string | string[] | undefined): string {
   return Array.isArray(value) ? value[0] ?? "" : value ?? "";
-}
-
-function isTier(value: string): value is Tier {
-  return (TIERS as string[]).includes(value);
 }
 
 export default function ClaimScreen() {
@@ -22,70 +15,76 @@ export default function ClaimScreen() {
   const router = useRouter();
   const params = useLocalSearchParams<{
     playerId: string | string[];
-    tier?: string | string[];
-    name?: string | string[];
     slot?: string | string[];
-    year?: string | string[];
+    name?: string | string[];
     team?: string | string[];
+    value?: string | string[];
+    kind?: string | string[];
   }>();
 
   const playerId = asString(params.playerId);
-  const tierParam = asString(params.tier);
-  const tier = isTier(tierParam) ? tierParam : null;
-  const name = asString(params.name) || "this prospect";
   const slot = asString(params.slot);
-  const year = asString(params.year);
-  const team = asString(params.team) || "Team TBD";
+  const name = asString(params.name) || "this player";
+  const team = asString(params.team) || "Free agent";
+  const value = asString(params.value);
+  const kind = asString(params.kind);
 
   const [understood, setUnderstood] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const canSubmit = useMemo(
-    () => understood && !submitting && tier != null && playerId.length > 0,
-    [playerId.length, submitting, tier, understood],
+    () => understood && !submitting && slot.length > 0 && playerId.length > 0,
+    [playerId.length, slot.length, submitting, understood],
   );
 
   const onLock = async () => {
-    if (!canSubmit || tier == null) return;
+    if (!canSubmit) return;
     setSubmitting(true);
     setError(null);
     try {
-      const response = await api.postClaim({ player_id: playerId, slot_used: tier });
+      const response = await api.postClaim({ player_id: playerId, slot_used: slot });
       if (response.already_existed) {
-        setError(`You already locked your ${tierLabel[tier]} claim.`);
+        setError(`You already locked ${slotLabel(slot)}.`);
         setSubmitting(false);
         return;
       }
       setRevealCard(response.card);
       router.replace("/reveal?from=board&next=vault");
     } catch (err) {
-      setError((err as Error).message || "Could not lock this claim.");
+      const message =
+        (err as { code?: string })?.code === "cap_reached"
+          ? "All your conviction slots are used."
+          : (err as Error).message || "Could not lock this call.";
+      setError(message);
       setSubmitting(false);
     }
   };
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
-      <Text style={styles.eyebrow}>{tier ? tierLabel[tier] : "Claim"}</Text>
-      <H1>Lock this claim?</H1>
+      <Text style={styles.eyebrow}>{slot ? slotLabel(slot) : "Conviction"}</Text>
+      <H1>Lock this conviction?</H1>
       <Body muted>
-        You are about to permanently claim {name} for your {tier ? tierLabel[tier] : "selected"} slot.
+        You are about to permanently call {name} at today's value for your{" "}
+        {slot ? slotLabel(slot) : "selected slot"}.
       </Body>
 
       <Card style={styles.playerCard}>
-        <Label>Your pick</Label>
+        <Label>Your call</Label>
         <Text style={styles.playerName}>{name}</Text>
         <Text style={styles.playerMeta}>
-          {team} · {slot ? `Projected #${slot}` : "Slot TBD"} {year ? `· ${year}` : ""}
+          {team}
+          {kind ? ` · ${kind}` : ""}
+          {value ? ` · value ${Number(value).toFixed(1)} today` : ""}
         </Text>
       </Card>
 
       <Card style={styles.warningCard}>
         <Text style={styles.warningEyebrow}>Permanent</Text>
         <Body>
-          This timestamp and cert number are immutable. No edits, no retries, and no switching
-          players later.
+          This timestamp, cert number, and value-at-pick are immutable. No edits, no retries, and no
+          switching players later.
         </Body>
       </Card>
 
@@ -93,14 +92,14 @@ export default function ClaimScreen() {
         <View style={[styles.checkbox, understood && styles.checkboxOn]}>
           {understood ? <Text style={styles.check}>✓</Text> : null}
         </View>
-        <Body>I understand this is a permanent claim.</Body>
+        <Body>I understand this is a permanent call.</Body>
       </Pressable>
 
       {error ? <Text style={styles.error}>{error}</Text> : null}
 
       <View style={styles.actions}>
         <Button
-          title={submitting ? "Confirming Permanent Claim" : "Confirm Permanent Claim"}
+          title={submitting ? "Confirming Permanent Call" : "Confirm Permanent Call"}
           onPress={onLock}
           disabled={!canSubmit}
           loading={submitting}

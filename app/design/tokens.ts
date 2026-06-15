@@ -1,4 +1,4 @@
-import type { GradeBand, Tier } from "@draft/shared";
+import type { ConvictionSlot, MilestoneKind } from "@draft/shared";
 
 export const uiColors = {
   paper: "#FBFCF8",
@@ -75,22 +75,35 @@ export const font = {
   mono: { fontSize: 12, fontWeight: "600" as const, letterSpacing: 1.1 },
 } as const;
 
-export const bandColors: Record<GradeBand, string> = {
-  gem: "#1BA672",
-  mint: "#0E7A51",
-  solid: "#DFAE43",
-  cold: "#D94C48",
+/** Trajectory direction colors — the "stock chart" semantics for a value delta. */
+export const trajectoryColors = {
+  up: uiColors.marketGreen,
+  upStrong: uiColors.marketGreenDark,
+  down: uiColors.marketRed,
+  downStrong: uiColors.marketRedDark,
+  flat: uiColors.faint,
+} as const;
+
+/** Pick a trajectory color from a signed delta. */
+export function trajectoryColor(delta: number | null | undefined): string {
+  if (delta == null || Math.abs(delta) < 0.05) return trajectoryColors.flat;
+  return delta > 0 ? trajectoryColors.up : trajectoryColors.down;
+}
+
+/** Badge accent per milestone kind. */
+export const milestoneColors: Record<MilestoneKind, string> = {
+  all_star: uiColors.warningGold,
+  all_nba: uiColors.marketGreen,
+  all_rookie: uiColors.marketGreenDark,
+  roty: uiColors.warningGold,
+  mvp: uiColors.warningGold,
+  stat_leap: uiColors.marketGreen,
+  scoring_leader: uiColors.marketGreenDark,
+  triple_double: uiColors.holoCyan,
 };
 
-export const bandLabel: Record<GradeBand, string> = {
-  gem: "GEM",
-  mint: "MINT",
-  solid: "SOLID",
-  cold: "COLD",
-};
-
-export const tierLabel: Record<Tier, string> = {
-  lottery: "Lottery",
-  first_round: "First Round",
-  second_round: "Second Round",
-};
+/** "slot_3" → "Conviction Slot 3". */
+export function slotLabel(slot: ConvictionSlot): string {
+  const n = slot.replace("slot_", "");
+  return `Conviction Slot ${n}`;
+}

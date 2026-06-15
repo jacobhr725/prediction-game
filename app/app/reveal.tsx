@@ -11,7 +11,7 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import type { CardView } from "@draft/shared";
 import { Button, Body, Label, Screen } from "@/components/ui";
 import { consumeRevealCard, peekRevealCard } from "@/reveal/revealStore";
-import { colors, font, radius, spacing, tierLabel } from "@/theme";
+import { colors, font, radius, slotLabel, spacing } from "@/theme";
 
 type RevealStage =
   | "sealedFoil"
@@ -56,7 +56,7 @@ export default function RevealScreen() {
 
   const shareCopy = useMemo(() => {
     if (!card) return "";
-    return `I locked my 2026 Draft Conviction: ${card.player.name}. Cert ${card.claim.cert_number}.`;
+    return `I called ${card.player.name} on Draft Conviction. Cert ${card.claim.cert_number}.`;
   }, [card]);
 
   if (!card) {
@@ -175,7 +175,7 @@ export default function RevealScreen() {
               <Animated.View style={[styles.glare, { transform: [{ translateX: glareX }] }]} />
               <View style={styles.label}>
                 <View style={styles.labelBorder}>
-                  <Text style={styles.labelLeft}>2026 DRAFT CONVICTION</Text>
+                  <Text style={styles.labelLeft}>CONVICTION CALL</Text>
                   <Text style={styles.labelPlayer} numberOfLines={1}>{card.player.name}</Text>
                   <View style={styles.labelMetaRow}>
                     <Text style={styles.labelMeta}>{card.player.team ?? "Team TBD"}</Text>
@@ -185,13 +185,12 @@ export default function RevealScreen() {
               </View>
               <View style={styles.innerCard}>
                 <View style={styles.innerTop}>
-                  <Text style={styles.rawText}>RAW</Text>
-                  <Text style={styles.tierText}>{tierLabel[card.claim.slot_used]}</Text>
+                  <Text style={styles.rawText}>@ {card.conviction.value_at_pick.toFixed(1)} VALUE</Text>
+                  <Text style={styles.tierText}>{slotLabel(card.claim.slot_used)}</Text>
                 </View>
                 <Text style={styles.playerName}>{card.player.name}</Text>
                 <Text style={styles.playerMeta}>
-                  {card.player.team ?? "Team TBD"} ·{" "}
-                  {card.player.draft_slot ? `#${card.player.draft_slot}` : "Slot TBD"}
+                  {card.player.team ?? "Free agent"} · {card.player.position ?? card.player.kind}
                 </Text>
                 <View style={styles.heroGlow}>
                   <View style={styles.heroPhotoMatte} />

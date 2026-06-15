@@ -8,9 +8,10 @@
  */
 import { useCallback } from "react";
 import { StyleSheet, Text, View } from "react-native";
-import { useRouter } from "expo-router";
+import { Redirect, useRouter } from "expo-router";
 import { useSignIn } from "@/auth/provider";
 import { Screen, H1, Body, Button } from "@/components/ui";
+import { DEV_SKIP_ONBOARDING } from "@/devConfig";
 import { colors, font, radius, spacing } from "@/theme";
 
 // Toggle when real Clerk keys are wired. While false, the dev path is always used.
@@ -28,6 +29,9 @@ export default function SignIn() {
     }
     router.push("/onboarding");
   }, [isLoaded, signIn, router]);
+
+  // DEV: with the onboarding bypass on, skip the welcome/login screen too.
+  if (DEV_SKIP_ONBOARDING) return <Redirect href="/(tabs)/board" />;
 
   return (
     <Screen>

@@ -15,7 +15,8 @@ export default function CardsScreen() {
   const [refreshing, setRefreshing] = useState(false);
 
   const cards: CardView[] = data?.cards ?? [];
-  const gradedCount = cards.filter((card) => card.grade.state === "graded" && card.grade.grade != null).length;
+  const inProfit = cards.filter((card) => (card.conviction.delta_pct ?? 0) > 0).length;
+  const milestoneCount = cards.reduce((sum, card) => sum + card.milestones.length, 0);
 
   return (
     <ScrollView
@@ -36,8 +37,8 @@ export default function CardsScreen() {
       <Text style={styles.eyebrow}>{cards.length} sealed</Text>
       <H1>Certified Cards</H1>
       <Body muted>
-        Your immutable claim record lives here, with RAW cards maturing into graded slabs as the
-        season develops.
+        Your immutable call record lives here. Each card tracks the player's value from the day you
+        locked it, plus any milestones earned since.
       </Body>
 
       {loading && cards.length === 0 ? (
@@ -54,7 +55,7 @@ export default function CardsScreen() {
           <Card>
             <Label>Collection status</Label>
             <Body muted>
-              {cards.length} total cards · {gradedCount} graded · {cards.length - gradedCount} RAW
+              {cards.length} sealed calls · {inProfit} in profit · {milestoneCount} milestones earned
             </Body>
           </Card>
 

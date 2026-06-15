@@ -29,8 +29,8 @@ function formatJoin(iso: string): string {
   return d.toLocaleDateString(undefined, { year: "numeric", month: "long" });
 }
 
-function gradedCount(cards: CardView[]): number {
-  return cards.filter((c) => c.grade.state === "graded" && c.grade.grade != null).length;
+function inProfitCount(cards: CardView[]): number {
+  return cards.filter((c) => (c.conviction.delta_pct ?? 0) > 0).length;
 }
 
 function StatBox({ value, label }: { value: string; label: string }) {
@@ -130,7 +130,7 @@ export default function PublicProfile() {
         <Body muted>Locked and permanent — every call shown, hits and misses.</Body>
         <View style={styles.statsRow}>
           <StatBox value={String(cards.length)} label="Total Calls" />
-          <StatBox value={String(gradedCount(cards))} label="Graded" />
+          <StatBox value={String(inProfitCount(cards))} label="In Profit" />
         </View>
       </Card>
 

@@ -3,18 +3,37 @@
  * the canonical representation of a row as returned by the API. Snake_case is kept to
  * match the SQL columns 1:1 — the API does not rename fields.
  *
- * GUARDRAIL: this package contains TYPES ONLY. No grade logic ever lives here, because
- * @draft/shared is imported by the Expo client and grades must never be computed
- * client-side. The grade engine lives exclusively in api/src/engine.
+ * GUARDRAIL: this package contains TYPES ONLY. No value/grade logic ever lives here,
+ * because @draft/shared is imported by the Expo client and a player's value must never be
+ * computed client-side. The value engine lives exclusively in api/src/engine.
  */
 
-export type Tier = "lottery" | "first_round" | "second_round";
+/** A conviction slot is one of a user's capped, immutable pick buckets ("slot_1".."slot_N"). */
+export type ConvictionSlot = string;
 
-/** Visual band derived from the numeric grade. */
-export type GradeBand = "gem" | "mint" | "solid" | "cold";
+/** Default number of conviction slots per user. Founder-tunable via ValueConfig.slot_cap. */
+export const CONVICTION_SLOT_CAP = 5;
 
-/** A grade row is RAW until a player has enough qualifying games, then GRADED. */
-export type GradeState = "raw" | "graded";
+/** Canonical ordered list of slot ids for a given cap. Single source of valid slot ids. */
+export function convictionSlots(cap: number = CONVICTION_SLOT_CAP): ConvictionSlot[] {
+  return Array.from({ length: cap }, (_, i) => `slot_${i + 1}`);
+}
+
+/** Where a player sits in their career — the pick universe spans all of these. */
+export type PlayerKind = "rookie" | "sophomore" | "veteran";
+
+export type MilestoneKind =
+  | "all_star"
+  | "all_nba"
+  | "all_rookie"
+  | "roty"
+  | "mvp"
+  | "stat_leap"
+  | "scoring_leader"
+  | "triple_double";
+
+/** Awards are curated/seeded; stat-derived milestones are computed by the value engine. */
+export type MilestoneSource = "award" | "stat_derived";
 
 export type FriendshipStatus = "pending" | "accepted";
 
@@ -29,41 +48,51 @@ export interface User {
 export interface Player {
   id: string;
   name: string;
-  draft_year: number;
-  /** Real draft pick number, 1-60. Null pre-draft / if undrafted. */
-  draft_slot: number | null;
-  tier: Tier;
   team: string | null;
   headshot: string | null;
+  /** Rookie / sophomore / veteran — the pick universe is any NBA player. */
+  kind: PlayerKind;
+  position: string | null; // "G" / "F" / "C" — useful as a search facet
+  draft_year: number | null; // null for undrafted veterans
+  draft_slot: number | null; // real pick number 1-60; null pre-draft / undrafted
   /**
-   * Server-tunable expected composite production for this player's slot/tier.
-   * Seeded from grade_config's expectation curve; refreshed when draft_slot updates.
+   * The player's CURRENT computed value composite (the "stock price"). Refreshed by the
+   * nightly cron for claimed players only. Null until first computed.
    */
-  expected_production_baseline: number;
+  current_value: number | null;
+  value_version: string | null; // which ValueConfig produced current_value
+  value_updated_at: string | null; // ISO 8601
 }
 
 /**
  * A conviction call. IMMUTABLE after insert (DB triggers block UPDATE/DELETE).
- * `slot_used` is the tier bucket the claim was made in — one claim per (user, tier).
+ * `slot_used` is the conviction slot the call occupies — one call per (user, slot).
  */
 export interface Claim {
   id: string;
   user_id: string;
   player_id: string;
-  slot_used: Tier;
+  slot_used: ConvictionSlot;
   claimed_at: string; // ISO 8601, server-set, immutable
   cert_number: string; // base32(ULID-ish) derived from id, immutable
 }
 
-export interface Grade {
+/** A point on a player's value-over-time series — the trajectory you watch appreciate. */
+export interface ValueSnapshot {
   player_id: string;
-  /** Null while state === "raw". 1.0–10.0 once graded. */
-  grade: number | null;
-  band: GradeBand | null;
-  state: GradeState;
-  games_played: number;
-  grade_version: string;
-  last_computed_at: string | null; // ISO 8601
+  value: number; // composite at this point in time
+  as_of: string; // ISO 8601 — the day this snapshot represents
+  value_version: string;
+}
+
+/** A discrete achievement. `achieved_at` drives the "since pick date" filter on a card. */
+export interface Milestone {
+  id: string;
+  player_id: string;
+  kind: MilestoneKind;
+  label: string; // display label, e.g. "2027 All-Star"
+  achieved_at: string; // ISO 8601
+  source: MilestoneSource;
 }
 
 export interface Friendship {
@@ -73,13 +102,13 @@ export interface Friendship {
 }
 
 /**
- * Founder-owned tunables. Versioned; never hardcoded inline. The engine reads the
- * active row at compute time and stamps its version onto each grade.
- * NOTE: shipped values are FLAGGED PLACEHOLDERS — see PLAN.md clarifications #2,#4,#5,#8.
+ * Founder-owned tunables for the value composite. Versioned; never hardcoded inline.
+ * The engine reads the active row at compute time and stamps its version onto each
+ * snapshot. NOTE: shipped values are FLAGGED PLACEHOLDERS — tune before launch.
  */
-export interface GradeConfig {
+export interface ValueConfig {
   version: string;
-  /** Composite box-score weights. */
+  /** Per-game composite weights (same transparent shape the old grade engine used). */
   weights: {
     pts: number;
     reb: number;
@@ -87,17 +116,14 @@ export interface GradeConfig {
     stl: number;
     blk: number;
     tov: number;
+    /** Optional efficiency terms — default to 0 so the formula stays simple. */
+    fg_pct?: number;
+    fg3_pct?: number;
+    min?: number;
   };
-  /** Expectation curve: production expected at pick 1 vs pick 60 (monotonic interp). */
-  expectation_curve: {
-    pick_1: number;
-    pick_60: number;
-    /** Floor expectation for undrafted / tier-miss players (clarification #2). */
-    undrafted_floor: number;
-  };
-  /** Min qualifying games (with minutes > 0) before RAW → GRADED (clarification #5). */
-  qualifying_games: number;
-  /** Sensitivity of grade to (actual - expected) delta. */
-  delta_sensitivity: number;
+  /** Conviction slots per user (default CONVICTION_SLOT_CAP). */
+  slot_cap: number;
+  /** Leaderboard bonus added per milestone earned since pick (placeholder). */
+  trajectory_bonus_per_milestone: number;
   is_placeholder: boolean;
 }

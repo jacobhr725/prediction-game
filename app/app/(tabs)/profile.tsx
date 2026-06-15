@@ -49,7 +49,8 @@ export default function ProfileScreen() {
       <Card>
         <Label>Immutable record</Label>
         <Body muted>
-          {me.data?.cards.length ?? 0} permanent claims · {(me.data?.cards ?? []).filter((card) => card.grade.state === "graded").length} graded
+          {me.data?.cards.length ?? 0} permanent calls ·{" "}
+          {(me.data?.cards ?? []).filter((card) => (card.conviction.delta_pct ?? 0) > 0).length} in profit
         </Body>
       </Card>
 

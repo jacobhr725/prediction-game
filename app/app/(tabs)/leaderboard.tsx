@@ -31,9 +31,11 @@ export default function LeaderboardScreen() {
             <Text style={styles.eyebrow}>Social Board</Text>
             <H1>Leaderboard</H1>
             <Body muted>
-              Clean standings, movement-minded accents, and permanent claim receipts. No odds, no
-              price tags, no marketplace.
+              Ranked by how much your calls have appreciated plus milestones earned since you picked.
             </Body>
+            {data?.entries?.[0]?.is_placeholder_metric ? (
+              <Text style={styles.betaTag}>BETA SCORING · placeholder formula</Text>
+            ) : null}
             {error ? <Body muted>{error}</Body> : null}
           </View>
         }
@@ -45,22 +47,23 @@ export default function LeaderboardScreen() {
 }
 
 function Row({ entry, onPress }: { entry: LeaderboardEntry; onPress: () => void }) {
-  const deltaColor = entry.score >= 0 ? colors.marketGreenDark : colors.marketRedDark;
+  const deltaColor = entry.trajectory_pct >= 0 ? colors.marketGreenDark : colors.marketRedDark;
   return (
     <Pressable style={styles.row} onPress={onPress}>
       <Text style={styles.rank}>{entry.rank}</Text>
       <View style={{ flex: 1, gap: 2 }}>
         <Text style={styles.handle}>{entry.user.handle ?? "anon"}</Text>
         <Text style={styles.subline}>
-          {entry.graded_cards} graded {entry.user.favorite_team ? `· ${entry.user.favorite_team}` : ""}
+          {entry.milestone_count} milestone{entry.milestone_count === 1 ? "" : "s"}
+          {entry.user.favorite_team ? ` · ${entry.user.favorite_team}` : ""}
         </Text>
       </View>
       <View style={styles.scoreBox}>
         <Text style={[styles.score, { color: deltaColor }]}>
-          {entry.score > 0 ? "+" : ""}
-          {entry.score.toFixed(1)}
+          {entry.trajectory_pct > 0 ? "+" : ""}
+          {entry.trajectory_pct.toFixed(1)}%
         </Text>
-        <Label color={deltaColor}>{entry.best_band ?? "raw"}</Label>
+        <Label color={colors.textFaint}>score {entry.score.toFixed(0)}</Label>
       </View>
     </Pressable>
   );
@@ -70,6 +73,7 @@ const styles = StyleSheet.create({
   content: { gap: spacing.sm, paddingBottom: spacing.xxl },
   header: { gap: spacing.sm, marginBottom: spacing.md },
   eyebrow: { ...font.micro, color: colors.textFaint, letterSpacing: 1.1, textTransform: "uppercase" },
+  betaTag: { ...font.micro, color: colors.warning, letterSpacing: 0.8 },
   row: {
     flexDirection: "row",
     alignItems: "center",
