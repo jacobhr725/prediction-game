@@ -6,21 +6,24 @@
 import type {
   CardView,
   Claim,
-  Grade,
-  GradeConfig,
+  ConvictionTrajectory,
+  Milestone,
   Player,
-  Tier,
   User,
+  ValueConfig,
+  ValueSnapshot,
 } from "@draft/shared";
+import { trajectory } from "../engine/index.js";
 
 const ISO = () => new Date().toISOString();
+const DAY = () => ISO().slice(0, 10); // YYYY-MM-DD — one snapshot per player per day
 
-export async function getActiveConfig(db: D1Database): Promise<GradeConfig> {
+export async function getActiveValueConfig(db: D1Database): Promise<ValueConfig> {
   const row = await db
-    .prepare("SELECT config FROM grade_config ORDER BY created_at DESC, version DESC LIMIT 1")
+    .prepare("SELECT config FROM value_config ORDER BY created_at DESC, version DESC LIMIT 1")
     .first<{ config: string }>();
-  if (!row) throw new Error("no grade_config seeded — run migrations");
-  return JSON.parse(row.config) as GradeConfig;
+  if (!row) throw new Error("no value_config seeded — run migrations");
+  return JSON.parse(row.config) as ValueConfig;
 }
 
 export async function upsertUserFromClerk(
@@ -66,99 +69,163 @@ export async function patchUser(
   return user;
 }
 
-export async function getPlayersByTier(db: D1Database, tier: Tier): Promise<Player[]> {
-  const res = await db
-    .prepare("SELECT * FROM players WHERE tier = ? ORDER BY COALESCE(draft_slot, 999), name")
-    .bind(tier)
-    .all<Player>();
-  return res.results ?? [];
-}
-
 export async function getPlayer(db: D1Database, playerId: string): Promise<Player | null> {
   return db.prepare("SELECT * FROM players WHERE id = ?").bind(playerId).first<Player>();
 }
 
-/** Ensure a (raw) grade row exists for a player. Players start RAW. */
-export async function ensureGradeRow(db: D1Database, playerId: string): Promise<Grade> {
-  await db
-    .prepare(
-      `INSERT INTO grades (player_id, state, games_played) VALUES (?, 'raw', 0)
-       ON CONFLICT(player_id) DO NOTHING`,
-    )
-    .bind(playerId)
-    .run();
-  const grade = await getGrade(db, playerId);
-  if (!grade) throw new Error("grade row missing");
-  return grade;
+/** Search/browse the player universe. `cursor` is a numeric offset; returns one page. */
+export async function searchPlayers(
+  db: D1Database,
+  query: string | null,
+  cursor: string | null,
+  limit = 20,
+): Promise<{ players: Player[]; next_cursor: string | null }> {
+  const offset = cursor ? Math.max(0, parseInt(cursor, 10) || 0) : 0;
+  const like = query ? `%${query.trim()}%` : null;
+  // Fetch limit+1 to know whether another page exists.
+  const res = like
+    ? await db
+        .prepare(
+          `SELECT * FROM players WHERE name LIKE ? OR team LIKE ?
+           ORDER BY current_value DESC, name LIMIT ? OFFSET ?`,
+        )
+        .bind(like, like, limit + 1, offset)
+        .all<Player>()
+    : await db
+        .prepare(`SELECT * FROM players ORDER BY current_value DESC, name LIMIT ? OFFSET ?`)
+        .bind(limit + 1, offset)
+        .all<Player>();
+  const rows = res.results ?? [];
+  const hasMore = rows.length > limit;
+  return {
+    players: rows.slice(0, limit),
+    next_cursor: hasMore ? String(offset + limit) : null,
+  };
 }
 
-export async function getGrade(db: D1Database, playerId: string): Promise<Grade | null> {
-  return db.prepare("SELECT * FROM grades WHERE player_id = ?").bind(playerId).first<Grade>();
-}
-
-export async function writeGrade(
+export async function setPlayerCurrentValue(
   db: D1Database,
   playerId: string,
-  patch: Pick<Grade, "grade" | "band" | "state" | "games_played" | "grade_version"> & {
-    last_computed_at: string;
-  },
-): Promise<Grade> {
+  value: number,
+  version: string,
+  at: string,
+): Promise<void> {
+  await db
+    .prepare("UPDATE players SET current_value = ?, value_version = ?, value_updated_at = ? WHERE id = ?")
+    .bind(value, version, at, playerId)
+    .run();
+}
+
+export async function getValueHistory(db: D1Database, playerId: string): Promise<ValueSnapshot[]> {
+  const res = await db
+    .prepare("SELECT * FROM value_snapshots WHERE player_id = ? ORDER BY as_of")
+    .bind(playerId)
+    .all<ValueSnapshot>();
+  return res.results ?? [];
+}
+
+export async function writeValueSnapshot(
+  db: D1Database,
+  playerId: string,
+  value: number,
+  version: string,
+  asOf: string = DAY(),
+): Promise<void> {
   await db
     .prepare(
-      `INSERT INTO grades (player_id, grade, band, state, games_played, grade_version, last_computed_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?)
-       ON CONFLICT(player_id) DO UPDATE SET
-         grade = excluded.grade, band = excluded.band, state = excluded.state,
-         games_played = excluded.games_played, grade_version = excluded.grade_version,
-         last_computed_at = excluded.last_computed_at`,
+      `INSERT INTO value_snapshots (player_id, value, as_of, value_version) VALUES (?, ?, ?, ?)
+       ON CONFLICT(player_id, as_of) DO UPDATE SET value = excluded.value, value_version = excluded.value_version`,
     )
-    .bind(
-      playerId,
-      patch.grade,
-      patch.band,
-      patch.state,
-      patch.games_played,
-      patch.grade_version,
-      patch.last_computed_at,
-    )
+    .bind(playerId, value, asOf, version)
     .run();
-  const grade = await getGrade(db, playerId);
-  if (!grade) throw new Error("grade write failed");
-  return grade;
+}
+
+export async function getMilestonesForPlayer(
+  db: D1Database,
+  playerId: string,
+  sinceISO?: string,
+): Promise<Milestone[]> {
+  const res = sinceISO
+    ? await db
+        .prepare("SELECT * FROM milestones WHERE player_id = ? AND achieved_at >= ? ORDER BY achieved_at")
+        .bind(playerId, sinceISO)
+        .all<Milestone>()
+    : await db
+        .prepare("SELECT * FROM milestones WHERE player_id = ? ORDER BY achieved_at")
+        .bind(playerId)
+        .all<Milestone>();
+  return res.results ?? [];
+}
+
+export async function insertMilestone(db: D1Database, m: Milestone): Promise<void> {
+  await db
+    .prepare(
+      `INSERT INTO milestones (id, player_id, kind, label, achieved_at, source) VALUES (?, ?, ?, ?, ?, ?)
+       ON CONFLICT(id) DO NOTHING`,
+    )
+    .bind(m.id, m.player_id, m.kind, m.label, m.achieved_at, m.source)
+    .run();
+}
+
+/** Distinct player ids that at least one user has called — the cron's working set. */
+export async function getClaimedPlayerIds(db: D1Database): Promise<string[]> {
+  const res = await db.prepare("SELECT DISTINCT player_id FROM claims").all<{ player_id: string }>();
+  return (res.results ?? []).map((r) => r.player_id);
 }
 
 export interface InsertClaimInput {
   id: string;
   user_id: string;
   player_id: string;
-  slot_used: Tier;
+  slot_used: string;
   cert_number: string;
+  value_at_pick: number;
+  value_version: string;
+  slot_cap: number;
 }
 
+export type InsertClaimResult =
+  | { status: "ok"; claim: Claim }
+  | { status: "exists"; claim: Claim }
+  | { status: "cap_reached" };
+
 /**
- * Insert an immutable claim. Idempotent against UNIQUE(user_id, slot_used): if the user
- * already claimed in this tier, returns the existing claim with already_existed=true.
+ * Insert an immutable claim AND capture value_at_pick atomically (sibling `conviction` row).
+ * Idempotent vs UNIQUE(user_id, slot_used); enforces the per-user slot cap.
  */
-export async function insertClaim(
-  db: D1Database,
-  input: InsertClaimInput,
-): Promise<{ claim: Claim; already_existed: boolean }> {
+export async function insertClaim(db: D1Database, input: InsertClaimInput): Promise<InsertClaimResult> {
   const existing = await db
     .prepare("SELECT * FROM claims WHERE user_id = ? AND slot_used = ?")
     .bind(input.user_id, input.slot_used)
     .first<Claim>();
-  if (existing) return { claim: existing, already_existed: true };
+  if (existing) return { status: "exists", claim: existing };
 
-  await db
-    .prepare(
-      `INSERT INTO claims (id, user_id, player_id, slot_used, claimed_at, cert_number)
-       VALUES (?, ?, ?, ?, ?, ?)`,
-    )
-    .bind(input.id, input.user_id, input.player_id, input.slot_used, ISO(), input.cert_number)
-    .run();
+  const countRow = await db
+    .prepare("SELECT COUNT(*) AS n FROM claims WHERE user_id = ?")
+    .bind(input.user_id)
+    .first<{ n: number }>();
+  if ((countRow?.n ?? 0) >= input.slot_cap) return { status: "cap_reached" };
+
+  const now = ISO();
+  // Atomic: the claim and its immutable value_at_pick land together.
+  await db.batch([
+    db
+      .prepare(
+        `INSERT INTO claims (id, user_id, player_id, slot_used, claimed_at, cert_number)
+         VALUES (?, ?, ?, ?, ?, ?)`,
+      )
+      .bind(input.id, input.user_id, input.player_id, input.slot_used, now, input.cert_number),
+    db
+      .prepare(
+        `INSERT INTO conviction (claim_id, player_id, value_at_pick, value_version, captured_at)
+         VALUES (?, ?, ?, ?, ?)`,
+      )
+      .bind(input.id, input.player_id, input.value_at_pick, input.value_version, now),
+  ]);
+
   const claim = await db.prepare("SELECT * FROM claims WHERE id = ?").bind(input.id).first<Claim>();
   if (!claim) throw new Error("claim insert failed");
-  return { claim, already_existed: false };
+  return { status: "ok", claim };
 }
 
 export async function getClaimsForUser(db: D1Database, userId: string): Promise<Claim[]> {
@@ -177,43 +244,34 @@ export async function getClaimsForPlayer(db: D1Database, playerId: string): Prom
   return res.results ?? [];
 }
 
-/** Build CardViews (claim + player + grade) for a set of claims. */
+export async function getValueAtPick(db: D1Database, claimId: string): Promise<number | null> {
+  const row = await db
+    .prepare("SELECT value_at_pick FROM conviction WHERE claim_id = ?")
+    .bind(claimId)
+    .first<{ value_at_pick: number }>();
+  return row?.value_at_pick ?? null;
+}
+
+/** Assemble the value trajectory for one claim: immutable pick value + current + history. */
+async function trajectoryForClaim(db: D1Database, claim: Claim, player: Player): Promise<ConvictionTrajectory> {
+  const valueAtPick = (await getValueAtPick(db, claim.id)) ?? player.current_value ?? 0;
+  const current = player.current_value;
+  const { delta_abs, delta_pct } =
+    current == null ? { delta_abs: null, delta_pct: null } : trajectory(valueAtPick, current);
+  const history = await getValueHistory(db, claim.player_id);
+  return { value_at_pick: valueAtPick, current_value: current, delta_abs, delta_pct, history };
+}
+
+/** Build CardViews (claim + player + trajectory + since-pick milestones) for a set of claims. */
 export async function cardsForClaims(db: D1Database, claims: Claim[]): Promise<CardView[]> {
   const cards: CardView[] = [];
   for (const claim of claims) {
     const player = await getPlayer(db, claim.player_id);
     if (!player) continue;
-    const grade = (await getGrade(db, claim.player_id)) ?? (await ensureGradeRow(db, claim.player_id));
-    cards.push({ claim, player, grade });
+    const conviction = await trajectoryForClaim(db, claim, player);
+    // "Since pick date" filter — only milestones at/after the claim are the user's to brag about.
+    const milestones = await getMilestonesForPlayer(db, claim.player_id, claim.claimed_at);
+    cards.push({ claim, player, conviction, milestones });
   }
   return cards;
-}
-
-export async function listGradedPlayers(db: D1Database): Promise<Array<Player & { grade: Grade }>> {
-  const res = await db
-    .prepare(
-      `SELECT p.*, g.grade as g_grade, g.band as g_band, g.state as g_state,
-              g.games_played as g_games, g.grade_version as g_version, g.last_computed_at as g_computed
-       FROM players p JOIN grades g ON g.player_id = p.id`,
-    )
-    .all<Record<string, unknown>>();
-  return (res.results ?? []).map((r) => ({
-    id: r.id as string,
-    name: r.name as string,
-    draft_year: r.draft_year as number,
-    draft_slot: (r.draft_slot as number | null) ?? null,
-    tier: r.tier as Tier,
-    team: (r.team as string | null) ?? null,
-    headshot: (r.headshot as string | null) ?? null,
-    expected_production_baseline: r.expected_production_baseline as number,
-    grade: {
-      player_id: r.id as string,
-      grade: (r.g_grade as number | null) ?? null,
-      band: (r.g_band as Grade["band"]) ?? null,
-      state: r.g_state as Grade["state"],
-      games_played: r.g_games as number,
-      grade_version: (r.g_version as string | null) ?? "",
-      last_computed_at: (r.g_computed as string | null) ?? null,
-    },
-  }));
 }

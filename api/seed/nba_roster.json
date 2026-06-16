@@ -1,0 +1,4835 @@
+[
+{
+"id": "nickeil-alexander-walker-atl",
+"name": "Nickeil Alexander-Walker",
+"team": "Atlanta Hawks",
+"kind": "veteran",
+"position": "G",
+"experience_years": 6,
+"current_value": 16.0
+},
+{
+"id": "tony-bradley-atl",
+"name": "Tony Bradley",
+"team": "Atlanta Hawks",
+"kind": "veteran",
+"position": "C",
+"experience_years": 7,
+"current_value": 6.0
+},
+{
+"id": "dyson-daniels-atl",
+"name": "Dyson Daniels",
+"team": "Atlanta Hawks",
+"kind": "veteran",
+"position": "G",
+"experience_years": 3,
+"current_value": 28.5
+},
+{
+"id": "rayj-dennis-atl",
+"name": "RayJ Dennis",
+"team": "Atlanta Hawks",
+"kind": "sophomore",
+"position": "G",
+"experience_years": 1,
+"current_value": 4.5
+},
+{
+"id": "keshon-gilbert-atl",
+"name": "Keshon Gilbert",
+"team": "Atlanta Hawks",
+"kind": "veteran",
+"position": "G",
+"experience_years": null,
+"current_value": 4.0
+},
+{
+"id": "mouhamed-gueye-atl",
+"name": "Mouhamed Gueye",
+"team": "Atlanta Hawks",
+"kind": "veteran",
+"position": "F",
+"experience_years": 2,
+"current_value": 9.0
+},
+{
+"id": "buddy-hield-atl",
+"name": "Buddy Hield",
+"team": "Atlanta Hawks",
+"kind": "veteran",
+"position": "G",
+"experience_years": 9,
+"current_value": 14.0
+},
+{
+"id": "caleb-houstan-atl",
+"name": "Caleb Houstan",
+"team": "Atlanta Hawks",
+"kind": "veteran",
+"position": "G",
+"experience_years": 3,
+"current_value": 7.0
+},
+{
+"id": "jalen-johnson-atl",
+"name": "Jalen Johnson",
+"team": "Atlanta Hawks",
+"kind": "veteran",
+"position": "F",
+"experience_years": 4,
+"current_value": 30.0
+},
+{
+"id": "corey-kispert-atl",
+"name": "Corey Kispert",
+"team": "Atlanta Hawks",
+"kind": "veteran",
+"position": "F",
+"experience_years": 4,
+"current_value": 12.0
+},
+{
+"id": "christian-koloko-atl",
+"name": "Christian Koloko",
+"team": "Atlanta Hawks",
+"kind": "veteran",
+"position": "C",
+"experience_years": 3,
+"current_value": 6.0
+},
+{
+"id": "jonathan-kuminga-atl",
+"name": "Jonathan Kuminga",
+"team": "Atlanta Hawks",
+"kind": "veteran",
+"position": "F",
+"experience_years": 4,
+"current_value": 19.0
+},
+{
+"id": "jock-landale-atl",
+"name": "Jock Landale",
+"team": "Atlanta Hawks",
+"kind": "veteran",
+"position": "C",
+"experience_years": 4,
+"current_value": 9.0
+},
+{
+"id": "cj-mccollum-atl",
+"name": "CJ McCollum",
+"team": "Atlanta Hawks",
+"kind": "veteran",
+"position": "G",
+"experience_years": 12,
+"current_value": 21.0
+},
+{
+"id": "asa-newell-atl",
+"name": "Asa Newell",
+"team": "Atlanta Hawks",
+"kind": "rookie",
+"position": "F",
+"experience_years": 0,
+"current_value": 8.0
+},
+{
+"id": "onyeka-okongwu-atl",
+"name": "Onyeka Okongwu",
+"team": "Atlanta Hawks",
+"kind": "veteran",
+"position": "F",
+"experience_years": 5,
+"current_value": 22.0
+},
+{
+"id": "zaccharie-risacher-atl",
+"name": "Zaccharie Risacher",
+"team": "Atlanta Hawks",
+"kind": "sophomore",
+"position": "F",
+"experience_years": 1,
+"current_value": 16.0
+},
+{
+"id": "gabe-vincent-atl",
+"name": "Gabe Vincent",
+"team": "Atlanta Hawks",
+"kind": "veteran",
+"position": "G",
+"experience_years": 6,
+"current_value": 10.0
+},
+{
+"id": "keaton-wallace-atl",
+"name": "Keaton Wallace",
+"team": "Atlanta Hawks",
+"kind": "sophomore",
+"position": "G",
+"experience_years": 1,
+"current_value": 7.0
+},
+{
+"id": "dalano-banton-bos",
+"name": "Dalano Banton",
+"team": "Boston Celtics",
+"kind": "veteran",
+"position": "F",
+"experience_years": 4,
+"current_value": 9.0
+},
+{
+"id": "jaylen-brown-bos",
+"name": "Jaylen Brown",
+"team": "Boston Celtics",
+"kind": "veteran",
+"position": "G",
+"experience_years": 9,
+"current_value": 33.0
+},
+{
+"id": "luka-garza-bos",
+"name": "Luka Garza",
+"team": "Boston Celtics",
+"kind": "veteran",
+"position": "C",
+"experience_years": 4,
+"current_value": 7.0
+},
+{
+"id": "hugo-gonzalez-bos",
+"name": "Hugo Gonzalez",
+"team": "Boston Celtics",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 8.0
+},
+{
+"id": "ron-harper-jr-bos",
+"name": "Ron Harper Jr.",
+"team": "Boston Celtics",
+"kind": "veteran",
+"position": "G",
+"experience_years": 3,
+"current_value": 6.0
+},
+{
+"id": "sam-hauser-bos",
+"name": "Sam Hauser",
+"team": "Boston Celtics",
+"kind": "veteran",
+"position": "F",
+"experience_years": 4,
+"current_value": 13.0
+},
+{
+"id": "payton-pritchard-bos",
+"name": "Payton Pritchard",
+"team": "Boston Celtics",
+"kind": "veteran",
+"position": "G",
+"experience_years": 5,
+"current_value": 19.0
+},
+{
+"id": "neemias-queta-bos",
+"name": "Neemias Queta",
+"team": "Boston Celtics",
+"kind": "veteran",
+"position": "C",
+"experience_years": 4,
+"current_value": 13.0
+},
+{
+"id": "baylor-scheierman-bos",
+"name": "Baylor Scheierman",
+"team": "Boston Celtics",
+"kind": "sophomore",
+"position": "G",
+"experience_years": 1,
+"current_value": 8.0
+},
+{
+"id": "max-shulga-bos",
+"name": "Max Shulga",
+"team": "Boston Celtics",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 5.0
+},
+{
+"id": "jayson-tatum-bos",
+"name": "Jayson Tatum",
+"team": "Boston Celtics",
+"kind": "veteran",
+"position": "F",
+"experience_years": 8,
+"current_value": 42.0
+},
+{
+"id": "john-tonje-bos",
+"name": "John Tonje",
+"team": "Boston Celtics",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 5.0
+},
+{
+"id": "nikola-vucevic-bos",
+"name": "Nikola Vucevic",
+"team": "Boston Celtics",
+"kind": "veteran",
+"position": "C",
+"experience_years": 14,
+"current_value": 22.0
+},
+{
+"id": "jordan-walsh-bos",
+"name": "Jordan Walsh",
+"team": "Boston Celtics",
+"kind": "veteran",
+"position": "G",
+"experience_years": 2,
+"current_value": 7.0
+},
+{
+"id": "derrick-white-bos",
+"name": "Derrick White",
+"team": "Boston Celtics",
+"kind": "veteran",
+"position": "G",
+"experience_years": 8,
+"current_value": 28.0
+},
+{
+"id": "amari-williams-bos",
+"name": "Amari Williams",
+"team": "Boston Celtics",
+"kind": "rookie",
+"position": "F",
+"experience_years": 0,
+"current_value": 5.0
+},
+{
+"id": "ochai-agbaji-bkn",
+"name": "Ochai Agbaji",
+"team": "Brooklyn Nets",
+"kind": "veteran",
+"position": "G",
+"experience_years": 3,
+"current_value": 12.0
+},
+{
+"id": "nic-claxton-bkn",
+"name": "Nic Claxton",
+"team": "Brooklyn Nets",
+"kind": "veteran",
+"position": "C",
+"experience_years": 6,
+"current_value": 18.0
+},
+{
+"id": "noah-clowney-bkn",
+"name": "Noah Clowney",
+"team": "Brooklyn Nets",
+"kind": "veteran",
+"position": "F",
+"experience_years": 2,
+"current_value": 11.0
+},
+{
+"id": "egor-demin-bkn",
+"name": "Egor Demin",
+"team": "Brooklyn Nets",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 8.0
+},
+{
+"id": "tyson-etienne-bkn",
+"name": "Tyson Etienne",
+"team": "Brooklyn Nets",
+"kind": "sophomore",
+"position": "G",
+"experience_years": 1,
+"current_value": 4.0
+},
+{
+"id": "chaney-johnson-bkn",
+"name": "Chaney Johnson",
+"team": "Brooklyn Nets",
+"kind": "rookie",
+"position": "F",
+"experience_years": 0,
+"current_value": 4.0
+},
+{
+"id": "e-j-liddell-bkn",
+"name": "E.J. Liddell",
+"team": "Brooklyn Nets",
+"kind": "veteran",
+"position": "F",
+"experience_years": 2,
+"current_value": 5.0
+},
+{
+"id": "terance-mann-bkn",
+"name": "Terance Mann",
+"team": "Brooklyn Nets",
+"kind": "veteran",
+"position": "G",
+"experience_years": 6,
+"current_value": 13.0
+},
+{
+"id": "josh-minott-bkn",
+"name": "Josh Minott",
+"team": "Brooklyn Nets",
+"kind": "veteran",
+"position": "F",
+"experience_years": 3,
+"current_value": 7.0
+},
+{
+"id": "michael-porter-jr-bkn",
+"name": "Michael Porter Jr.",
+"team": "Brooklyn Nets",
+"kind": "veteran",
+"position": "F",
+"experience_years": 6,
+"current_value": 20.0
+},
+{
+"id": "drake-powell-bkn",
+"name": "Drake Powell",
+"team": "Brooklyn Nets",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 6.0
+},
+{
+"id": "ben-saraf-bkn",
+"name": "Ben Saraf",
+"team": "Brooklyn Nets",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 7.0
+},
+{
+"id": "trevon-scott-bkn",
+"name": "Trevon Scott",
+"team": "Brooklyn Nets",
+"kind": "sophomore",
+"position": "F",
+"experience_years": 1,
+"current_value": 4.0
+},
+{
+"id": "day-ron-sharpe-bkn",
+"name": "Day'Ron Sharpe",
+"team": "Brooklyn Nets",
+"kind": "veteran",
+"position": "C",
+"experience_years": 4,
+"current_value": 11.0
+},
+{
+"id": "malachi-smith-bkn",
+"name": "Malachi Smith",
+"team": "Brooklyn Nets",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 4.0
+},
+{
+"id": "nolan-traore-bkn",
+"name": "Nolan Traore",
+"team": "Brooklyn Nets",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 7.0
+},
+{
+"id": "ziaire-williams-bkn",
+"name": "Ziaire Williams",
+"team": "Brooklyn Nets",
+"kind": "veteran",
+"position": "F",
+"experience_years": 4,
+"current_value": 12.0
+},
+{
+"id": "jalen-wilson-bkn",
+"name": "Jalen Wilson",
+"team": "Brooklyn Nets",
+"kind": "veteran",
+"position": "F",
+"experience_years": 2,
+"current_value": 10.0
+},
+{
+"id": "danny-wolf-bkn",
+"name": "Danny Wolf",
+"team": "Brooklyn Nets",
+"kind": "rookie",
+"position": "F",
+"experience_years": 0,
+"current_value": 7.0
+},
+{
+"id": "lamelo-ball-cha",
+"name": "LaMelo Ball",
+"team": "Charlotte Hornets",
+"kind": "veteran",
+"position": "G",
+"experience_years": 5,
+"current_value": 29.0
+},
+{
+"id": "miles-bridges-cha",
+"name": "Miles Bridges",
+"team": "Charlotte Hornets",
+"kind": "veteran",
+"position": "F",
+"experience_years": 6,
+"current_value": 21.0
+},
+{
+"id": "pat-connaughton-cha",
+"name": "Pat Connaughton",
+"team": "Charlotte Hornets",
+"kind": "veteran",
+"position": "G",
+"experience_years": 10,
+"current_value": 7.0
+},
+{
+"id": "moussa-diabate-cha",
+"name": "Moussa Diabate",
+"team": "Charlotte Hornets",
+"kind": "veteran",
+"position": "F",
+"experience_years": 3,
+"current_value": 11.0
+},
+{
+"id": "tosan-evbuomwan-cha",
+"name": "Tosan Evbuomwan",
+"team": "Charlotte Hornets",
+"kind": "veteran",
+"position": "F",
+"experience_years": 2,
+"current_value": 6.0
+},
+{
+"id": "josh-green-cha",
+"name": "Josh Green",
+"team": "Charlotte Hornets",
+"kind": "veteran",
+"position": "G",
+"experience_years": 5,
+"current_value": 12.0
+},
+{
+"id": "pj-hall-cha",
+"name": "PJ Hall",
+"team": "Charlotte Hornets",
+"kind": "sophomore",
+"position": "C",
+"experience_years": 1,
+"current_value": 5.0
+},
+{
+"id": "sion-james-cha",
+"name": "Sion James",
+"team": "Charlotte Hornets",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 6.0
+},
+{
+"id": "ryan-kalkbrenner-cha",
+"name": "Ryan Kalkbrenner",
+"team": "Charlotte Hornets",
+"kind": "rookie",
+"position": "C",
+"experience_years": 0,
+"current_value": 8.0
+},
+{
+"id": "kon-knueppel-cha",
+"name": "Kon Knueppel",
+"team": "Charlotte Hornets",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 13.0
+},
+{
+"id": "tre-mann-cha",
+"name": "Tre Mann",
+"team": "Charlotte Hornets",
+"kind": "veteran",
+"position": "G",
+"experience_years": 4,
+"current_value": 13.0
+},
+{
+"id": "liam-mcneeley-cha",
+"name": "Liam McNeeley",
+"team": "Charlotte Hornets",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 8.0
+},
+{
+"id": "brandon-miller-cha",
+"name": "Brandon Miller",
+"team": "Charlotte Hornets",
+"kind": "veteran",
+"position": "F",
+"experience_years": 2,
+"current_value": 24.0
+},
+{
+"id": "antonio-reeves-cha",
+"name": "Antonio Reeves",
+"team": "Charlotte Hornets",
+"kind": "sophomore",
+"position": "G",
+"experience_years": 1,
+"current_value": 8.0
+},
+{
+"id": "tidjane-salaun-cha",
+"name": "Tidjane Salaun",
+"team": "Charlotte Hornets",
+"kind": "sophomore",
+"position": "F",
+"experience_years": 1,
+"current_value": 8.0
+},
+{
+"id": "xavier-tillman-cha",
+"name": "Xavier Tillman",
+"team": "Charlotte Hornets",
+"kind": "veteran",
+"position": "F",
+"experience_years": 5,
+"current_value": 6.0
+},
+{
+"id": "coby-white-cha",
+"name": "Coby White",
+"team": "Charlotte Hornets",
+"kind": "veteran",
+"position": "G",
+"experience_years": 6,
+"current_value": 21.0
+},
+{
+"id": "grant-williams-cha",
+"name": "Grant Williams",
+"team": "Charlotte Hornets",
+"kind": "veteran",
+"position": "F",
+"experience_years": 6,
+"current_value": 11.0
+},
+{
+"id": "matas-buzelis-chi",
+"name": "Matas Buzelis",
+"team": "Chicago Bulls",
+"kind": "sophomore",
+"position": "F",
+"experience_years": 1,
+"current_value": 15.0
+},
+{
+"id": "zach-collins-chi",
+"name": "Zach Collins",
+"team": "Chicago Bulls",
+"kind": "veteran",
+"position": "F",
+"experience_years": 8,
+"current_value": 12.0
+},
+{
+"id": "rob-dillingham-chi",
+"name": "Rob Dillingham",
+"team": "Chicago Bulls",
+"kind": "sophomore",
+"position": "G",
+"experience_years": 1,
+"current_value": 9.0
+},
+{
+"id": "noa-essengue-chi",
+"name": "Noa Essengue",
+"team": "Chicago Bulls",
+"kind": "rookie",
+"position": "F",
+"experience_years": 0,
+"current_value": 7.0
+},
+{
+"id": "josh-giddey-chi",
+"name": "Josh Giddey",
+"team": "Chicago Bulls",
+"kind": "veteran",
+"position": "G",
+"experience_years": 4,
+"current_value": 24.0
+},
+{
+"id": "mouhamadou-gueye-chi",
+"name": "Mouhamadou Gueye",
+"team": "Chicago Bulls",
+"kind": "sophomore",
+"position": "F",
+"experience_years": 1,
+"current_value": 4.0
+},
+{
+"id": "tre-jones-chi",
+"name": "Tre Jones",
+"team": "Chicago Bulls",
+"kind": "veteran",
+"position": "G",
+"experience_years": 5,
+"current_value": 14.0
+},
+{
+"id": "yuki-kawamura-chi",
+"name": "Yuki Kawamura",
+"team": "Chicago Bulls",
+"kind": "sophomore",
+"position": "G",
+"experience_years": 1,
+"current_value": 4.0
+},
+{
+"id": "mac-mcclung-chi",
+"name": "Mac McClung",
+"team": "Chicago Bulls",
+"kind": "veteran",
+"position": "G",
+"experience_years": 3,
+"current_value": 6.0
+},
+{
+"id": "leonard-miller-chi",
+"name": "Leonard Miller",
+"team": "Chicago Bulls",
+"kind": "veteran",
+"position": "F",
+"experience_years": 2,
+"current_value": 8.0
+},
+{
+"id": "isaac-okoro-chi",
+"name": "Isaac Okoro",
+"team": "Chicago Bulls",
+"kind": "veteran",
+"position": "F",
+"experience_years": 5,
+"current_value": 12.0
+},
+{
+"id": "lachlan-olbrich-chi",
+"name": "Lachlan Olbrich",
+"team": "Chicago Bulls",
+"kind": "rookie",
+"position": "C",
+"experience_years": 0,
+"current_value": 4.0
+},
+{
+"id": "nick-richards-chi",
+"name": "Nick Richards",
+"team": "Chicago Bulls",
+"kind": "veteran",
+"position": "C",
+"experience_years": 5,
+"current_value": 13.0
+},
+{
+"id": "collin-sexton-chi",
+"name": "Collin Sexton",
+"team": "Chicago Bulls",
+"kind": "veteran",
+"position": "G",
+"experience_years": 7,
+"current_value": 19.0
+},
+{
+"id": "anfernee-simons-chi",
+"name": "Anfernee Simons",
+"team": "Chicago Bulls",
+"kind": "veteran",
+"position": "G",
+"experience_years": 7,
+"current_value": 22.0
+},
+{
+"id": "jalen-smith-chi",
+"name": "Jalen Smith",
+"team": "Chicago Bulls",
+"kind": "veteran",
+"position": "F",
+"experience_years": 5,
+"current_value": 11.0
+},
+{
+"id": "patrick-williams-chi",
+"name": "Patrick Williams",
+"team": "Chicago Bulls",
+"kind": "veteran",
+"position": "F",
+"experience_years": 5,
+"current_value": 13.0
+},
+{
+"id": "guerschon-yabusele-chi",
+"name": "Guerschon Yabusele",
+"team": "Chicago Bulls",
+"kind": "veteran",
+"position": "F",
+"experience_years": 3,
+"current_value": 12.0
+},
+{
+"id": "jarrett-allen-cle",
+"name": "Jarrett Allen",
+"team": "Cleveland Cavaliers",
+"kind": "veteran",
+"position": "C",
+"experience_years": 8,
+"current_value": 24.0
+},
+{
+"id": "thomas-bryant-cle",
+"name": "Thomas Bryant",
+"team": "Cleveland Cavaliers",
+"kind": "veteran",
+"position": "C",
+"experience_years": 8,
+"current_value": 8.0
+},
+{
+"id": "keon-ellis-cle",
+"name": "Keon Ellis",
+"team": "Cleveland Cavaliers",
+"kind": "veteran",
+"position": "G",
+"experience_years": 3,
+"current_value": 13.0
+},
+{
+"id": "tristan-enaruna-cle",
+"name": "Tristan Enaruna",
+"team": "Cleveland Cavaliers",
+"kind": "rookie",
+"position": "F",
+"experience_years": 0,
+"current_value": 4.0
+},
+{
+"id": "james-harden-cle",
+"name": "James Harden",
+"team": "Cleveland Cavaliers",
+"kind": "veteran",
+"position": "G",
+"experience_years": 16,
+"current_value": 30.0
+},
+{
+"id": "sam-merrill-cle",
+"name": "Sam Merrill",
+"team": "Cleveland Cavaliers",
+"kind": "veteran",
+"position": "G",
+"experience_years": 5,
+"current_value": 12.0
+},
+{
+"id": "riley-minix-cle",
+"name": "Riley Minix",
+"team": "Cleveland Cavaliers",
+"kind": "sophomore",
+"position": "F",
+"experience_years": 1,
+"current_value": 4.0
+},
+{
+"id": "donovan-mitchell-cle",
+"name": "Donovan Mitchell",
+"team": "Cleveland Cavaliers",
+"kind": "veteran",
+"position": "G",
+"experience_years": 8,
+"current_value": 33.0
+},
+{
+"id": "evan-mobley-cle",
+"name": "Evan Mobley",
+"team": "Cleveland Cavaliers",
+"kind": "veteran",
+"position": "C",
+"experience_years": 4,
+"current_value": 31.0
+},
+{
+"id": "larry-nance-jr-cle",
+"name": "Larry Nance Jr.",
+"team": "Cleveland Cavaliers",
+"kind": "veteran",
+"position": "F",
+"experience_years": 10,
+"current_value": 11.0
+},
+{
+"id": "craig-porter-jr-cle",
+"name": "Craig Porter Jr.",
+"team": "Cleveland Cavaliers",
+"kind": "veteran",
+"position": "G",
+"experience_years": 2,
+"current_value": 7.0
+},
+{
+"id": "tyrese-proctor-cle",
+"name": "Tyrese Proctor",
+"team": "Cleveland Cavaliers",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 6.0
+},
+{
+"id": "olivier-sarr-cle",
+"name": "Olivier Sarr",
+"team": "Cleveland Cavaliers",
+"kind": "veteran",
+"position": "F",
+"experience_years": 3,
+"current_value": 5.0
+},
+{
+"id": "dennis-schroder-cle",
+"name": "Dennis Schroder",
+"team": "Cleveland Cavaliers",
+"kind": "veteran",
+"position": "G",
+"experience_years": 12,
+"current_value": 17.0
+},
+{
+"id": "max-strus-cle",
+"name": "Max Strus",
+"team": "Cleveland Cavaliers",
+"kind": "veteran",
+"position": "G",
+"experience_years": 6,
+"current_value": 14.0
+},
+{
+"id": "nae-qwan-tomlin-cle",
+"name": "Nae'Qwan Tomlin",
+"team": "Cleveland Cavaliers",
+"kind": "sophomore",
+"position": "F",
+"experience_years": 1,
+"current_value": 5.0
+},
+{
+"id": "jaylon-tyson-cle",
+"name": "Jaylon Tyson",
+"team": "Cleveland Cavaliers",
+"kind": "sophomore",
+"position": "G",
+"experience_years": 1,
+"current_value": 9.0
+},
+{
+"id": "dean-wade-cle",
+"name": "Dean Wade",
+"team": "Cleveland Cavaliers",
+"kind": "veteran",
+"position": "F",
+"experience_years": 6,
+"current_value": 11.0
+},
+{
+"id": "marvin-bagley-iii-dal",
+"name": "Marvin Bagley III",
+"team": "Dallas Mavericks",
+"kind": "veteran",
+"position": "F",
+"experience_years": 7,
+"current_value": 10.0
+},
+{
+"id": "max-christie-dal",
+"name": "Max Christie",
+"team": "Dallas Mavericks",
+"kind": "veteran",
+"position": "G",
+"experience_years": 3,
+"current_value": 13.0
+},
+{
+"id": "moussa-cisse-dal",
+"name": "Moussa Cisse",
+"team": "Dallas Mavericks",
+"kind": "rookie",
+"position": "C",
+"experience_years": 0,
+"current_value": 4.0
+},
+{
+"id": "cooper-flagg-dal",
+"name": "Cooper Flagg",
+"team": "Dallas Mavericks",
+"kind": "rookie",
+"position": "F",
+"experience_years": 0,
+"current_value": 22.0
+},
+{
+"id": "daniel-gafford-dal",
+"name": "Daniel Gafford",
+"team": "Dallas Mavericks",
+"kind": "veteran",
+"position": "F",
+"experience_years": 6,
+"current_value": 17.0
+},
+{
+"id": "kyrie-irving-dal",
+"name": "Kyrie Irving",
+"team": "Dallas Mavericks",
+"kind": "veteran",
+"position": "G",
+"experience_years": 14,
+"current_value": 30.0
+},
+{
+"id": "aj-johnson-dal",
+"name": "AJ Johnson",
+"team": "Dallas Mavericks",
+"kind": "sophomore",
+"position": "G",
+"experience_years": 1,
+"current_value": 6.0
+},
+{
+"id": "dereck-lively-ii-dal",
+"name": "Dereck Lively II",
+"team": "Dallas Mavericks",
+"kind": "veteran",
+"position": "C",
+"experience_years": 2,
+"current_value": 16.0
+},
+{
+"id": "naji-marshall-dal",
+"name": "Naji Marshall",
+"team": "Dallas Mavericks",
+"kind": "veteran",
+"position": "F",
+"experience_years": 5,
+"current_value": 14.0
+},
+{
+"id": "caleb-martin-dal",
+"name": "Caleb Martin",
+"team": "Dallas Mavericks",
+"kind": "veteran",
+"position": "F",
+"experience_years": 6,
+"current_value": 13.0
+},
+{
+"id": "khris-middleton-dal",
+"name": "Khris Middleton",
+"team": "Dallas Mavericks",
+"kind": "veteran",
+"position": "F",
+"experience_years": 13,
+"current_value": 17.0
+},
+{
+"id": "ryan-nembhard-dal",
+"name": "Ryan Nembhard",
+"team": "Dallas Mavericks",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 5.0
+},
+{
+"id": "john-poulakidas-dal",
+"name": "John Poulakidas",
+"team": "Dallas Mavericks",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 4.0
+},
+{
+"id": "dwight-powell-dal",
+"name": "Dwight Powell",
+"team": "Dallas Mavericks",
+"kind": "veteran",
+"position": "F",
+"experience_years": 11,
+"current_value": 6.0
+},
+{
+"id": "tyler-smith-dal",
+"name": "Tyler Smith",
+"team": "Dallas Mavericks",
+"kind": "sophomore",
+"position": "F",
+"experience_years": 1,
+"current_value": 8.0
+},
+{
+"id": "klay-thompson-dal",
+"name": "Klay Thompson",
+"team": "Dallas Mavericks",
+"kind": "veteran",
+"position": "G",
+"experience_years": 14,
+"current_value": 18.0
+},
+{
+"id": "p-j-washington-dal",
+"name": "P.J. Washington",
+"team": "Dallas Mavericks",
+"kind": "veteran",
+"position": "F",
+"experience_years": 6,
+"current_value": 18.0
+},
+{
+"id": "brandon-williams-dal",
+"name": "Brandon Williams",
+"team": "Dallas Mavericks",
+"kind": "veteran",
+"position": "G",
+"experience_years": 3,
+"current_value": 9.0
+},
+{
+"id": "christian-braun-den",
+"name": "Christian Braun",
+"team": "Denver Nuggets",
+"kind": "veteran",
+"position": "G",
+"experience_years": 3,
+"current_value": 17.0
+},
+{
+"id": "bruce-brown-den",
+"name": "Bruce Brown",
+"team": "Denver Nuggets",
+"kind": "veteran",
+"position": "G",
+"experience_years": 7,
+"current_value": 11.0
+},
+{
+"id": "aaron-gordon-den",
+"name": "Aaron Gordon",
+"team": "Denver Nuggets",
+"kind": "veteran",
+"position": "F",
+"experience_years": 11,
+"current_value": 19.0
+},
+{
+"id": "tim-hardaway-jr-den",
+"name": "Tim Hardaway Jr.",
+"team": "Denver Nuggets",
+"kind": "veteran",
+"position": "G",
+"experience_years": 12,
+"current_value": 11.0
+},
+{
+"id": "daron-holmes-ii-den",
+"name": "DaRon Holmes II",
+"team": "Denver Nuggets",
+"kind": "rookie",
+"position": "F",
+"experience_years": 0,
+"current_value": 7.0
+},
+{
+"id": "cameron-johnson-den",
+"name": "Cameron Johnson",
+"team": "Denver Nuggets",
+"kind": "veteran",
+"position": "F",
+"experience_years": 6,
+"current_value": 17.0
+},
+{
+"id": "nikola-jokic-den",
+"name": "Nikola Jokic",
+"team": "Denver Nuggets",
+"kind": "veteran",
+"position": "C",
+"experience_years": 10,
+"current_value": 46.0
+},
+{
+"id": "curtis-jones-den",
+"name": "Curtis Jones",
+"team": "Denver Nuggets",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 4.0
+},
+{
+"id": "spencer-jones-den",
+"name": "Spencer Jones",
+"team": "Denver Nuggets",
+"kind": "sophomore",
+"position": "F",
+"experience_years": 1,
+"current_value": 5.0
+},
+{
+"id": "tyus-jones-den",
+"name": "Tyus Jones",
+"team": "Denver Nuggets",
+"kind": "veteran",
+"position": "G",
+"experience_years": 10,
+"current_value": 13.0
+},
+{
+"id": "jamal-murray-den",
+"name": "Jamal Murray",
+"team": "Denver Nuggets",
+"kind": "veteran",
+"position": "G",
+"experience_years": 9,
+"current_value": 26.0
+},
+{
+"id": "zeke-nnaji-den",
+"name": "Zeke Nnaji",
+"team": "Denver Nuggets",
+"kind": "veteran",
+"position": "F",
+"experience_years": 5,
+"current_value": 5.0
+},
+{
+"id": "jalen-pickett-den",
+"name": "Jalen Pickett",
+"team": "Denver Nuggets",
+"kind": "veteran",
+"position": "G",
+"experience_years": 2,
+"current_value": 6.0
+},
+{
+"id": "david-roddy-den",
+"name": "David Roddy",
+"team": "Denver Nuggets",
+"kind": "veteran",
+"position": "F",
+"experience_years": 3,
+"current_value": 6.0
+},
+{
+"id": "kj-simpson-den",
+"name": "KJ Simpson",
+"team": "Denver Nuggets",
+"kind": "sophomore",
+"position": "G",
+"experience_years": 1,
+"current_value": 5.0
+},
+{
+"id": "julian-strawther-den",
+"name": "Julian Strawther",
+"team": "Denver Nuggets",
+"kind": "veteran",
+"position": "G",
+"experience_years": 2,
+"current_value": 9.0
+},
+{
+"id": "jonas-valanciunas-den",
+"name": "Jonas Valanciunas",
+"team": "Denver Nuggets",
+"kind": "veteran",
+"position": "C",
+"experience_years": 13,
+"current_value": 14.0
+},
+{
+"id": "peyton-watson-den",
+"name": "Peyton Watson",
+"team": "Denver Nuggets",
+"kind": "veteran",
+"position": "G",
+"experience_years": 3,
+"current_value": 13.0
+},
+{
+"id": "cade-cunningham-det",
+"name": "Cade Cunningham",
+"team": "Detroit Pistons",
+"kind": "veteran",
+"position": "G",
+"experience_years": 4,
+"current_value": 33.0
+},
+{
+"id": "jalen-duren-det",
+"name": "Jalen Duren",
+"team": "Detroit Pistons",
+"kind": "veteran",
+"position": "C",
+"experience_years": 3,
+"current_value": 22.0
+},
+{
+"id": "javonte-green-det",
+"name": "Javonte Green",
+"team": "Detroit Pistons",
+"kind": "veteran",
+"position": "G",
+"experience_years": 6,
+"current_value": 6.0
+},
+{
+"id": "tobias-harris-det",
+"name": "Tobias Harris",
+"team": "Detroit Pistons",
+"kind": "veteran",
+"position": "F",
+"experience_years": 14,
+"current_value": 15.0
+},
+{
+"id": "ronald-holland-ii-det",
+"name": "Ronald Holland II",
+"team": "Detroit Pistons",
+"kind": "sophomore",
+"position": "F",
+"experience_years": 1,
+"current_value": 9.0
+},
+{
+"id": "kevin-huerter-det",
+"name": "Kevin Huerter",
+"team": "Detroit Pistons",
+"kind": "veteran",
+"position": "G",
+"experience_years": 7,
+"current_value": 11.0
+},
+{
+"id": "daniss-jenkins-det",
+"name": "Daniss Jenkins",
+"team": "Detroit Pistons",
+"kind": "sophomore",
+"position": "G",
+"experience_years": 1,
+"current_value": 4.0
+},
+{
+"id": "isaac-jones-det",
+"name": "Isaac Jones",
+"team": "Detroit Pistons",
+"kind": "sophomore",
+"position": "C",
+"experience_years": 1,
+"current_value": 4.0
+},
+{
+"id": "chaz-lanier-det",
+"name": "Chaz Lanier",
+"team": "Detroit Pistons",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 6.0
+},
+{
+"id": "caris-levert-det",
+"name": "Caris LeVert",
+"team": "Detroit Pistons",
+"kind": "veteran",
+"position": "G",
+"experience_years": 9,
+"current_value": 15.0
+},
+{
+"id": "wendell-moore-jr-det",
+"name": "Wendell Moore Jr.",
+"team": "Detroit Pistons",
+"kind": "veteran",
+"position": "F",
+"experience_years": 3,
+"current_value": 5.0
+},
+{
+"id": "paul-reed-det",
+"name": "Paul Reed",
+"team": "Detroit Pistons",
+"kind": "veteran",
+"position": "F",
+"experience_years": 5,
+"current_value": 9.0
+},
+{
+"id": "duncan-robinson-det",
+"name": "Duncan Robinson",
+"team": "Detroit Pistons",
+"kind": "veteran",
+"position": "F",
+"experience_years": 7,
+"current_value": 12.0
+},
+{
+"id": "marcus-sasser-det",
+"name": "Marcus Sasser",
+"team": "Detroit Pistons",
+"kind": "veteran",
+"position": "G",
+"experience_years": 2,
+"current_value": 10.0
+},
+{
+"id": "tolu-smith-det",
+"name": "Tolu Smith",
+"team": "Detroit Pistons",
+"kind": "sophomore",
+"position": "F",
+"experience_years": 1,
+"current_value": 4.0
+},
+{
+"id": "isaiah-stewart-det",
+"name": "Isaiah Stewart",
+"team": "Detroit Pistons",
+"kind": "veteran",
+"position": "F",
+"experience_years": 5,
+"current_value": 14.0
+},
+{
+"id": "ausar-thompson-det",
+"name": "Ausar Thompson",
+"team": "Detroit Pistons",
+"kind": "veteran",
+"position": "G",
+"experience_years": 2,
+"current_value": 18.0
+},
+{
+"id": "charles-bassey-gs",
+"name": "Charles Bassey",
+"team": "Golden State Warriors",
+"kind": "veteran",
+"position": "C",
+"experience_years": 4,
+"current_value": 6.0
+},
+{
+"id": "jimmy-butler-iii-gs",
+"name": "Jimmy Butler III",
+"team": "Golden State Warriors",
+"kind": "veteran",
+"position": "F",
+"experience_years": 14,
+"current_value": 29.0
+},
+{
+"id": "lj-cryer-gs",
+"name": "LJ Cryer",
+"team": "Golden State Warriors",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 5.0
+},
+{
+"id": "seth-curry-gs",
+"name": "Seth Curry",
+"team": "Golden State Warriors",
+"kind": "veteran",
+"position": "G",
+"experience_years": 12,
+"current_value": 9.0
+},
+{
+"id": "stephen-curry-gs",
+"name": "Stephen Curry",
+"team": "Golden State Warriors",
+"kind": "veteran",
+"position": "G",
+"experience_years": 16,
+"current_value": 31.0
+},
+{
+"id": "draymond-green-gs",
+"name": "Draymond Green",
+"team": "Golden State Warriors",
+"kind": "veteran",
+"position": "F",
+"experience_years": 13,
+"current_value": 19.0
+},
+{
+"id": "al-horford-gs",
+"name": "Al Horford",
+"team": "Golden State Warriors",
+"kind": "veteran",
+"position": "C",
+"experience_years": 18,
+"current_value": 13.0
+},
+{
+"id": "malevy-leons-gs",
+"name": "Malevy Leons",
+"team": "Golden State Warriors",
+"kind": "sophomore",
+"position": "F",
+"experience_years": 1,
+"current_value": 4.0
+},
+{
+"id": "de-anthony-melton-gs",
+"name": "De'Anthony Melton",
+"team": "Golden State Warriors",
+"kind": "veteran",
+"position": "G",
+"experience_years": 7,
+"current_value": 13.0
+},
+{
+"id": "moses-moody-gs",
+"name": "Moses Moody",
+"team": "Golden State Warriors",
+"kind": "veteran",
+"position": "G",
+"experience_years": 4,
+"current_value": 14.0
+},
+{
+"id": "gary-payton-ii-gs",
+"name": "Gary Payton II",
+"team": "Golden State Warriors",
+"kind": "veteran",
+"position": "G",
+"experience_years": 9,
+"current_value": 11.0
+},
+{
+"id": "brandin-podziemski-gs",
+"name": "Brandin Podziemski",
+"team": "Golden State Warriors",
+"kind": "veteran",
+"position": "G",
+"experience_years": 2,
+"current_value": 15.0
+},
+{
+"id": "kristaps-porzingis-gs",
+"name": "Kristaps Porzingis",
+"team": "Golden State Warriors",
+"kind": "veteran",
+"position": "C",
+"experience_years": 10,
+"current_value": 23.0
+},
+{
+"id": "quinten-post-gs",
+"name": "Quinten Post",
+"team": "Golden State Warriors",
+"kind": "sophomore",
+"position": "C",
+"experience_years": 1,
+"current_value": 9.0
+},
+{
+"id": "will-richard-gs",
+"name": "Will Richard",
+"team": "Golden State Warriors",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 5.0
+},
+{
+"id": "gui-santos-gs",
+"name": "Gui Santos",
+"team": "Golden State Warriors",
+"kind": "veteran",
+"position": "F",
+"experience_years": 2,
+"current_value": 8.0
+},
+{
+"id": "pat-spencer-gs",
+"name": "Pat Spencer",
+"team": "Golden State Warriors",
+"kind": "veteran",
+"position": "G",
+"experience_years": 2,
+"current_value": 5.0
+},
+{
+"id": "nate-williams-gs",
+"name": "Nate Williams",
+"team": "Golden State Warriors",
+"kind": "veteran",
+"position": "G",
+"experience_years": 3,
+"current_value": 4.0
+},
+{
+"id": "omer-yurtseven-gs",
+"name": "Omer Yurtseven",
+"team": "Golden State Warriors",
+"kind": "veteran",
+"position": "C",
+"experience_years": 3,
+"current_value": 6.0
+},
+{
+"id": "steven-adams-hou",
+"name": "Steven Adams",
+"team": "Houston Rockets",
+"kind": "veteran",
+"position": "C",
+"experience_years": 12,
+"current_value": 12.0
+},
+{
+"id": "clint-capela-hou",
+"name": "Clint Capela",
+"team": "Houston Rockets",
+"kind": "veteran",
+"position": "C",
+"experience_years": 11,
+"current_value": 13.0
+},
+{
+"id": "isaiah-crawford-hou",
+"name": "Isaiah Crawford",
+"team": "Houston Rockets",
+"kind": "sophomore",
+"position": "F",
+"experience_years": 1,
+"current_value": 4.0
+},
+{
+"id": "jd-davison-hou",
+"name": "JD Davison",
+"team": "Houston Rockets",
+"kind": "veteran",
+"position": "G",
+"experience_years": 3,
+"current_value": 5.0
+},
+{
+"id": "kevin-durant-hou",
+"name": "Kevin Durant",
+"team": "Houston Rockets",
+"kind": "veteran",
+"position": "F",
+"experience_years": 18,
+"current_value": 32.0
+},
+{
+"id": "tari-eason-hou",
+"name": "Tari Eason",
+"team": "Houston Rockets",
+"kind": "veteran",
+"position": "F",
+"experience_years": 3,
+"current_value": 16.0
+},
+{
+"id": "dorian-finney-smith-hou",
+"name": "Dorian Finney-Smith",
+"team": "Houston Rockets",
+"kind": "veteran",
+"position": "F",
+"experience_years": 9,
+"current_value": 14.0
+},
+{
+"id": "jeff-green-hou",
+"name": "Jeff Green",
+"team": "Houston Rockets",
+"kind": "veteran",
+"position": "F",
+"experience_years": 18,
+"current_value": 6.0
+},
+{
+"id": "aaron-holiday-hou",
+"name": "Aaron Holiday",
+"team": "Houston Rockets",
+"kind": "veteran",
+"position": "G",
+"experience_years": 7,
+"current_value": 8.0
+},
+{
+"id": "tristen-newton-hou",
+"name": "Tristen Newton",
+"team": "Houston Rockets",
+"kind": "sophomore",
+"position": "G",
+"experience_years": 1,
+"current_value": 4.0
+},
+{
+"id": "josh-okogie-hou",
+"name": "Josh Okogie",
+"team": "Houston Rockets",
+"kind": "veteran",
+"position": "G",
+"experience_years": 7,
+"current_value": 8.0
+},
+{
+"id": "alperen-sengun-hou",
+"name": "Alperen Sengun",
+"team": "Houston Rockets",
+"kind": "veteran",
+"position": "C",
+"experience_years": 4,
+"current_value": 30.0
+},
+{
+"id": "reed-sheppard-hou",
+"name": "Reed Sheppard",
+"team": "Houston Rockets",
+"kind": "sophomore",
+"position": "G",
+"experience_years": 1,
+"current_value": 12.0
+},
+{
+"id": "jabari-smith-jr-hou",
+"name": "Jabari Smith Jr.",
+"team": "Houston Rockets",
+"kind": "veteran",
+"position": "F",
+"experience_years": 3,
+"current_value": 17.0
+},
+{
+"id": "jae-sean-tate-hou",
+"name": "Jae'Sean Tate",
+"team": "Houston Rockets",
+"kind": "veteran",
+"position": "F",
+"experience_years": 5,
+"current_value": 7.0
+},
+{
+"id": "amen-thompson-hou",
+"name": "Amen Thompson",
+"team": "Houston Rockets",
+"kind": "veteran",
+"position": "G",
+"experience_years": 2,
+"current_value": 25.0
+},
+{
+"id": "fred-vanvleet-hou",
+"name": "Fred VanVleet",
+"team": "Houston Rockets",
+"kind": "veteran",
+"position": "G",
+"experience_years": 9,
+"current_value": 20.0
+},
+{
+"id": "kobe-brown-ind",
+"name": "Kobe Brown",
+"team": "Indiana Pacers",
+"kind": "veteran",
+"position": "G",
+"experience_years": 2,
+"current_value": 5.0
+},
+{
+"id": "johnny-furphy-ind",
+"name": "Johnny Furphy",
+"team": "Indiana Pacers",
+"kind": "sophomore",
+"position": "G",
+"experience_years": 1,
+"current_value": 7.0
+},
+{
+"id": "tyrese-haliburton-ind",
+"name": "Tyrese Haliburton",
+"team": "Indiana Pacers",
+"kind": "veteran",
+"position": "G",
+"experience_years": 5,
+"current_value": 33.0
+},
+{
+"id": "jay-huff-ind",
+"name": "Jay Huff",
+"team": "Indiana Pacers",
+"kind": "veteran",
+"position": "C",
+"experience_years": 4,
+"current_value": 9.0
+},
+{
+"id": "quenton-jackson-ind",
+"name": "Quenton Jackson",
+"team": "Indiana Pacers",
+"kind": "veteran",
+"position": "G",
+"experience_years": 3,
+"current_value": 6.0
+},
+{
+"id": "kam-jones-ind",
+"name": "Kam Jones",
+"team": "Indiana Pacers",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 6.0
+},
+{
+"id": "t-j-mcconnell-ind",
+"name": "T.J. McConnell",
+"team": "Indiana Pacers",
+"kind": "veteran",
+"position": "G",
+"experience_years": 10,
+"current_value": 16.0
+},
+{
+"id": "andrew-nembhard-ind",
+"name": "Andrew Nembhard",
+"team": "Indiana Pacers",
+"kind": "veteran",
+"position": "G",
+"experience_years": 3,
+"current_value": 18.0
+},
+{
+"id": "aaron-nesmith-ind",
+"name": "Aaron Nesmith",
+"team": "Indiana Pacers",
+"kind": "veteran",
+"position": "G",
+"experience_years": 5,
+"current_value": 16.0
+},
+{
+"id": "taelon-peter-ind",
+"name": "Taelon Peter",
+"team": "Indiana Pacers",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 4.0
+},
+{
+"id": "micah-potter-ind",
+"name": "Micah Potter",
+"team": "Indiana Pacers",
+"kind": "veteran",
+"position": "C",
+"experience_years": 4,
+"current_value": 5.0
+},
+{
+"id": "ben-sheppard-ind",
+"name": "Ben Sheppard",
+"team": "Indiana Pacers",
+"kind": "veteran",
+"position": "G",
+"experience_years": 2,
+"current_value": 10.0
+},
+{
+"id": "pascal-siakam-ind",
+"name": "Pascal Siakam",
+"team": "Indiana Pacers",
+"kind": "veteran",
+"position": "F",
+"experience_years": 9,
+"current_value": 30.0
+},
+{
+"id": "jalen-slawson-ind",
+"name": "Jalen Slawson",
+"team": "Indiana Pacers",
+"kind": "sophomore",
+"position": "F",
+"experience_years": 1,
+"current_value": 5.0
+},
+{
+"id": "ethan-thompson-ind",
+"name": "Ethan Thompson",
+"team": "Indiana Pacers",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 4.0
+},
+{
+"id": "obi-toppin-ind",
+"name": "Obi Toppin",
+"team": "Indiana Pacers",
+"kind": "veteran",
+"position": "F",
+"experience_years": 5,
+"current_value": 15.0
+},
+{
+"id": "jarace-walker-ind",
+"name": "Jarace Walker",
+"team": "Indiana Pacers",
+"kind": "veteran",
+"position": "F",
+"experience_years": 2,
+"current_value": 12.0
+},
+{
+"id": "ivica-zubac-ind",
+"name": "Ivica Zubac",
+"team": "Indiana Pacers",
+"kind": "veteran",
+"position": "C",
+"experience_years": 9,
+"current_value": 26.0
+},
+{
+"id": "nicolas-batum-lac",
+"name": "Nicolas Batum",
+"team": "LA Clippers",
+"kind": "veteran",
+"position": "F",
+"experience_years": 17,
+"current_value": 9.0
+},
+{
+"id": "bradley-beal-lac",
+"name": "Bradley Beal",
+"team": "LA Clippers",
+"kind": "veteran",
+"position": "G",
+"experience_years": 13,
+"current_value": 22.0
+},
+{
+"id": "bogdan-bogdanovic-lac",
+"name": "Bogdan Bogdanovic",
+"team": "LA Clippers",
+"kind": "veteran",
+"position": "G",
+"experience_years": 8,
+"current_value": 17.0
+},
+{
+"id": "cam-christie-lac",
+"name": "Cam Christie",
+"team": "LA Clippers",
+"kind": "sophomore",
+"position": "G",
+"experience_years": 1,
+"current_value": 6.0
+},
+{
+"id": "john-collins-lac",
+"name": "John Collins",
+"team": "LA Clippers",
+"kind": "veteran",
+"position": "F",
+"experience_years": 8,
+"current_value": 19.0
+},
+{
+"id": "kris-dunn-lac",
+"name": "Kris Dunn",
+"team": "LA Clippers",
+"kind": "veteran",
+"position": "G",
+"experience_years": 9,
+"current_value": 13.0
+},
+{
+"id": "darius-garland-lac",
+"name": "Darius Garland",
+"team": "LA Clippers",
+"kind": "veteran",
+"position": "G",
+"experience_years": 6,
+"current_value": 28.0
+},
+{
+"id": "isaiah-jackson-lac",
+"name": "Isaiah Jackson",
+"team": "LA Clippers",
+"kind": "veteran",
+"position": "F",
+"experience_years": 4,
+"current_value": 12.0
+},
+{
+"id": "derrick-jones-jr-lac",
+"name": "Derrick Jones Jr.",
+"team": "LA Clippers",
+"kind": "veteran",
+"position": "F",
+"experience_years": 9,
+"current_value": 12.0
+},
+{
+"id": "kawhi-leonard-lac",
+"name": "Kawhi Leonard",
+"team": "LA Clippers",
+"kind": "veteran",
+"position": "F",
+"experience_years": 14,
+"current_value": 32.0
+},
+{
+"id": "brook-lopez-lac",
+"name": "Brook Lopez",
+"team": "LA Clippers",
+"kind": "veteran",
+"position": "C",
+"experience_years": 17,
+"current_value": 17.0
+},
+{
+"id": "bennedict-mathurin-lac",
+"name": "Bennedict Mathurin",
+"team": "LA Clippers",
+"kind": "veteran",
+"position": "G",
+"experience_years": 3,
+"current_value": 21.0
+},
+{
+"id": "jordan-miller-lac",
+"name": "Jordan Miller",
+"team": "LA Clippers",
+"kind": "veteran",
+"position": "G",
+"experience_years": 2,
+"current_value": 7.0
+},
+{
+"id": "yanic-konan-niederhauser-lac",
+"name": "Yanic Konan Niederhauser",
+"team": "LA Clippers",
+"kind": "rookie",
+"position": "C",
+"experience_years": 0,
+"current_value": 5.0
+},
+{
+"id": "norchad-omier-lac",
+"name": "Norchad Omier",
+"team": "LA Clippers",
+"kind": "rookie",
+"position": "F",
+"experience_years": 0,
+"current_value": 5.0
+},
+{
+"id": "sean-pedulla-lac",
+"name": "Sean Pedulla",
+"team": "LA Clippers",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 4.0
+},
+{
+"id": "kobe-sanders-lac",
+"name": "Kobe Sanders",
+"team": "LA Clippers",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 4.0
+},
+{
+"id": "tyty-washington-jr-lac",
+"name": "TyTy Washington Jr.",
+"team": "LA Clippers",
+"kind": "veteran",
+"position": "G",
+"experience_years": 3,
+"current_value": 6.0
+},
+{
+"id": "deandre-ayton-lal",
+"name": "Deandre Ayton",
+"team": "Los Angeles Lakers",
+"kind": "veteran",
+"position": "C",
+"experience_years": 7,
+"current_value": 22.0
+},
+{
+"id": "luka-doncic-lal",
+"name": "Luka Doncic",
+"team": "Los Angeles Lakers",
+"kind": "veteran",
+"position": "G",
+"experience_years": 7,
+"current_value": 44.0
+},
+{
+"id": "rui-hachimura-lal",
+"name": "Rui Hachimura",
+"team": "Los Angeles Lakers",
+"kind": "veteran",
+"position": "F",
+"experience_years": 6,
+"current_value": 17.0
+},
+{
+"id": "jaxson-hayes-lal",
+"name": "Jaxson Hayes",
+"team": "Los Angeles Lakers",
+"kind": "veteran",
+"position": "C",
+"experience_years": 6,
+"current_value": 12.0
+},
+{
+"id": "bronny-james-lal",
+"name": "Bronny James",
+"team": "Los Angeles Lakers",
+"kind": "sophomore",
+"position": "G",
+"experience_years": 1,
+"current_value": 6.0
+},
+{
+"id": "lebron-james-lal",
+"name": "LeBron James",
+"team": "Los Angeles Lakers",
+"kind": "veteran",
+"position": "F",
+"experience_years": 22,
+"current_value": 35.0
+},
+{
+"id": "luke-kennard-lal",
+"name": "Luke Kennard",
+"team": "Los Angeles Lakers",
+"kind": "veteran",
+"position": "G",
+"experience_years": 8,
+"current_value": 12.0
+},
+{
+"id": "maxi-kleber-lal",
+"name": "Maxi Kleber",
+"team": "Los Angeles Lakers",
+"kind": "veteran",
+"position": "F",
+"experience_years": 8,
+"current_value": 8.0
+},
+{
+"id": "dalton-knecht-lal",
+"name": "Dalton Knecht",
+"team": "Los Angeles Lakers",
+"kind": "sophomore",
+"position": "F",
+"experience_years": 1,
+"current_value": 13.0
+},
+{
+"id": "jake-laravia-lal",
+"name": "Jake LaRavia",
+"team": "Los Angeles Lakers",
+"kind": "veteran",
+"position": "F",
+"experience_years": 3,
+"current_value": 11.0
+},
+{
+"id": "chris-manon-lal",
+"name": "Chris Manon",
+"team": "Los Angeles Lakers",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 4.0
+},
+{
+"id": "austin-reaves-lal",
+"name": "Austin Reaves",
+"team": "Los Angeles Lakers",
+"kind": "veteran",
+"position": "G",
+"experience_years": 4,
+"current_value": 27.0
+},
+{
+"id": "marcus-smart-lal",
+"name": "Marcus Smart",
+"team": "Los Angeles Lakers",
+"kind": "veteran",
+"position": "G",
+"experience_years": 11,
+"current_value": 14.0
+},
+{
+"id": "nick-smith-jr-lal",
+"name": "Nick Smith Jr.",
+"team": "Los Angeles Lakers",
+"kind": "veteran",
+"position": "G",
+"experience_years": 2,
+"current_value": 8.0
+},
+{
+"id": "adou-thiero-lal",
+"name": "Adou Thiero",
+"team": "Los Angeles Lakers",
+"kind": "rookie",
+"position": "F",
+"experience_years": 0,
+"current_value": 5.0
+},
+{
+"id": "drew-timme-lal",
+"name": "Drew Timme",
+"team": "Los Angeles Lakers",
+"kind": "sophomore",
+"position": "F",
+"experience_years": 1,
+"current_value": 6.0
+},
+{
+"id": "jarred-vanderbilt-lal",
+"name": "Jarred Vanderbilt",
+"team": "Los Angeles Lakers",
+"kind": "veteran",
+"position": "F",
+"experience_years": 7,
+"current_value": 13.0
+},
+{
+"id": "santi-aldama-mem",
+"name": "Santi Aldama",
+"team": "Memphis Grizzlies",
+"kind": "veteran",
+"position": "F",
+"experience_years": 4,
+"current_value": 16.0
+},
+{
+"id": "adama-bal-mem",
+"name": "Adama Bal",
+"team": "Memphis Grizzlies",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 4.0
+},
+{
+"id": "kentavious-caldwell-pope-mem",
+"name": "Kentavious Caldwell-Pope",
+"team": "Memphis Grizzlies",
+"kind": "veteran",
+"position": "G",
+"experience_years": 12,
+"current_value": 14.0
+},
+{
+"id": "walter-clayton-jr-mem",
+"name": "Walter Clayton Jr.",
+"team": "Memphis Grizzlies",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 8.0
+},
+{
+"id": "cedric-coward-mem",
+"name": "Cedric Coward",
+"team": "Memphis Grizzlies",
+"kind": "rookie",
+"position": "F",
+"experience_years": 0,
+"current_value": 7.0
+},
+{
+"id": "zach-edey-mem",
+"name": "Zach Edey",
+"team": "Memphis Grizzlies",
+"kind": "sophomore",
+"position": "C",
+"experience_years": 1,
+"current_value": 16.0
+},
+{
+"id": "taj-gibson-mem",
+"name": "Taj Gibson",
+"team": "Memphis Grizzlies",
+"kind": "veteran",
+"position": "F",
+"experience_years": 16,
+"current_value": 4.0
+},
+{
+"id": "taylor-hendricks-mem",
+"name": "Taylor Hendricks",
+"team": "Memphis Grizzlies",
+"kind": "veteran",
+"position": "F",
+"experience_years": 2,
+"current_value": 9.0
+},
+{
+"id": "gg-jackson-mem",
+"name": "GG Jackson",
+"team": "Memphis Grizzlies",
+"kind": "veteran",
+"position": "F",
+"experience_years": 2,
+"current_value": 12.0
+},
+{
+"id": "ty-jerome-mem",
+"name": "Ty Jerome",
+"team": "Memphis Grizzlies",
+"kind": "veteran",
+"position": "G",
+"experience_years": 6,
+"current_value": 16.0
+},
+{
+"id": "jahmai-mashack-mem",
+"name": "Jahmai Mashack",
+"team": "Memphis Grizzlies",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 4.0
+},
+{
+"id": "ja-morant-mem",
+"name": "Ja Morant",
+"team": "Memphis Grizzlies",
+"kind": "veteran",
+"position": "G",
+"experience_years": 6,
+"current_value": 30.0
+},
+{
+"id": "toby-okani-mem",
+"name": "Toby Okani",
+"team": "Memphis Grizzlies",
+"kind": "rookie",
+"position": "F",
+"experience_years": 0,
+"current_value": 4.0
+},
+{
+"id": "scotty-pippen-jr-mem",
+"name": "Scotty Pippen Jr.",
+"team": "Memphis Grizzlies",
+"kind": "veteran",
+"position": "G",
+"experience_years": 3,
+"current_value": 11.0
+},
+{
+"id": "olivier-maxence-prosper-mem",
+"name": "Olivier-Maxence Prosper",
+"team": "Memphis Grizzlies",
+"kind": "veteran",
+"position": "F",
+"experience_years": 2,
+"current_value": 7.0
+},
+{
+"id": "rayan-rupert-mem",
+"name": "Rayan Rupert",
+"team": "Memphis Grizzlies",
+"kind": "veteran",
+"position": "G",
+"experience_years": 2,
+"current_value": 6.0
+},
+{
+"id": "javon-small-mem",
+"name": "Javon Small",
+"team": "Memphis Grizzlies",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 4.0
+},
+{
+"id": "cam-spencer-mem",
+"name": "Cam Spencer",
+"team": "Memphis Grizzlies",
+"kind": "sophomore",
+"position": "G",
+"experience_years": 1,
+"current_value": 6.0
+},
+{
+"id": "jaylen-wells-mem",
+"name": "Jaylen Wells",
+"team": "Memphis Grizzlies",
+"kind": "sophomore",
+"position": "F",
+"experience_years": 1,
+"current_value": 13.0
+},
+{
+"id": "dariq-whitehead-mem",
+"name": "Dariq Whitehead",
+"team": "Memphis Grizzlies",
+"kind": "sophomore",
+"position": "F",
+"experience_years": 1,
+"current_value": 6.0
+},
+{
+"id": "lucas-williamson-mem",
+"name": "Lucas Williamson",
+"team": "Memphis Grizzlies",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 4.0
+},
+{
+"id": "bam-adebayo-mia",
+"name": "Bam Adebayo",
+"team": "Miami Heat",
+"kind": "veteran",
+"position": "C",
+"experience_years": 8,
+"current_value": 29.0
+},
+{
+"id": "simone-fontecchio-mia",
+"name": "Simone Fontecchio",
+"team": "Miami Heat",
+"kind": "veteran",
+"position": "F",
+"experience_years": 3,
+"current_value": 10.0
+},
+{
+"id": "myron-gardner-mia",
+"name": "Myron Gardner",
+"team": "Miami Heat",
+"kind": "rookie",
+"position": "F",
+"experience_years": 0,
+"current_value": 4.0
+},
+{
+"id": "vladislav-goldin-mia",
+"name": "Vladislav Goldin",
+"team": "Miami Heat",
+"kind": "rookie",
+"position": "C",
+"experience_years": 0,
+"current_value": 5.0
+},
+{
+"id": "tyler-herro-mia",
+"name": "Tyler Herro",
+"team": "Miami Heat",
+"kind": "veteran",
+"position": "G",
+"experience_years": 6,
+"current_value": 28.0
+},
+{
+"id": "kasparas-jakucionis-mia",
+"name": "Kasparas Jakucionis",
+"team": "Miami Heat",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 8.0
+},
+{
+"id": "jaime-jaquez-jr-mia",
+"name": "Jaime Jaquez Jr.",
+"team": "Miami Heat",
+"kind": "veteran",
+"position": "F",
+"experience_years": 2,
+"current_value": 14.0
+},
+{
+"id": "keshad-johnson-mia",
+"name": "Keshad Johnson",
+"team": "Miami Heat",
+"kind": "sophomore",
+"position": "F",
+"experience_years": 1,
+"current_value": 5.0
+},
+{
+"id": "nikola-jovic-mia",
+"name": "Nikola Jovic",
+"team": "Miami Heat",
+"kind": "veteran",
+"position": "F",
+"experience_years": 3,
+"current_value": 12.0
+},
+{
+"id": "trevor-keels-mia",
+"name": "Trevor Keels",
+"team": "Miami Heat",
+"kind": "sophomore",
+"position": "G",
+"experience_years": 1,
+"current_value": 4.0
+},
+{
+"id": "pelle-larsson-mia",
+"name": "Pelle Larsson",
+"team": "Miami Heat",
+"kind": "sophomore",
+"position": "G",
+"experience_years": 1,
+"current_value": 7.0
+},
+{
+"id": "davion-mitchell-mia",
+"name": "Davion Mitchell",
+"team": "Miami Heat",
+"kind": "veteran",
+"position": "G",
+"experience_years": 4,
+"current_value": 13.0
+},
+{
+"id": "norman-powell-mia",
+"name": "Norman Powell",
+"team": "Miami Heat",
+"kind": "veteran",
+"position": "G",
+"experience_years": 10,
+"current_value": 19.0
+},
+{
+"id": "dru-smith-mia",
+"name": "Dru Smith",
+"team": "Miami Heat",
+"kind": "veteran",
+"position": "G",
+"experience_years": 3,
+"current_value": 6.0
+},
+{
+"id": "kel-el-ware-mia",
+"name": "Kel'el Ware",
+"team": "Miami Heat",
+"kind": "sophomore",
+"position": "C",
+"experience_years": 1,
+"current_value": 15.0
+},
+{
+"id": "andrew-wiggins-mia",
+"name": "Andrew Wiggins",
+"team": "Miami Heat",
+"kind": "veteran",
+"position": "F",
+"experience_years": 11,
+"current_value": 19.0
+},
+{
+"id": "jahmir-young-mia",
+"name": "Jahmir Young",
+"team": "Miami Heat",
+"kind": "sophomore",
+"position": "G",
+"experience_years": 1,
+"current_value": 4.0
+},
+{
+"id": "alex-antetokounmpo-mil",
+"name": "Alex Antetokounmpo",
+"team": "Milwaukee Bucks",
+"kind": "rookie",
+"position": "F",
+"experience_years": 0,
+"current_value": 3.0
+},
+{
+"id": "giannis-antetokounmpo-mil",
+"name": "Giannis Antetokounmpo",
+"team": "Milwaukee Bucks",
+"kind": "veteran",
+"position": "F",
+"experience_years": 12,
+"current_value": 44.0
+},
+{
+"id": "thanasis-antetokounmpo-mil",
+"name": "Thanasis Antetokounmpo",
+"team": "Milwaukee Bucks",
+"kind": "veteran",
+"position": "F",
+"experience_years": 6,
+"current_value": 4.0
+},
+{
+"id": "ousmane-dieng-mil",
+"name": "Ousmane Dieng",
+"team": "Milwaukee Bucks",
+"kind": "veteran",
+"position": "F",
+"experience_years": 3,
+"current_value": 7.0
+},
+{
+"id": "aj-green-mil",
+"name": "AJ Green",
+"team": "Milwaukee Bucks",
+"kind": "veteran",
+"position": "G",
+"experience_years": 3,
+"current_value": 10.0
+},
+{
+"id": "gary-harris-mil",
+"name": "Gary Harris",
+"team": "Milwaukee Bucks",
+"kind": "veteran",
+"position": "G",
+"experience_years": 11,
+"current_value": 8.0
+},
+{
+"id": "andre-jackson-jr-mil",
+"name": "Andre Jackson Jr.",
+"team": "Milwaukee Bucks",
+"kind": "veteran",
+"position": "G",
+"experience_years": 2,
+"current_value": 8.0
+},
+{
+"id": "kyle-kuzma-mil",
+"name": "Kyle Kuzma",
+"team": "Milwaukee Bucks",
+"kind": "veteran",
+"position": "F",
+"experience_years": 8,
+"current_value": 17.0
+},
+{
+"id": "pete-nance-mil",
+"name": "Pete Nance",
+"team": "Milwaukee Bucks",
+"kind": "veteran",
+"position": "F",
+"experience_years": 2,
+"current_value": 4.0
+},
+{
+"id": "kevin-porter-jr-mil",
+"name": "Kevin Porter Jr.",
+"team": "Milwaukee Bucks",
+"kind": "veteran",
+"position": "G",
+"experience_years": 5,
+"current_value": 14.0
+},
+{
+"id": "bobby-portis-mil",
+"name": "Bobby Portis",
+"team": "Milwaukee Bucks",
+"kind": "veteran",
+"position": "F",
+"experience_years": 10,
+"current_value": 17.0
+},
+{
+"id": "taurean-prince-mil",
+"name": "Taurean Prince",
+"team": "Milwaukee Bucks",
+"kind": "veteran",
+"position": "F",
+"experience_years": 9,
+"current_value": 9.0
+},
+{
+"id": "ryan-rollins-mil",
+"name": "Ryan Rollins",
+"team": "Milwaukee Bucks",
+"kind": "veteran",
+"position": "G",
+"experience_years": 3,
+"current_value": 12.0
+},
+{
+"id": "cormac-ryan-mil",
+"name": "Cormac Ryan",
+"team": "Milwaukee Bucks",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 4.0
+},
+{
+"id": "jericho-sims-mil",
+"name": "Jericho Sims",
+"team": "Milwaukee Bucks",
+"kind": "veteran",
+"position": "C",
+"experience_years": 4,
+"current_value": 8.0
+},
+{
+"id": "gary-trent-jr-mil",
+"name": "Gary Trent Jr.",
+"team": "Milwaukee Bucks",
+"kind": "veteran",
+"position": "G",
+"experience_years": 7,
+"current_value": 13.0
+},
+{
+"id": "myles-turner-mil",
+"name": "Myles Turner",
+"team": "Milwaukee Bucks",
+"kind": "veteran",
+"position": "C",
+"experience_years": 10,
+"current_value": 21.0
+},
+{
+"id": "kyle-anderson-min",
+"name": "Kyle Anderson",
+"team": "Minnesota Timberwolves",
+"kind": "veteran",
+"position": "F",
+"experience_years": 11,
+"current_value": 11.0
+},
+{
+"id": "joan-beringer-min",
+"name": "Joan Beringer",
+"team": "Minnesota Timberwolves",
+"kind": "rookie",
+"position": "F",
+"experience_years": 0,
+"current_value": 7.0
+},
+{
+"id": "jaylen-clark-min",
+"name": "Jaylen Clark",
+"team": "Minnesota Timberwolves",
+"kind": "sophomore",
+"position": "G",
+"experience_years": 1,
+"current_value": 8.0
+},
+{
+"id": "mike-conley-min",
+"name": "Mike Conley",
+"team": "Minnesota Timberwolves",
+"kind": "veteran",
+"position": "G",
+"experience_years": 18,
+"current_value": 13.0
+},
+{
+"id": "donte-divincenzo-min",
+"name": "Donte DiVincenzo",
+"team": "Minnesota Timberwolves",
+"kind": "veteran",
+"position": "G",
+"experience_years": 7,
+"current_value": 18.0
+},
+{
+"id": "ayo-dosunmu-min",
+"name": "Ayo Dosunmu",
+"team": "Minnesota Timberwolves",
+"kind": "veteran",
+"position": "G",
+"experience_years": 4,
+"current_value": 12.0
+},
+{
+"id": "anthony-edwards-min",
+"name": "Anthony Edwards",
+"team": "Minnesota Timberwolves",
+"kind": "veteran",
+"position": "G",
+"experience_years": 5,
+"current_value": 39.0
+},
+{
+"id": "enrique-freeman-min",
+"name": "Enrique Freeman",
+"team": "Minnesota Timberwolves",
+"kind": "sophomore",
+"position": "F",
+"experience_years": 1,
+"current_value": 6.0
+},
+{
+"id": "rudy-gobert-min",
+"name": "Rudy Gobert",
+"team": "Minnesota Timberwolves",
+"kind": "veteran",
+"position": "C",
+"experience_years": 12,
+"current_value": 26.0
+},
+{
+"id": "bones-hyland-min",
+"name": "Bones Hyland",
+"team": "Minnesota Timberwolves",
+"kind": "veteran",
+"position": "G",
+"experience_years": 4,
+"current_value": 8.0
+},
+{
+"id": "joe-ingles-min",
+"name": "Joe Ingles",
+"team": "Minnesota Timberwolves",
+"kind": "veteran",
+"position": "F",
+"experience_years": 11,
+"current_value": 7.0
+},
+{
+"id": "jaden-mcdaniels-min",
+"name": "Jaden McDaniels",
+"team": "Minnesota Timberwolves",
+"kind": "veteran",
+"position": "F",
+"experience_years": 5,
+"current_value": 21.0
+},
+{
+"id": "julian-phillips-min",
+"name": "Julian Phillips",
+"team": "Minnesota Timberwolves",
+"kind": "veteran",
+"position": "F",
+"experience_years": 2,
+"current_value": 7.0
+},
+{
+"id": "zyon-pullin-min",
+"name": "Zyon Pullin",
+"team": "Minnesota Timberwolves",
+"kind": "sophomore",
+"position": "G",
+"experience_years": 1,
+"current_value": 5.0
+},
+{
+"id": "julius-randle-min",
+"name": "Julius Randle",
+"team": "Minnesota Timberwolves",
+"kind": "veteran",
+"position": "F",
+"experience_years": 11,
+"current_value": 28.0
+},
+{
+"id": "naz-reid-min",
+"name": "Naz Reid",
+"team": "Minnesota Timberwolves",
+"kind": "veteran",
+"position": "C",
+"experience_years": 6,
+"current_value": 22.0
+},
+{
+"id": "terrence-shannon-jr-min",
+"name": "Terrence Shannon Jr.",
+"team": "Minnesota Timberwolves",
+"kind": "sophomore",
+"position": "G",
+"experience_years": 1,
+"current_value": 13.0
+},
+{
+"id": "rocco-zikarsky-min",
+"name": "Rocco Zikarsky",
+"team": "Minnesota Timberwolves",
+"kind": "rookie",
+"position": "C",
+"experience_years": 0,
+"current_value": 4.0
+},
+{
+"id": "trey-alexander-no",
+"name": "Trey Alexander",
+"team": "New Orleans Pelicans",
+"kind": "sophomore",
+"position": "G",
+"experience_years": 1,
+"current_value": 5.0
+},
+{
+"id": "saddiq-bey-no",
+"name": "Saddiq Bey",
+"team": "New Orleans Pelicans",
+"kind": "veteran",
+"position": "G",
+"experience_years": 5,
+"current_value": 12.0
+},
+{
+"id": "hunter-dickinson-no",
+"name": "Hunter Dickinson",
+"team": "New Orleans Pelicans",
+"kind": "rookie",
+"position": "C",
+"experience_years": 0,
+"current_value": 8.0
+},
+{
+"id": "jeremiah-fears-no",
+"name": "Jeremiah Fears",
+"team": "New Orleans Pelicans",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 9.0
+},
+{
+"id": "jordan-hawkins-no",
+"name": "Jordan Hawkins",
+"team": "New Orleans Pelicans",
+"kind": "veteran",
+"position": "G",
+"experience_years": 2,
+"current_value": 10.0
+},
+{
+"id": "herbert-jones-no",
+"name": "Herbert Jones",
+"team": "New Orleans Pelicans",
+"kind": "veteran",
+"position": "F",
+"experience_years": 4,
+"current_value": 18.0
+},
+{
+"id": "deandre-jordan-no",
+"name": "DeAndre Jordan",
+"team": "New Orleans Pelicans",
+"kind": "veteran",
+"position": "C",
+"experience_years": 17,
+"current_value": 4.0
+},
+{
+"id": "kevon-looney-no",
+"name": "Kevon Looney",
+"team": "New Orleans Pelicans",
+"kind": "veteran",
+"position": "F",
+"experience_years": 10,
+"current_value": 8.0
+},
+{
+"id": "karlo-matkovic-no",
+"name": "Karlo Matkovic",
+"team": "New Orleans Pelicans",
+"kind": "sophomore",
+"position": "F",
+"experience_years": 1,
+"current_value": 6.0
+},
+{
+"id": "bryce-mcgowens-no",
+"name": "Bryce McGowens",
+"team": "New Orleans Pelicans",
+"kind": "veteran",
+"position": "G",
+"experience_years": 3,
+"current_value": 5.0
+},
+{
+"id": "yves-missi-no",
+"name": "Yves Missi",
+"team": "New Orleans Pelicans",
+"kind": "sophomore",
+"position": "C",
+"experience_years": 1,
+"current_value": 14.0
+},
+{
+"id": "trey-murphy-iii-no",
+"name": "Trey Murphy III",
+"team": "New Orleans Pelicans",
+"kind": "veteran",
+"position": "F",
+"experience_years": 4,
+"current_value": 22.0
+},
+{
+"id": "dejounte-murray-no",
+"name": "Dejounte Murray",
+"team": "New Orleans Pelicans",
+"kind": "veteran",
+"position": "G",
+"experience_years": 9,
+"current_value": 26.0
+},
+{
+"id": "josh-oduro-no",
+"name": "Josh Oduro",
+"team": "New Orleans Pelicans",
+"kind": "rookie",
+"position": "C",
+"experience_years": 0,
+"current_value": 4.0
+},
+{
+"id": "micah-peavy-no",
+"name": "Micah Peavy",
+"team": "New Orleans Pelicans",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 4.0
+},
+{
+"id": "jordan-poole-no",
+"name": "Jordan Poole",
+"team": "New Orleans Pelicans",
+"kind": "veteran",
+"position": "G",
+"experience_years": 6,
+"current_value": 20.0
+},
+{
+"id": "derik-queen-no",
+"name": "Derik Queen",
+"team": "New Orleans Pelicans",
+"kind": "rookie",
+"position": "C",
+"experience_years": 0,
+"current_value": 10.0
+},
+{
+"id": "zion-williamson-no",
+"name": "Zion Williamson",
+"team": "New Orleans Pelicans",
+"kind": "veteran",
+"position": "F",
+"experience_years": 6,
+"current_value": 29.0
+},
+{
+"id": "jose-alvarado-ny",
+"name": "Jose Alvarado",
+"team": "New York Knicks",
+"kind": "veteran",
+"position": "G",
+"experience_years": 4,
+"current_value": 11.0
+},
+{
+"id": "og-anunoby-ny",
+"name": "OG Anunoby",
+"team": "New York Knicks",
+"kind": "veteran",
+"position": "F",
+"experience_years": 8,
+"current_value": 24.0
+},
+{
+"id": "mikal-bridges-ny",
+"name": "Mikal Bridges",
+"team": "New York Knicks",
+"kind": "veteran",
+"position": "G",
+"experience_years": 7,
+"current_value": 23.0
+},
+{
+"id": "jalen-brunson-ny",
+"name": "Jalen Brunson",
+"team": "New York Knicks",
+"kind": "veteran",
+"position": "G",
+"experience_years": 7,
+"current_value": 33.0
+},
+{
+"id": "jordan-clarkson-ny",
+"name": "Jordan Clarkson",
+"team": "New York Knicks",
+"kind": "veteran",
+"position": "G",
+"experience_years": 11,
+"current_value": 14.0
+},
+{
+"id": "pacome-dadiet-ny",
+"name": "Pacome Dadiet",
+"team": "New York Knicks",
+"kind": "sophomore",
+"position": "F",
+"experience_years": 1,
+"current_value": 6.0
+},
+{
+"id": "mohamed-diawara-ny",
+"name": "Mohamed Diawara",
+"team": "New York Knicks",
+"kind": "rookie",
+"position": "F",
+"experience_years": 0,
+"current_value": 4.0
+},
+{
+"id": "josh-hart-ny",
+"name": "Josh Hart",
+"team": "New York Knicks",
+"kind": "veteran",
+"position": "G",
+"experience_years": 8,
+"current_value": 19.0
+},
+{
+"id": "ariel-hukporti-ny",
+"name": "Ariel Hukporti",
+"team": "New York Knicks",
+"kind": "sophomore",
+"position": "C",
+"experience_years": 1,
+"current_value": 6.0
+},
+{
+"id": "trey-jemison-iii-ny",
+"name": "Trey Jemison III",
+"team": "New York Knicks",
+"kind": "veteran",
+"position": "F",
+"experience_years": 2,
+"current_value": 4.0
+},
+{
+"id": "dillon-jones-ny",
+"name": "Dillon Jones",
+"team": "New York Knicks",
+"kind": "sophomore",
+"position": "F",
+"experience_years": 1,
+"current_value": 5.0
+},
+{
+"id": "tyler-kolek-ny",
+"name": "Tyler Kolek",
+"team": "New York Knicks",
+"kind": "sophomore",
+"position": "G",
+"experience_years": 1,
+"current_value": 6.0
+},
+{
+"id": "miles-mcbride-ny",
+"name": "Miles McBride",
+"team": "New York Knicks",
+"kind": "veteran",
+"position": "G",
+"experience_years": 4,
+"current_value": 13.0
+},
+{
+"id": "kevin-mccullar-jr-ny",
+"name": "Kevin McCullar Jr.",
+"team": "New York Knicks",
+"kind": "sophomore",
+"position": "G",
+"experience_years": 1,
+"current_value": 5.0
+},
+{
+"id": "mitchell-robinson-ny",
+"name": "Mitchell Robinson",
+"team": "New York Knicks",
+"kind": "veteran",
+"position": "C",
+"experience_years": 7,
+"current_value": 15.0
+},
+{
+"id": "landry-shamet-ny",
+"name": "Landry Shamet",
+"team": "New York Knicks",
+"kind": "veteran",
+"position": "G",
+"experience_years": 7,
+"current_value": 9.0
+},
+{
+"id": "jeremy-sochan-ny",
+"name": "Jeremy Sochan",
+"team": "New York Knicks",
+"kind": "veteran",
+"position": "F",
+"experience_years": 3,
+"current_value": 16.0
+},
+{
+"id": "karl-anthony-towns-ny",
+"name": "Karl-Anthony Towns",
+"team": "New York Knicks",
+"kind": "veteran",
+"position": "C",
+"experience_years": 10,
+"current_value": 34.0
+},
+{
+"id": "brooks-barnhizer-okc",
+"name": "Brooks Barnhizer",
+"team": "Oklahoma City Thunder",
+"kind": "rookie",
+"position": "F",
+"experience_years": 0,
+"current_value": 5.0
+},
+{
+"id": "branden-carlson-okc",
+"name": "Branden Carlson",
+"team": "Oklahoma City Thunder",
+"kind": "sophomore",
+"position": "C",
+"experience_years": 1,
+"current_value": 5.0
+},
+{
+"id": "alex-caruso-okc",
+"name": "Alex Caruso",
+"team": "Oklahoma City Thunder",
+"kind": "veteran",
+"position": "G",
+"experience_years": 8,
+"current_value": 17.0
+},
+{
+"id": "luguentz-dort-okc",
+"name": "Luguentz Dort",
+"team": "Oklahoma City Thunder",
+"kind": "veteran",
+"position": "G",
+"experience_years": 6,
+"current_value": 16.0
+},
+{
+"id": "shai-gilgeous-alexander-okc",
+"name": "Shai Gilgeous-Alexander",
+"team": "Oklahoma City Thunder",
+"kind": "veteran",
+"position": "G",
+"experience_years": 7,
+"current_value": 44.0
+},
+{
+"id": "isaiah-hartenstein-okc",
+"name": "Isaiah Hartenstein",
+"team": "Oklahoma City Thunder",
+"kind": "veteran",
+"position": "C",
+"experience_years": 7,
+"current_value": 21.0
+},
+{
+"id": "chet-holmgren-okc",
+"name": "Chet Holmgren",
+"team": "Oklahoma City Thunder",
+"kind": "veteran",
+"position": "C",
+"experience_years": 2,
+"current_value": 30.0
+},
+{
+"id": "isaiah-joe-okc",
+"name": "Isaiah Joe",
+"team": "Oklahoma City Thunder",
+"kind": "veteran",
+"position": "G",
+"experience_years": 5,
+"current_value": 13.0
+},
+{
+"id": "jared-mccain-okc",
+"name": "Jared McCain",
+"team": "Oklahoma City Thunder",
+"kind": "sophomore",
+"position": "G",
+"experience_years": 1,
+"current_value": 16.0
+},
+{
+"id": "ajay-mitchell-okc",
+"name": "Ajay Mitchell",
+"team": "Oklahoma City Thunder",
+"kind": "sophomore",
+"position": "G",
+"experience_years": 1,
+"current_value": 11.0
+},
+{
+"id": "payton-sandfort-okc",
+"name": "Payton Sandfort",
+"team": "Oklahoma City Thunder",
+"kind": "rookie",
+"position": "F",
+"experience_years": 0,
+"current_value": 4.0
+},
+{
+"id": "thomas-sorber-okc",
+"name": "Thomas Sorber",
+"team": "Oklahoma City Thunder",
+"kind": "rookie",
+"position": "C",
+"experience_years": 0,
+"current_value": 7.0
+},
+{
+"id": "nikola-topic-okc",
+"name": "Nikola Topic",
+"team": "Oklahoma City Thunder",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 9.0
+},
+{
+"id": "cason-wallace-okc",
+"name": "Cason Wallace",
+"team": "Oklahoma City Thunder",
+"kind": "veteran",
+"position": "G",
+"experience_years": 2,
+"current_value": 14.0
+},
+{
+"id": "aaron-wiggins-okc",
+"name": "Aaron Wiggins",
+"team": "Oklahoma City Thunder",
+"kind": "veteran",
+"position": "G",
+"experience_years": 4,
+"current_value": 14.0
+},
+{
+"id": "jalen-williams-okc",
+"name": "Jalen Williams",
+"team": "Oklahoma City Thunder",
+"kind": "veteran",
+"position": "G",
+"experience_years": 3,
+"current_value": 31.0
+},
+{
+"id": "jaylin-williams-okc",
+"name": "Jaylin Williams",
+"team": "Oklahoma City Thunder",
+"kind": "veteran",
+"position": "F",
+"experience_years": 3,
+"current_value": 11.0
+},
+{
+"id": "kenrich-williams-okc",
+"name": "Kenrich Williams",
+"team": "Oklahoma City Thunder",
+"kind": "veteran",
+"position": "G",
+"experience_years": 7,
+"current_value": 9.0
+},
+{
+"id": "paolo-banchero-orl",
+"name": "Paolo Banchero",
+"team": "Orlando Magic",
+"kind": "veteran",
+"position": "F",
+"experience_years": 3,
+"current_value": 32.0
+},
+{
+"id": "desmond-bane-orl",
+"name": "Desmond Bane",
+"team": "Orlando Magic",
+"kind": "veteran",
+"position": "G",
+"experience_years": 5,
+"current_value": 26.0
+},
+{
+"id": "goga-bitadze-orl",
+"name": "Goga Bitadze",
+"team": "Orlando Magic",
+"kind": "veteran",
+"position": "C",
+"experience_years": 6,
+"current_value": 14.0
+},
+{
+"id": "anthony-black-orl",
+"name": "Anthony Black",
+"team": "Orlando Magic",
+"kind": "veteran",
+"position": "G",
+"experience_years": 2,
+"current_value": 13.0
+},
+{
+"id": "jamal-cain-orl",
+"name": "Jamal Cain",
+"team": "Orlando Magic",
+"kind": "veteran",
+"position": "F",
+"experience_years": 3,
+"current_value": 5.0
+},
+{
+"id": "jevon-carter-orl",
+"name": "Jevon Carter",
+"team": "Orlando Magic",
+"kind": "veteran",
+"position": "G",
+"experience_years": 7,
+"current_value": 7.0
+},
+{
+"id": "wendell-carter-jr-orl",
+"name": "Wendell Carter Jr.",
+"team": "Orlando Magic",
+"kind": "veteran",
+"position": "C",
+"experience_years": 7,
+"current_value": 18.0
+},
+{
+"id": "colin-castleton-orl",
+"name": "Colin Castleton",
+"team": "Orlando Magic",
+"kind": "veteran",
+"position": "C",
+"experience_years": 2,
+"current_value": 4.5
+},
+{
+"id": "tristan-da-silva-orl",
+"name": "Tristan da Silva",
+"team": "Orlando Magic",
+"kind": "sophomore",
+"position": "F",
+"experience_years": 1,
+"current_value": 13.0
+},
+{
+"id": "jett-howard-orl",
+"name": "Jett Howard",
+"team": "Orlando Magic",
+"kind": "veteran",
+"position": "G",
+"experience_years": 2,
+"current_value": 7.0
+},
+{
+"id": "jonathan-isaac-orl",
+"name": "Jonathan Isaac",
+"team": "Orlando Magic",
+"kind": "veteran",
+"position": "F",
+"experience_years": 8,
+"current_value": 12.0
+},
+{
+"id": "alex-morales-orl",
+"name": "Alex Morales",
+"team": "Orlando Magic",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 3.5
+},
+{
+"id": "noah-penda-orl",
+"name": "Noah Penda",
+"team": "Orlando Magic",
+"kind": "rookie",
+"position": "F",
+"experience_years": 0,
+"current_value": 6.0
+},
+{
+"id": "jase-richardson-orl",
+"name": "Jase Richardson",
+"team": "Orlando Magic",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 8.0
+},
+{
+"id": "jalen-suggs-orl",
+"name": "Jalen Suggs",
+"team": "Orlando Magic",
+"kind": "veteran",
+"position": "G",
+"experience_years": 4,
+"current_value": 19.0
+},
+{
+"id": "franz-wagner-orl",
+"name": "Franz Wagner",
+"team": "Orlando Magic",
+"kind": "veteran",
+"position": "F",
+"experience_years": 4,
+"current_value": 30.0
+},
+{
+"id": "moritz-wagner-orl",
+"name": "Moritz Wagner",
+"team": "Orlando Magic",
+"kind": "veteran",
+"position": "F",
+"experience_years": 7,
+"current_value": 10.0
+},
+{
+"id": "dominick-barlow-phi",
+"name": "Dominick Barlow",
+"team": "Philadelphia 76ers",
+"kind": "veteran",
+"position": "F",
+"experience_years": 3,
+"current_value": 6.0
+},
+{
+"id": "marjon-beauchamp-phi",
+"name": "MarJon Beauchamp",
+"team": "Philadelphia 76ers",
+"kind": "veteran",
+"position": "F",
+"experience_years": 3,
+"current_value": 7.0
+},
+{
+"id": "adem-bona-phi",
+"name": "Adem Bona",
+"team": "Philadelphia 76ers",
+"kind": "sophomore",
+"position": "C",
+"experience_years": 1,
+"current_value": 10.0
+},
+{
+"id": "johni-broome-phi",
+"name": "Johni Broome",
+"team": "Philadelphia 76ers",
+"kind": "rookie",
+"position": "F",
+"experience_years": 0,
+"current_value": 7.0
+},
+{
+"id": "andre-drummond-phi",
+"name": "Andre Drummond",
+"team": "Philadelphia 76ers",
+"kind": "veteran",
+"position": "C",
+"experience_years": 13,
+"current_value": 14.0
+},
+{
+"id": "vj-edgecombe-phi",
+"name": "VJ Edgecombe",
+"team": "Philadelphia 76ers",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 17.0
+},
+{
+"id": "justin-edwards-phi",
+"name": "Justin Edwards",
+"team": "Philadelphia 76ers",
+"kind": "sophomore",
+"position": "F",
+"experience_years": 1,
+"current_value": 8.0
+},
+{
+"id": "joel-embiid-phi",
+"name": "Joel Embiid",
+"team": "Philadelphia 76ers",
+"kind": "veteran",
+"position": "C",
+"experience_years": 9,
+"current_value": 39.0
+},
+{
+"id": "paul-george-phi",
+"name": "Paul George",
+"team": "Philadelphia 76ers",
+"kind": "veteran",
+"position": "F",
+"experience_years": 15,
+"current_value": 25.0
+},
+{
+"id": "quentin-grimes-phi",
+"name": "Quentin Grimes",
+"team": "Philadelphia 76ers",
+"kind": "veteran",
+"position": "G",
+"experience_years": 4,
+"current_value": 19.0
+},
+{
+"id": "kyle-lowry-phi",
+"name": "Kyle Lowry",
+"team": "Philadelphia 76ers",
+"kind": "veteran",
+"position": "G",
+"experience_years": 19,
+"current_value": 5.0
+},
+{
+"id": "tyrese-martin-phi",
+"name": "Tyrese Martin",
+"team": "Philadelphia 76ers",
+"kind": "veteran",
+"position": "G",
+"experience_years": 2,
+"current_value": 6.0
+},
+{
+"id": "tyrese-maxey-phi",
+"name": "Tyrese Maxey",
+"team": "Philadelphia 76ers",
+"kind": "veteran",
+"position": "G",
+"experience_years": 5,
+"current_value": 30.0
+},
+{
+"id": "kelly-oubre-jr-phi",
+"name": "Kelly Oubre Jr.",
+"team": "Philadelphia 76ers",
+"kind": "veteran",
+"position": "G",
+"experience_years": 10,
+"current_value": 16.0
+},
+{
+"id": "dalen-terry-phi",
+"name": "Dalen Terry",
+"team": "Philadelphia 76ers",
+"kind": "veteran",
+"position": "F",
+"experience_years": 3,
+"current_value": 6.0
+},
+{
+"id": "jabari-walker-phi",
+"name": "Jabari Walker",
+"team": "Philadelphia 76ers",
+"kind": "veteran",
+"position": "F",
+"experience_years": 3,
+"current_value": 7.0
+},
+{
+"id": "trendon-watford-phi",
+"name": "Trendon Watford",
+"team": "Philadelphia 76ers",
+"kind": "veteran",
+"position": "F",
+"experience_years": 4,
+"current_value": 9.0
+},
+{
+"id": "grayson-allen-phx",
+"name": "Grayson Allen",
+"team": "Phoenix Suns",
+"kind": "veteran",
+"position": "G",
+"experience_years": 7,
+"current_value": 13.0
+},
+{
+"id": "devin-booker-phx",
+"name": "Devin Booker",
+"team": "Phoenix Suns",
+"kind": "veteran",
+"position": "G",
+"experience_years": 10,
+"current_value": 34.0
+},
+{
+"id": "jamaree-bouyea-phx",
+"name": "Jamaree Bouyea",
+"team": "Phoenix Suns",
+"kind": "veteran",
+"position": "G",
+"experience_years": 3,
+"current_value": 4.0
+},
+{
+"id": "koby-brea-phx",
+"name": "Koby Brea",
+"team": "Phoenix Suns",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 5.0
+},
+{
+"id": "dillon-brooks-phx",
+"name": "Dillon Brooks",
+"team": "Phoenix Suns",
+"kind": "veteran",
+"position": "F",
+"experience_years": 8,
+"current_value": 16.0
+},
+{
+"id": "amir-coffey-phx",
+"name": "Amir Coffey",
+"team": "Phoenix Suns",
+"kind": "veteran",
+"position": "G",
+"experience_years": 6,
+"current_value": 9.0
+},
+{
+"id": "ryan-dunn-phx",
+"name": "Ryan Dunn",
+"team": "Phoenix Suns",
+"kind": "sophomore",
+"position": "F",
+"experience_years": 1,
+"current_value": 11.0
+},
+{
+"id": "rasheer-fleming-phx",
+"name": "Rasheer Fleming",
+"team": "Phoenix Suns",
+"kind": "rookie",
+"position": "F",
+"experience_years": 0,
+"current_value": 5.0
+},
+{
+"id": "collin-gillespie-phx",
+"name": "Collin Gillespie",
+"team": "Phoenix Suns",
+"kind": "veteran",
+"position": "G",
+"experience_years": 2,
+"current_value": 9.0
+},
+{
+"id": "jordan-goodwin-phx",
+"name": "Jordan Goodwin",
+"team": "Phoenix Suns",
+"kind": "veteran",
+"position": "G",
+"experience_years": 4,
+"current_value": 9.0
+},
+{
+"id": "jalen-green-phx",
+"name": "Jalen Green",
+"team": "Phoenix Suns",
+"kind": "veteran",
+"position": "G",
+"experience_years": 4,
+"current_value": 23.0
+},
+{
+"id": "haywood-highsmith-phx",
+"name": "Haywood Highsmith",
+"team": "Phoenix Suns",
+"kind": "veteran",
+"position": "F",
+"experience_years": 5,
+"current_value": 10.0
+},
+{
+"id": "cj-huntley-phx",
+"name": "CJ Huntley",
+"team": "Phoenix Suns",
+"kind": "rookie",
+"position": "F",
+"experience_years": 0,
+"current_value": 4.0
+},
+{
+"id": "oso-ighodaro-phx",
+"name": "Oso Ighodaro",
+"team": "Phoenix Suns",
+"kind": "sophomore",
+"position": "F",
+"experience_years": 1,
+"current_value": 8.0
+},
+{
+"id": "isaiah-livers-phx",
+"name": "Isaiah Livers",
+"team": "Phoenix Suns",
+"kind": "veteran",
+"position": "F",
+"experience_years": 3,
+"current_value": 5.0
+},
+{
+"id": "khaman-maluach-phx",
+"name": "Khaman Maluach",
+"team": "Phoenix Suns",
+"kind": "rookie",
+"position": "C",
+"experience_years": 0,
+"current_value": 9.0
+},
+{
+"id": "royce-o-neale-phx",
+"name": "Royce O'Neale",
+"team": "Phoenix Suns",
+"kind": "veteran",
+"position": "F",
+"experience_years": 8,
+"current_value": 12.0
+},
+{
+"id": "mark-williams-phx",
+"name": "Mark Williams",
+"team": "Phoenix Suns",
+"kind": "veteran",
+"position": "C",
+"experience_years": 3,
+"current_value": 19.0
+},
+{
+"id": "deni-avdija-por",
+"name": "Deni Avdija",
+"team": "Portland Trail Blazers",
+"kind": "veteran",
+"position": "F",
+"experience_years": 5,
+"current_value": 26.0
+},
+{
+"id": "toumani-camara-por",
+"name": "Toumani Camara",
+"team": "Portland Trail Blazers",
+"kind": "veteran",
+"position": "F",
+"experience_years": 2,
+"current_value": 18.0
+},
+{
+"id": "sidy-cissoko-por",
+"name": "Sidy Cissoko",
+"team": "Portland Trail Blazers",
+"kind": "veteran",
+"position": "G",
+"experience_years": 2,
+"current_value": 5.0
+},
+{
+"id": "donovan-clingan-por",
+"name": "Donovan Clingan",
+"team": "Portland Trail Blazers",
+"kind": "sophomore",
+"position": "C",
+"experience_years": 1,
+"current_value": 18.0
+},
+{
+"id": "jerami-grant-por",
+"name": "Jerami Grant",
+"team": "Portland Trail Blazers",
+"kind": "veteran",
+"position": "F",
+"experience_years": 11,
+"current_value": 19.0
+},
+{
+"id": "yang-hansen-por",
+"name": "Yang Hansen",
+"team": "Portland Trail Blazers",
+"kind": "rookie",
+"position": "C",
+"experience_years": 0,
+"current_value": 7.0
+},
+{
+"id": "scoot-henderson-por",
+"name": "Scoot Henderson",
+"team": "Portland Trail Blazers",
+"kind": "veteran",
+"position": "G",
+"experience_years": 2,
+"current_value": 16.0
+},
+{
+"id": "jrue-holiday-por",
+"name": "Jrue Holiday",
+"team": "Portland Trail Blazers",
+"kind": "veteran",
+"position": "G",
+"experience_years": 16,
+"current_value": 22.0
+},
+{
+"id": "jayson-kent-por",
+"name": "Jayson Kent",
+"team": "Portland Trail Blazers",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 4.0
+},
+{
+"id": "vit-krejci-por",
+"name": "Vit Krejci",
+"team": "Portland Trail Blazers",
+"kind": "veteran",
+"position": "G",
+"experience_years": 4,
+"current_value": 9.0
+},
+{
+"id": "damian-lillard-por",
+"name": "Damian Lillard",
+"team": "Portland Trail Blazers",
+"kind": "veteran",
+"position": "G",
+"experience_years": 13,
+"current_value": 30.0
+},
+{
+"id": "caleb-love-por",
+"name": "Caleb Love",
+"team": "Portland Trail Blazers",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 5.0
+},
+{
+"id": "kris-murray-por",
+"name": "Kris Murray",
+"team": "Portland Trail Blazers",
+"kind": "veteran",
+"position": "F",
+"experience_years": 2,
+"current_value": 10.0
+},
+{
+"id": "shaedon-sharpe-por",
+"name": "Shaedon Sharpe",
+"team": "Portland Trail Blazers",
+"kind": "veteran",
+"position": "G",
+"experience_years": 3,
+"current_value": 21.0
+},
+{
+"id": "matisse-thybulle-por",
+"name": "Matisse Thybulle",
+"team": "Portland Trail Blazers",
+"kind": "veteran",
+"position": "G",
+"experience_years": 6,
+"current_value": 11.0
+},
+{
+"id": "blake-wesley-por",
+"name": "Blake Wesley",
+"team": "Portland Trail Blazers",
+"kind": "veteran",
+"position": "G",
+"experience_years": 3,
+"current_value": 7.0
+},
+{
+"id": "robert-williams-iii-por",
+"name": "Robert Williams III",
+"team": "Portland Trail Blazers",
+"kind": "veteran",
+"position": "C",
+"experience_years": 7,
+"current_value": 16.0
+},
+{
+"id": "chris-youngblood-por",
+"name": "Chris Youngblood",
+"team": "Portland Trail Blazers",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 4.0
+},
+{
+"id": "precious-achiuwa-sac",
+"name": "Precious Achiuwa",
+"team": "Sacramento Kings",
+"kind": "veteran",
+"position": "PF",
+"experience_years": 5,
+"current_value": 11.0
+},
+{
+"id": "patrick-baldwin-jr-sac",
+"name": "Patrick Baldwin Jr.",
+"team": "Sacramento Kings",
+"kind": "veteran",
+"position": "G",
+"experience_years": 3,
+"current_value": 5.0
+},
+{
+"id": "dylan-cardwell-sac",
+"name": "Dylan Cardwell",
+"team": "Sacramento Kings",
+"kind": "rookie",
+"position": "C",
+"experience_years": 0,
+"current_value": 4.0
+},
+{
+"id": "devin-carter-sac",
+"name": "Devin Carter",
+"team": "Sacramento Kings",
+"kind": "sophomore",
+"position": "G",
+"experience_years": 1,
+"current_value": 9.0
+},
+{
+"id": "nique-clifford-sac",
+"name": "Nique Clifford",
+"team": "Sacramento Kings",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 7.0
+},
+{
+"id": "demar-derozan-sac",
+"name": "DeMar DeRozan",
+"team": "Sacramento Kings",
+"kind": "veteran",
+"position": "G",
+"experience_years": 16,
+"current_value": 24.0
+},
+{
+"id": "drew-eubanks-sac",
+"name": "Drew Eubanks",
+"team": "Sacramento Kings",
+"kind": "veteran",
+"position": "F",
+"experience_years": 7,
+"current_value": 8.0
+},
+{
+"id": "killian-hayes-sac",
+"name": "Killian Hayes",
+"team": "Sacramento Kings",
+"kind": "veteran",
+"position": "G",
+"experience_years": 5,
+"current_value": 5.0
+},
+{
+"id": "de-andre-hunter-sac",
+"name": "De'Andre Hunter",
+"team": "Sacramento Kings",
+"kind": "veteran",
+"position": "F",
+"experience_years": 6,
+"current_value": 17.0
+},
+{
+"id": "zach-lavine-sac",
+"name": "Zach LaVine",
+"team": "Sacramento Kings",
+"kind": "veteran",
+"position": "G",
+"experience_years": 11,
+"current_value": 26.0
+},
+{
+"id": "doug-mcdermott-sac",
+"name": "Doug McDermott",
+"team": "Sacramento Kings",
+"kind": "veteran",
+"position": "F",
+"experience_years": 11,
+"current_value": 6.0
+},
+{
+"id": "malik-monk-sac",
+"name": "Malik Monk",
+"team": "Sacramento Kings",
+"kind": "veteran",
+"position": "G",
+"experience_years": 8,
+"current_value": 18.0
+},
+{
+"id": "keegan-murray-sac",
+"name": "Keegan Murray",
+"team": "Sacramento Kings",
+"kind": "veteran",
+"position": "F",
+"experience_years": 3,
+"current_value": 18.0
+},
+{
+"id": "daeqwon-plowden-sac",
+"name": "Daeqwon Plowden",
+"team": "Sacramento Kings",
+"kind": "sophomore",
+"position": "G",
+"experience_years": 1,
+"current_value": 4.0
+},
+{
+"id": "maxime-raynaud-sac",
+"name": "Maxime Raynaud",
+"team": "Sacramento Kings",
+"kind": "rookie",
+"position": "C",
+"experience_years": 0,
+"current_value": 6.0
+},
+{
+"id": "domantas-sabonis-sac",
+"name": "Domantas Sabonis",
+"team": "Sacramento Kings",
+"kind": "veteran",
+"position": "F",
+"experience_years": 9,
+"current_value": 30.0
+},
+{
+"id": "isaiah-stevens-sac",
+"name": "Isaiah Stevens",
+"team": "Sacramento Kings",
+"kind": "sophomore",
+"position": "G",
+"experience_years": 1,
+"current_value": 4.0
+},
+{
+"id": "russell-westbrook-sac",
+"name": "Russell Westbrook",
+"team": "Sacramento Kings",
+"kind": "veteran",
+"position": "G",
+"experience_years": 17,
+"current_value": 14.0
+},
+{
+"id": "harrison-barnes-sa",
+"name": "Harrison Barnes",
+"team": "San Antonio Spurs",
+"kind": "veteran",
+"position": "F",
+"experience_years": 13,
+"current_value": 14.0
+},
+{
+"id": "bismack-biyombo-sa",
+"name": "Bismack Biyombo",
+"team": "San Antonio Spurs",
+"kind": "veteran",
+"position": "C",
+"experience_years": 14,
+"current_value": 6.0
+},
+{
+"id": "carter-bryant-sa",
+"name": "Carter Bryant",
+"team": "San Antonio Spurs",
+"kind": "rookie",
+"position": "F",
+"experience_years": 0,
+"current_value": 7.0
+},
+{
+"id": "stephon-castle-sa",
+"name": "Stephon Castle",
+"team": "San Antonio Spurs",
+"kind": "sophomore",
+"position": "G",
+"experience_years": 1,
+"current_value": 22.0
+},
+{
+"id": "julian-champagnie-sa",
+"name": "Julian Champagnie",
+"team": "San Antonio Spurs",
+"kind": "veteran",
+"position": "F",
+"experience_years": 3,
+"current_value": 11.0
+},
+{
+"id": "de-aaron-fox-sa",
+"name": "De'Aaron Fox",
+"team": "San Antonio Spurs",
+"kind": "veteran",
+"position": "G",
+"experience_years": 8,
+"current_value": 31.0
+},
+{
+"id": "dylan-harper-sa",
+"name": "Dylan Harper",
+"team": "San Antonio Spurs",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 16.0
+},
+{
+"id": "harrison-ingram-sa",
+"name": "Harrison Ingram",
+"team": "San Antonio Spurs",
+"kind": "sophomore",
+"position": "F",
+"experience_years": 1,
+"current_value": 6.0
+},
+{
+"id": "keldon-johnson-sa",
+"name": "Keldon Johnson",
+"team": "San Antonio Spurs",
+"kind": "veteran",
+"position": "F",
+"experience_years": 6,
+"current_value": 15.0
+},
+{
+"id": "david-jones-garcia-sa",
+"name": "David Jones Garcia",
+"team": "San Antonio Spurs",
+"kind": "rookie",
+"position": "F",
+"experience_years": 0,
+"current_value": 5.0
+},
+{
+"id": "luke-kornet-sa",
+"name": "Luke Kornet",
+"team": "San Antonio Spurs",
+"kind": "veteran",
+"position": "C",
+"experience_years": 8,
+"current_value": 12.0
+},
+{
+"id": "jordan-mclaughlin-sa",
+"name": "Jordan McLaughlin",
+"team": "San Antonio Spurs",
+"kind": "veteran",
+"position": "G",
+"experience_years": 6,
+"current_value": 8.0
+},
+{
+"id": "emanuel-miller-sa",
+"name": "Emanuel Miller",
+"team": "San Antonio Spurs",
+"kind": "sophomore",
+"position": "F",
+"experience_years": 1,
+"current_value": 5.0
+},
+{
+"id": "kelly-olynyk-sa",
+"name": "Kelly Olynyk",
+"team": "San Antonio Spurs",
+"kind": "veteran",
+"position": "F",
+"experience_years": 12,
+"current_value": 13.0
+},
+{
+"id": "mason-plumlee-sa",
+"name": "Mason Plumlee",
+"team": "San Antonio Spurs",
+"kind": "veteran",
+"position": "C",
+"experience_years": 12,
+"current_value": 8.0
+},
+{
+"id": "devin-vassell-sa",
+"name": "Devin Vassell",
+"team": "San Antonio Spurs",
+"kind": "veteran",
+"position": "G",
+"experience_years": 5,
+"current_value": 21.0
+},
+{
+"id": "lindy-waters-iii-sa",
+"name": "Lindy Waters III",
+"team": "San Antonio Spurs",
+"kind": "veteran",
+"position": "F",
+"experience_years": 4,
+"current_value": 8.0
+},
+{
+"id": "victor-wembanyama-sa",
+"name": "Victor Wembanyama",
+"team": "San Antonio Spurs",
+"kind": "veteran",
+"position": "F",
+"experience_years": 2,
+"current_value": 44.0
+},
+{
+"id": "scottie-barnes-tor",
+"name": "Scottie Barnes",
+"team": "Toronto Raptors",
+"kind": "veteran",
+"position": "F",
+"experience_years": 4,
+"current_value": 29.0
+},
+{
+"id": "rj-barrett-tor",
+"name": "RJ Barrett",
+"team": "Toronto Raptors",
+"kind": "veteran",
+"position": "F",
+"experience_years": 6,
+"current_value": 25.0
+},
+{
+"id": "jamison-battle-tor",
+"name": "Jamison Battle",
+"team": "Toronto Raptors",
+"kind": "sophomore",
+"position": "F",
+"experience_years": 1,
+"current_value": 6.0
+},
+{
+"id": "gradey-dick-tor",
+"name": "Gradey Dick",
+"team": "Toronto Raptors",
+"kind": "veteran",
+"position": "G",
+"experience_years": 2,
+"current_value": 15.0
+},
+{
+"id": "chucky-hepburn-tor",
+"name": "Chucky Hepburn",
+"team": "Toronto Raptors",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 5.0
+},
+{
+"id": "brandon-ingram-tor",
+"name": "Brandon Ingram",
+"team": "Toronto Raptors",
+"kind": "veteran",
+"position": "F",
+"experience_years": 9,
+"current_value": 28.0
+},
+{
+"id": "trayce-jackson-davis-tor",
+"name": "Trayce Jackson-Davis",
+"team": "Toronto Raptors",
+"kind": "veteran",
+"position": "F",
+"experience_years": 2,
+"current_value": 12.0
+},
+{
+"id": "a-j-lawson-tor",
+"name": "A.J. Lawson",
+"team": "Toronto Raptors",
+"kind": "veteran",
+"position": "G",
+"experience_years": 3,
+"current_value": 5.0
+},
+{
+"id": "sandro-mamukelashvili-tor",
+"name": "Sandro Mamukelashvili",
+"team": "Toronto Raptors",
+"kind": "veteran",
+"position": "F",
+"experience_years": 4,
+"current_value": 9.0
+},
+{
+"id": "alijah-martin-tor",
+"name": "Alijah Martin",
+"team": "Toronto Raptors",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 5.0
+},
+{
+"id": "jonathan-mogbo-tor",
+"name": "Jonathan Mogbo",
+"team": "Toronto Raptors",
+"kind": "sophomore",
+"position": "F",
+"experience_years": 1,
+"current_value": 9.0
+},
+{
+"id": "collin-murray-boyles-tor",
+"name": "Collin Murray-Boyles",
+"team": "Toronto Raptors",
+"kind": "rookie",
+"position": "F",
+"experience_years": 0,
+"current_value": 11.0
+},
+{
+"id": "jakob-poeltl-tor",
+"name": "Jakob Poeltl",
+"team": "Toronto Raptors",
+"kind": "veteran",
+"position": "C",
+"experience_years": 9,
+"current_value": 20.0
+},
+{
+"id": "immanuel-quickley-tor",
+"name": "Immanuel Quickley",
+"team": "Toronto Raptors",
+"kind": "veteran",
+"position": "G",
+"experience_years": 5,
+"current_value": 22.0
+},
+{
+"id": "jamal-shead-tor",
+"name": "Jamal Shead",
+"team": "Toronto Raptors",
+"kind": "sophomore",
+"position": "G",
+"experience_years": 1,
+"current_value": 11.0
+},
+{
+"id": "garrett-temple-tor",
+"name": "Garrett Temple",
+"team": "Toronto Raptors",
+"kind": "veteran",
+"position": "G",
+"experience_years": 15,
+"current_value": 3.0
+},
+{
+"id": "ja-kobe-walter-tor",
+"name": "Ja'Kobe Walter",
+"team": "Toronto Raptors",
+"kind": "sophomore",
+"position": "G",
+"experience_years": 1,
+"current_value": 11.0
+},
+{
+"id": "ace-bailey-utah",
+"name": "Ace Bailey",
+"team": "Utah Jazz",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 12.0
+},
+{
+"id": "kennedy-chandler-utah",
+"name": "Kennedy Chandler",
+"team": "Utah Jazz",
+"kind": "sophomore",
+"position": "G",
+"experience_years": 1,
+"current_value": 5.0
+},
+{
+"id": "isaiah-collier-utah",
+"name": "Isaiah Collier",
+"team": "Utah Jazz",
+"kind": "sophomore",
+"position": "G",
+"experience_years": 1,
+"current_value": 14.0
+},
+{
+"id": "kyle-filipowski-utah",
+"name": "Kyle Filipowski",
+"team": "Utah Jazz",
+"kind": "sophomore",
+"position": "F",
+"experience_years": 1,
+"current_value": 15.0
+},
+{
+"id": "keyonte-george-utah",
+"name": "Keyonte George",
+"team": "Utah Jazz",
+"kind": "veteran",
+"position": "G",
+"experience_years": 2,
+"current_value": 17.0
+},
+{
+"id": "hayden-gray-utah",
+"name": "Hayden Gray",
+"team": "Utah Jazz",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 4.0
+},
+{
+"id": "elijah-harkless-utah",
+"name": "Elijah Harkless",
+"team": "Utah Jazz",
+"kind": "sophomore",
+"position": "G",
+"experience_years": 1,
+"current_value": 4.0
+},
+{
+"id": "blake-hinson-utah",
+"name": "Blake Hinson",
+"team": "Utah Jazz",
+"kind": "rookie",
+"position": "F",
+"experience_years": 0,
+"current_value": 5.0
+},
+{
+"id": "jaren-jackson-jr-utah",
+"name": "Jaren Jackson Jr.",
+"team": "Utah Jazz",
+"kind": "veteran",
+"position": "F",
+"experience_years": 7,
+"current_value": 30.0
+},
+{
+"id": "walker-kessler-utah",
+"name": "Walker Kessler",
+"team": "Utah Jazz",
+"kind": "veteran",
+"position": "C",
+"experience_years": 3,
+"current_value": 19.0
+},
+{
+"id": "john-konchar-utah",
+"name": "John Konchar",
+"team": "Utah Jazz",
+"kind": "veteran",
+"position": "G",
+"experience_years": 6,
+"current_value": 8.0
+},
+{
+"id": "kevin-love-utah",
+"name": "Kevin Love",
+"team": "Utah Jazz",
+"kind": "veteran",
+"position": "F",
+"experience_years": 17,
+"current_value": 8.0
+},
+{
+"id": "lauri-markkanen-utah",
+"name": "Lauri Markkanen",
+"team": "Utah Jazz",
+"kind": "veteran",
+"position": "F",
+"experience_years": 8,
+"current_value": 26.0
+},
+{
+"id": "bez-mbeng-utah",
+"name": "Bez Mbeng",
+"team": "Utah Jazz",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 4.0
+},
+{
+"id": "svi-mykhailiuk-utah",
+"name": "Svi Mykhailiuk",
+"team": "Utah Jazz",
+"kind": "veteran",
+"position": "G",
+"experience_years": 7,
+"current_value": 7.0
+},
+{
+"id": "jusuf-nurkic-utah",
+"name": "Jusuf Nurkic",
+"team": "Utah Jazz",
+"kind": "veteran",
+"position": "C",
+"experience_years": 11,
+"current_value": 15.0
+},
+{
+"id": "brice-sensabaugh-utah",
+"name": "Brice Sensabaugh",
+"team": "Utah Jazz",
+"kind": "veteran",
+"position": "F",
+"experience_years": 2,
+"current_value": 11.0
+},
+{
+"id": "oscar-tshiebwe-utah",
+"name": "Oscar Tshiebwe",
+"team": "Utah Jazz",
+"kind": "veteran",
+"position": "C",
+"experience_years": 2,
+"current_value": 7.0
+},
+{
+"id": "cody-williams-utah",
+"name": "Cody Williams",
+"team": "Utah Jazz",
+"kind": "sophomore",
+"position": "F",
+"experience_years": 1,
+"current_value": 8.0
+},
+{
+"id": "leaky-black-wsh",
+"name": "Leaky Black",
+"team": "Washington Wizards",
+"kind": "sophomore",
+"position": "F",
+"experience_years": 1,
+"current_value": 4.0
+},
+{
+"id": "bub-carrington-wsh",
+"name": "Bub Carrington",
+"team": "Washington Wizards",
+"kind": "sophomore",
+"position": "G",
+"experience_years": 1,
+"current_value": 14.0
+},
+{
+"id": "justin-champagnie-wsh",
+"name": "Justin Champagnie",
+"team": "Washington Wizards",
+"kind": "veteran",
+"position": "F",
+"experience_years": 4,
+"current_value": 7.0
+},
+{
+"id": "sharife-cooper-wsh",
+"name": "Sharife Cooper",
+"team": "Washington Wizards",
+"kind": "sophomore",
+"position": "G",
+"experience_years": 1,
+"current_value": 5.0
+},
+{
+"id": "bilal-coulibaly-wsh",
+"name": "Bilal Coulibaly",
+"team": "Washington Wizards",
+"kind": "veteran",
+"position": "G",
+"experience_years": 2,
+"current_value": 16.0
+},
+{
+"id": "anthony-davis-wsh",
+"name": "Anthony Davis",
+"team": "Washington Wizards",
+"kind": "veteran",
+"position": "F",
+"experience_years": 13,
+"current_value": 36.0
+},
+{
+"id": "kyshawn-george-wsh",
+"name": "Kyshawn George",
+"team": "Washington Wizards",
+"kind": "sophomore",
+"position": "F",
+"experience_years": 1,
+"current_value": 12.0
+},
+{
+"id": "anthony-gill-wsh",
+"name": "Anthony Gill",
+"team": "Washington Wizards",
+"kind": "veteran",
+"position": "F",
+"experience_years": 5,
+"current_value": 5.0
+},
+{
+"id": "jaden-hardy-wsh",
+"name": "Jaden Hardy",
+"team": "Washington Wizards",
+"kind": "veteran",
+"position": "G",
+"experience_years": 3,
+"current_value": 9.0
+},
+{
+"id": "tre-johnson-wsh",
+"name": "Tre Johnson",
+"team": "Washington Wizards",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 12.0
+},
+{
+"id": "julian-reese-wsh",
+"name": "Julian Reese",
+"team": "Washington Wizards",
+"kind": "rookie",
+"position": "F",
+"experience_years": 0,
+"current_value": 5.0
+},
+{
+"id": "will-riley-wsh",
+"name": "Will Riley",
+"team": "Washington Wizards",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 8.0
+},
+{
+"id": "d-angelo-russell-wsh",
+"name": "D'Angelo Russell",
+"team": "Washington Wizards",
+"kind": "veteran",
+"position": "G",
+"experience_years": 10,
+"current_value": 17.0
+},
+{
+"id": "alex-sarr-wsh",
+"name": "Alex Sarr",
+"team": "Washington Wizards",
+"kind": "sophomore",
+"position": "C",
+"experience_years": 1,
+"current_value": 17.0
+},
+{
+"id": "tristan-vukcevic-wsh",
+"name": "Tristan Vukcevic",
+"team": "Washington Wizards",
+"kind": "veteran",
+"position": "F",
+"experience_years": 2,
+"current_value": 7.0
+},
+{
+"id": "jamir-watkins-wsh",
+"name": "Jamir Watkins",
+"team": "Washington Wizards",
+"kind": "rookie",
+"position": "G",
+"experience_years": 0,
+"current_value": 5.0
+},
+{
+"id": "cam-whitmore-wsh",
+"name": "Cam Whitmore",
+"team": "Washington Wizards",
+"kind": "veteran",
+"position": "F",
+"experience_years": 2,
+"current_value": 13.0
+},
+{
+"id": "trae-young-wsh",
+"name": "Trae Young",
+"team": "Washington Wizards",
+"kind": "veteran",
+"position": "G",
+"experience_years": 7,
+"current_value": 31.0
+}
+]

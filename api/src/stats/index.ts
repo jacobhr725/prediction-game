@@ -52,6 +52,12 @@ class FakeStatsAdapter implements StatsAdapter {
 
 const BALLDONTLIE_BASE = "https://api.balldontlie.io/v1";
 
+/**
+ * NOTE (future task): our player ids are slug-based (e.g. "victor-wembanyama-sa", from the
+ * ESPN seed), NOT balldontlie's numeric ids. Before flipping STATS_SOURCE="balldontlie",
+ * add an id-mapping (store a balldontlie_id column on players, or resolve by name) — see
+ * PLAN clarification #9. The "fake" adapter works with any id, so local dev is unaffected.
+ */
 class BallDontLieAdapter implements StatsAdapter {
   constructor(private apiKey: string) {}
 

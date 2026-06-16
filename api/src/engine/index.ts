@@ -1,17 +1,17 @@
 /**
- * THE GRADE ENGINE — the product core.
+ * THE VALUE ENGINE — the product core.
  *
  * Pure functions only: no DB, no network, no clock. Everything tunable comes from a
- * GradeConfig argument (founder-owned, versioned). This file is unit-tested against
+ * ValueConfig argument (founder-owned, versioned). This file is unit-tested against
  * synthetic box scores and must NEVER be imported by the Expo client (guardrail:
- * grades are computed server-side only).
+ * a player's value is computed server-side only).
  *
- * Pipeline:  per-game box score ──compositeFromBoxscore──▶ actual production
- *            draft slot/tier     ──expectationForSlot────▶ expected production
- *            (actual, expected)  ──computeGrade──────────▶ grade 1.0–10.0 + band
+ * Pipeline:  per-game box score ──valueFromSeasonStats──▶ current value composite
+ *            (value_at_pick, current) ──trajectory──────▶ delta + % (the "stock" gain)
+ *            (prev value, current)   ──deriveStatMilestones──▶ stat-leap milestones
  */
 
-import type { GradeBand, GradeConfig, Player, Tier } from "@draft/shared";
+import type { MilestoneKind, ValueConfig } from "@draft/shared";
 
 export interface BoxScore {
   pts: number;
@@ -22,77 +22,56 @@ export interface BoxScore {
   tov: number;
 }
 
-const TIER_REPRESENTATIVE_SLOT: Record<Tier, number> = {
-  lottery: 7, // mid-lottery
-  first_round: 20, // mid first round
-  second_round: 45, // mid second round
-};
+/** Minimum value jump (composite points) between snapshots to count as a "stat leap". */
+export const STAT_LEAP_THRESHOLD = 4;
 
-const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
-
-/** Weighted per-game composite. Same weights drive both expectation and actual. */
-export function compositeFromBoxscore(box: BoxScore, config: GradeConfig): number {
+/**
+ * Weighted per-game composite — a player's current "value" (the stock price). Transparent:
+ * the same founder weights drive every player's value, rookie or 15-year vet.
+ */
+export function valueFromSeasonStats(box: BoxScore, config: ValueConfig): number {
   const w = config.weights;
-  return (
+  const value =
     box.pts * w.pts +
     box.reb * w.reb +
     box.ast * w.ast +
     box.stl * w.stl +
     box.blk * w.blk +
-    box.tov * w.tov
-  );
+    box.tov * w.tov;
+  return Math.round(value * 10) / 10;
+}
+
+export interface Trajectory {
+  delta_abs: number;
+  /** Stock-style percentage gain vs. the value at pick time. */
+  delta_pct: number | null;
+}
+
+/** (value_at_pick, current) → the trajectory the user watches appreciate. */
+export function trajectory(valueAtPick: number, current: number): Trajectory {
+  const delta_abs = Math.round((current - valueAtPick) * 10) / 10;
+  const delta_pct =
+    valueAtPick === 0 ? null : Math.round(((current - valueAtPick) / valueAtPick) * 1000) / 10;
+  return { delta_abs, delta_pct };
+}
+
+export interface DerivedMilestone {
+  kind: MilestoneKind;
+  label: string;
 }
 
 /**
- * Expected composite production for a player's draft position.
- * Linear interpolation of the founder curve from pick 1 → pick 60. Undrafted players
- * (or a tier-miss with no real slot) fall to the configured floor (clarification #2).
+ * Detect stat-derived milestones from a value jump between two snapshots. Awards (All-Star,
+ * All-NBA, …) are curated separately; this only covers production leaps the engine can see.
  */
-export function expectationForSlot(player: Pick<Player, "draft_slot" | "tier">, config: GradeConfig): number {
-  const { pick_1, pick_60, undrafted_floor } = config.expectation_curve;
-  const slot = player.draft_slot ?? TIER_REPRESENTATIVE_SLOT[player.tier];
-  if (slot == null) return undrafted_floor;
-  const t = clamp((slot - 1) / (60 - 1), 0, 1); // 0 at pick 1, 1 at pick 60
-  const expected = pick_1 + (pick_60 - pick_1) * t; // monotonic decreasing
-  return Math.max(expected, undrafted_floor);
-}
-
-export function gradeBand(grade: number): GradeBand {
-  if (grade >= 8.5) return "gem";
-  if (grade >= 7.0) return "mint";
-  if (grade >= 5.0) return "solid";
-  return "cold";
-}
-
-export interface GradeResult {
-  grade: number; // 1.0–10.0
-  band: GradeBand;
-  grade_version: string;
-}
-
-/**
- * Map (actual − expected) to a 1.0–10.0 grade.
- *
- * Meeting your slot's expectation lands at the midpoint (~5.5). Beating it climbs, missing
- * it falls. The consensus-weighting asymmetry is encoded in `expected`: late picks carry a
- * LOW expectation, so real production easily exceeds it — a productive second-rounder
- * outranks a lottery pick that merely meets a high expectation. Boldness is rewarded by the
- * curve, not by a separate fudge factor.
- */
-export function computeGrade(actual: number, expected: number, config: GradeConfig): GradeResult {
-  const delta = actual - expected;
-  const raw = 5.5 + config.delta_sensitivity * delta;
-  const grade = Math.round(clamp(raw, 1.0, 10.0) * 10) / 10;
-  return { grade, band: gradeBand(grade), grade_version: config.version };
-}
-
-/** Convenience: full pipeline from per-game averages + player slot to a grade. */
-export function gradePlayer(
-  player: Pick<Player, "draft_slot" | "tier">,
-  avgBox: BoxScore,
-  config: GradeConfig,
-): GradeResult {
-  const actual = compositeFromBoxscore(avgBox, config);
-  const expected = expectationForSlot(player, config);
-  return computeGrade(actual, expected, config);
+export function deriveStatMilestones(
+  previousValue: number | null,
+  currentValue: number,
+): DerivedMilestone[] {
+  if (previousValue == null) return [];
+  const jump = currentValue - previousValue;
+  if (jump >= STAT_LEAP_THRESHOLD) {
+    return [{ kind: "stat_leap", label: `+${(Math.round(jump * 10) / 10).toFixed(1)} value leap` }];
+  }
+  return [];
 }

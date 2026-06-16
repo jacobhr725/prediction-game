@@ -6,43 +6,40 @@
 import { Hono } from "hono";
 import type {
   GetFriendsResponse,
-  GetGradeResponse,
   GetLeaderboardResponse,
   GetMeResponse,
+  GetPlayerValueResponse,
   GetPlayersResponse,
   GetUserResponse,
   LeaderboardEntry,
   PatchMeRequest,
   PatchMeResponse,
-  PostAdminGradeRequest,
-  PostAdminGradeResponse,
   PostClaimRequest,
   PostClaimResponse,
   PostFriendshipRequest,
   PostFriendshipResponse,
-  Tier,
 } from "@draft/shared";
+import { convictionSlots } from "@draft/shared";
 import type { HonoEnv } from "../env.js";
-import { requireAdmin, requireAuth } from "../middleware/auth.js";
-import { adminSetGrade } from "../grading.js";
+import { requireAuth } from "../middleware/auth.js";
 import { certFromId, newClaimId } from "../db/cert.js";
 import {
   cardsForClaims,
-  ensureGradeRow,
+  getActiveValueConfig,
   getClaimsForPlayer,
   getClaimsForUser,
-  getGrade,
+  getMilestonesForPlayer,
   getPlayer,
-  getPlayersByTier,
   getUser,
+  getValueHistory,
   insertClaim,
   patchUser,
+  searchPlayers,
   upsertUserFromClerk,
 } from "../db/queries.js";
 
-const TIERS: Tier[] = ["lottery", "first_round", "second_round"];
-/** Met-expectation midpoint; leaderboard scores grade above this (clarification #4). */
-const EXPECTATION_MIDPOINT = 5.5;
+/** Leaderboard milestone bonus fallback if the config omits it (placeholder metric). */
+const DEFAULT_MILESTONE_BONUS = 5.0;
 
 export const api = new Hono<HonoEnv>();
 
@@ -70,22 +67,23 @@ api.patch("/me", async (c) => {
   return c.json<PatchMeResponse>({ user });
 });
 
+// Search/browse the full player universe (any NBA player, paginated).
 api.get("/players", async (c) => {
-  const tier = (c.req.query("tier") as Tier) || "lottery";
-  if (!TIERS.includes(tier)) {
-    return c.json({ error: { code: "bad_request", message: "invalid tier" } }, 400);
-  }
-  const players = await getPlayersByTier(c.env.DB, tier);
-  return c.json<GetPlayersResponse>({ tier, players });
+  const query = c.req.query("query") ?? null;
+  const cursor = c.req.query("cursor") ?? null;
+  const { players, next_cursor } = await searchPlayers(c.env.DB, query, cursor);
+  return c.json<GetPlayersResponse>({ query, players, next_cursor });
 });
 
 api.post("/claims", async (c) => {
   const userId = c.get("userId");
   await upsertUserFromClerk(c.env.DB, userId, c.get("userClaims").handle ?? null);
   const body = (await c.req.json()) as PostClaimRequest;
+  const config = await getActiveValueConfig(c.env.DB);
+  const validSlots = convictionSlots(config.slot_cap);
 
-  if (!body.player_id || !TIERS.includes(body.slot_used)) {
-    return c.json({ error: { code: "bad_request", message: "player_id and valid slot_used required" } }, 400);
+  if (!body.player_id || !validSlots.includes(body.slot_used)) {
+    return c.json({ error: { code: "bad_request", message: "player_id and a valid slot_used required" } }, 400);
   }
   const player = await getPlayer(c.env.DB, body.player_id);
   if (!player) {
@@ -93,67 +91,104 @@ api.post("/claims", async (c) => {
   }
 
   const id = newClaimId();
-  const { claim, already_existed } = await insertClaim(c.env.DB, {
+  const result = await insertClaim(c.env.DB, {
     id,
     user_id: userId,
     player_id: body.player_id,
     slot_used: body.slot_used,
     cert_number: certFromId(id),
+    // value_at_pick is captured here, once, from the player's current value — immutable thereafter.
+    value_at_pick: player.current_value ?? 0,
+    value_version: player.value_version ?? config.version,
+    slot_cap: config.slot_cap,
   });
-  const grade = await ensureGradeRow(c.env.DB, claim.player_id);
-  const claimPlayer = (await getPlayer(c.env.DB, claim.player_id))!;
+
+  if (result.status === "cap_reached") {
+    return c.json({ error: { code: "cap_reached", message: `all ${config.slot_cap} conviction slots are used` } }, 409);
+  }
+
+  const card = (await cardsForClaims(c.env.DB, [result.claim]))[0];
+  if (!card) {
+    return c.json({ error: { code: "internal", message: "could not build claim card" } }, 500);
+  }
   return c.json<PostClaimResponse>(
-    { card: { claim, player: claimPlayer, grade }, already_existed },
-    already_existed ? 200 : 201,
+    { card, already_existed: result.status === "exists" },
+    result.status === "exists" ? 200 : 201,
   );
 });
 
 api.get("/leaderboard", async (c) => {
-  // Score = sum of (grade − met-expectation midpoint) over each user's GRADED claims.
-  // Rewards bold late hits, penalizes busts. FLAGGED placeholder formula (#4).
-  const rows = await c.env.DB.prepare(
-    `SELECT cl.user_id, u.handle, u.favorite_team, g.grade, g.band
-     FROM claims cl
-     JOIN grades g ON g.player_id = cl.player_id
-     JOIN users u ON u.id = cl.user_id
-     WHERE g.state = 'graded' AND g.grade IS NOT NULL`,
-  ).all<{ user_id: string; handle: string | null; favorite_team: string | null; grade: number; band: LeaderboardEntry["best_band"] }>();
+  const config = await getActiveValueConfig(c.env.DB);
+  const bonus = config.trajectory_bonus_per_milestone ?? DEFAULT_MILESTONE_BONUS;
 
-  const byUser = new Map<string, LeaderboardEntry & { _bestGrade: number }>();
-  for (const r of rows.results ?? []) {
-    const e = byUser.get(r.user_id) ?? {
-      rank: 0,
+  // Per-call trajectory: current player value vs. the immutable value_at_pick.
+  const trajRows = await c.env.DB.prepare(
+    `SELECT cl.user_id, u.handle, u.favorite_team,
+            cv.value_at_pick AS at_pick, p.current_value AS current
+     FROM claims cl
+     JOIN conviction cv ON cv.claim_id = cl.id
+     JOIN players p ON p.id = cl.player_id
+     JOIN users u ON u.id = cl.user_id
+     WHERE p.current_value IS NOT NULL AND cv.value_at_pick > 0`,
+  ).all<{ user_id: string; handle: string | null; favorite_team: string | null; at_pick: number; current: number }>();
+
+  // Milestones earned since each call's pick date.
+  const msRows = await c.env.DB.prepare(
+    `SELECT cl.user_id, COUNT(*) AS n
+     FROM claims cl
+     JOIN milestones m ON m.player_id = cl.player_id AND m.achieved_at >= cl.claimed_at
+     GROUP BY cl.user_id`,
+  ).all<{ user_id: string; n: number }>();
+  const milestoneCount = new Map<string, number>();
+  for (const r of msRows.results ?? []) milestoneCount.set(r.user_id, r.n);
+
+  type Acc = { user: LeaderboardEntry["user"]; pctSum: number; calls: number };
+  const byUser = new Map<string, Acc>();
+  for (const r of trajRows.results ?? []) {
+    const acc = byUser.get(r.user_id) ?? {
       user: { id: r.user_id, handle: r.handle, favorite_team: r.favorite_team },
-      score: 0,
-      graded_cards: 0,
-      best_band: null,
-      _bestGrade: -Infinity,
+      pctSum: 0,
+      calls: 0,
     };
-    e.score += r.grade - EXPECTATION_MIDPOINT;
-    e.graded_cards += 1;
-    if (r.grade > e._bestGrade) {
-      e._bestGrade = r.grade;
-      e.best_band = r.band;
-    }
-    byUser.set(r.user_id, e);
+    acc.pctSum += ((r.current - r.at_pick) / r.at_pick) * 100;
+    acc.calls += 1;
+    byUser.set(r.user_id, acc);
   }
 
-  const entries = [...byUser.values()]
+  const r1 = (n: number) => Math.round(n * 10) / 10;
+  const entries: LeaderboardEntry[] = [...byUser.entries()]
+    .map(([userId, acc]) => {
+      const trajectory_pct = acc.calls ? r1(acc.pctSum / acc.calls) : 0;
+      const milestone_count = milestoneCount.get(userId) ?? 0;
+      return {
+        rank: 0,
+        user: acc.user,
+        trajectory_pct,
+        milestone_count,
+        score: r1(trajectory_pct + milestone_count * bonus),
+        is_placeholder_metric: true,
+      };
+    })
     .sort((a, b) => b.score - a.score)
-    .map(({ _bestGrade, ...e }, i) => ({ ...e, score: Math.round(e.score * 10) / 10, rank: i + 1 }));
+    .map((e, i) => ({ ...e, rank: i + 1 }));
+
   return c.json<GetLeaderboardResponse>({ entries });
 });
 
-api.get("/grades/:player_id", async (c) => {
+api.get("/players/:player_id/value", async (c) => {
   const playerId = c.req.param("player_id");
-  const grade = (await getGrade(c.env.DB, playerId)) ?? (await ensureGradeRow(c.env.DB, playerId));
+  const player = await getPlayer(c.env.DB, playerId);
+  if (!player) return c.json({ error: { code: "not_found", message: "player not found" } }, 404);
+
+  const history = await getValueHistory(c.env.DB, playerId);
+  const milestones = await getMilestonesForPlayer(c.env.DB, playerId);
   const claims = await getClaimsForPlayer(c.env.DB, playerId);
-  const also_claimed_by: GetGradeResponse["also_claimed_by"] = [];
+  const also_claimed_by: GetPlayerValueResponse["also_claimed_by"] = [];
   for (const claim of claims) {
     const u = await getUser(c.env.DB, claim.user_id);
     if (u) also_claimed_by.push({ id: u.id, handle: u.handle });
   }
-  return c.json<GetGradeResponse>({ grade, also_claimed_by });
+  return c.json<GetPlayerValueResponse>({ player, history, milestones, also_claimed_by });
 });
 
 api.get("/users/:id", async (c) => {
@@ -191,19 +226,4 @@ api.get("/friends", async (c) => {
     friends.push({ user, cards });
   }
   return c.json<GetFriendsResponse>({ friends });
-});
-
-// ── Admin (gated) ────────────────────────────────────────────────────────────
-api.use("/admin/*", requireAdmin);
-api.post("/admin/grades", async (c) => {
-  const body = (await c.req.json()) as PostAdminGradeRequest;
-  if (!body.player_id) {
-    return c.json({ error: { code: "bad_request", message: "player_id required" } }, 400);
-  }
-  try {
-    const grade = await adminSetGrade(c.env, body);
-    return c.json<PostAdminGradeResponse>({ grade });
-  } catch (e) {
-    return c.json({ error: { code: "bad_request", message: (e as Error).message } }, 400);
-  }
 });
