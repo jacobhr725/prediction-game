@@ -10,6 +10,7 @@ import type {
   Friendship,
   Milestone,
   Player,
+  PlayerEvent,
   User,
   ValueSnapshot,
 } from "./models";
@@ -104,6 +105,8 @@ export interface GetPlayerValueResponse {
   player: Player;
   history: ValueSnapshot[];
   milestones: Milestone[];
+  /** Current-events that moved this player's value (markers on the chart). */
+  events: PlayerEvent[];
   /** Other users who called this player ("who else claimed"). */
   also_claimed_by: Array<Pick<User, "id" | "handle">>;
 }

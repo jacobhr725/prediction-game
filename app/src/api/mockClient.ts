@@ -34,6 +34,7 @@ import type {
 import { CONVICTION_SLOT_CAP } from "@draft/shared";
 import { ApiError, type ApiClient } from "./client";
 import { NBA_PLAYERS } from "./players.data";
+import { currentEventPremium, eventsForPlayer, marketSeries, seriesDates } from "../markets";
 
 const VALUE_VERSION = "v0-mock";
 const SLOT_CAP = CONVICTION_SLOT_CAP;
@@ -101,9 +102,16 @@ const DRAFT_PROSPECTS: Player[] = ROOKIE_PROSPECTS.map(([name, team], index): Pl
   };
 });
 
+// Bake the hybrid event premium into a player's current value (awards permanent + decayed games),
+// so the inflated value flows everywhere — board, cards, leaderboard, and the markets charts.
+const withPremium = (p: Player): Player => {
+  const prem = currentEventPremium(p.id);
+  return prem ? { ...p, current_value: round1((p.current_value ?? 0) + prem) } : p;
+};
+
 // Full universe: every active NBA player (real ESPN roster) + incoming draft prospects,
 // sorted by value so recognizable stars surface first in the default (no-query) board view.
-const PLAYERS: Player[] = [...NBA_PLAYERS, ...DRAFT_PROSPECTS].sort(
+const PLAYERS: Player[] = [...NBA_PLAYERS.map(withPremium), ...DRAFT_PROSPECTS].sort(
   (a, b) => (b.current_value ?? 0) - (a.current_value ?? 0),
 );
 
@@ -334,14 +342,22 @@ export const mockApiClient: ApiClient = {
 
   getPlayerValue: (playerId: string) => {
     const player = playerById(playerId);
+    const dates = seriesDates();
+    const history: ValueSnapshot[] = marketSeries(player).map((v, i) => ({
+      player_id: player.id,
+      value: v,
+      as_of: dates[i] ?? "",
+      value_version: VALUE_VERSION,
+    }));
     const alsoClaimedBy = [...myClaims, ...otherClaims]
       .filter((c) => c.player_id === playerId)
       .map((c) => userById(c.user_id))
       .map((u) => ({ id: u.id, handle: u.handle }));
     return delay<GetPlayerValueResponse>({
       player,
-      history: browseHistoryFor(player),
+      history,
       milestones: milestonesForPlayer(playerId),
+      events: eventsForPlayer(playerId),
       also_claimed_by: alsoClaimedBy,
     });
   },

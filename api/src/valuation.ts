@@ -7,11 +7,12 @@
  * `conviction` table and is captured once, at claim time.
  */
 
-import { deriveStatMilestones, valueFromSeasonStats } from "./engine/index.js";
+import { deriveStatMilestones, eventPremium, valueFromSeasonStats, type EventLike } from "./engine/index.js";
 import {
   getActiveValueConfig,
   getClaimedPlayerIds,
   getPlayer,
+  getPlayerEvents,
   insertMilestone,
   setPlayerCurrentValue,
   writeValueSnapshot,
@@ -31,6 +32,7 @@ export async function recomputeClaimedValues(
 
   const stats = await adapter.fetchSeasonStats(ids);
   const now = new Date().toISOString();
+  const asOfMs = Date.parse(now);
   const day = now.slice(0, 10);
   let updated = 0;
   let milestones = 0;
@@ -40,7 +42,11 @@ export async function recomputeClaimedValues(
     if (!player) continue;
 
     const previousValue = player.current_value; // captured before the update, for leap detection
-    const value = valueFromSeasonStats(s.avg, config);
+    // HYBRID value = production composite + current-event premium (awards permanent, games decay).
+    const events = await getPlayerEvents(db, s.player_id);
+    const eventLikes: EventLike[] = events.map((e) => ({ kind: e.kind, occurred_at_ms: Date.parse(e.occurred_at) }));
+    const value =
+      Math.round((valueFromSeasonStats(s.avg, config) + eventPremium(eventLikes, asOfMs, config)) * 10) / 10;
 
     await setPlayerCurrentValue(db, s.player_id, value, config.version, now);
     await writeValueSnapshot(db, s.player_id, value, config.version, day);

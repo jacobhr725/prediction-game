@@ -1208,3 +1208,18 @@ INSERT OR IGNORE INTO milestones (id, player_id, kind, label, achieved_at, sourc
 ('seed_ms_3','shai-gilgeous-alexander-okc','mvp','2025 MVP','2025-05-01T00:00:00.000Z','award'),
 ('seed_ms_4','cooper-flagg-dal','all_rookie','2026 All-Rookie','2026-05-01T00:00:00.000Z','award'),
 ('seed_ms_5','dylan-harper-sa','all_rookie','2026 All-Rookie','2026-05-01T00:00:00.000Z','award');
+
+INSERT OR IGNORE INTO player_events (id, player_id, kind, label, occurred_at) VALUES
+('seed_ev_0','shai-gilgeous-alexander-okc','mvp','2025 MVP','2025-05-01T00:00:00.000Z'),
+('seed_ev_1','shai-gilgeous-alexander-okc','scoring_title','2025 Scoring Title','2025-04-15T00:00:00.000Z'),
+('seed_ev_2','nikola-jokic-den','mvp','2024 MVP','2024-05-01T00:00:00.000Z'),
+('seed_ev_3','giannis-antetokounmpo-mil','champion','2021 Champion','2021-07-20T00:00:00.000Z'),
+('seed_ev_4','giannis-antetokounmpo-mil','all_nba','2025 All-NBA','2025-05-20T00:00:00.000Z'),
+('seed_ev_5','victor-wembanyama-sa','all_nba','2026 All-NBA','2026-04-20T00:00:00.000Z'),
+('seed_ev_6','victor-wembanyama-sa','big_game','50-point game','2026-06-10T00:00:00.000Z'),
+('seed_ev_7','luka-doncic-lal','big_game','40-pt triple-double','2026-06-08T00:00:00.000Z'),
+('seed_ev_8','jayson-tatum-bos','champion','2024 Champion','2024-06-17T00:00:00.000Z'),
+('seed_ev_9','anthony-edwards-min','all_star','2025 All-Star','2025-02-16T00:00:00.000Z'),
+('seed_ev_10','anthony-edwards-min','big_game','44-point game','2026-06-12T00:00:00.000Z'),
+('seed_ev_11','tyrese-haliburton-ind','triple_double','Triple-double','2026-06-11T00:00:00.000Z'),
+('seed_ev_12','cade-cunningham-det','big_game','40-point game','2026-06-09T00:00:00.000Z');

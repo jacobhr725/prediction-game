@@ -11,7 +11,7 @@
  *            (prev value, current)   ──deriveStatMilestones──▶ stat-leap milestones
  */
 
-import type { MilestoneKind, ValueConfig } from "@draft/shared";
+import type { MilestoneKind, PlayerEventKind, ValueConfig } from "@draft/shared";
 
 export interface BoxScore {
   pts: number;
@@ -74,4 +74,48 @@ export function deriveStatMilestones(
     return [{ kind: "stat_leap", label: `+${(Math.round(jump * 10) / 10).toFixed(1)} value leap` }];
   }
   return [];
+}
+
+/** Awards leave a permanent mark on value; signature games spike then fade. */
+const PERMANENT_EVENTS = new Set<PlayerEventKind>([
+  "mvp",
+  "all_nba",
+  "all_star",
+  "champion",
+  "scoring_title",
+]);
+const MS_PER_DAY = 86_400_000;
+
+export interface EventLike {
+  kind: PlayerEventKind;
+  /** ms since epoch — passed in so the engine stays clock-free/pure. */
+  occurred_at_ms: number;
+}
+
+/**
+ * The "market reaction" premium added on top of production value (the HYBRID model):
+ * awards add a permanent step, signature games (40-pt, triple-double) add a spike that
+ * decays exponentially over `signature_decay_days`. Events in the future are ignored.
+ */
+export function eventPremium(events: EventLike[], asOfMs: number, config: ValueConfig): number {
+  const premiums = config.event_premiums;
+  const halfLifeMs = Math.max(1, config.signature_decay_days) * MS_PER_DAY;
+  let total = 0;
+  for (const e of events) {
+    const age = asOfMs - e.occurred_at_ms;
+    if (age < 0) continue; // hasn't happened yet
+    const base = premiums[e.kind] ?? 0;
+    total += PERMANENT_EVENTS.has(e.kind) ? base : base * Math.pow(0.5, age / halfLifeMs);
+  }
+  return Math.round(total * 10) / 10;
+}
+
+/** Full current value = production composite + event premium (the hybrid total). */
+export function valueWithEvents(
+  box: BoxScore,
+  events: EventLike[],
+  asOfMs: number,
+  config: ValueConfig,
+): number {
+  return Math.round((valueFromSeasonStats(box, config) + eventPremium(events, asOfMs, config)) * 10) / 10;
 }

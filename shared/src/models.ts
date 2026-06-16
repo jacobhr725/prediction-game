@@ -35,6 +35,28 @@ export type MilestoneKind =
 /** Awards are curated/seeded; stat-derived milestones are computed by the value engine. */
 export type MilestoneSource = "award" | "stat_derived";
 
+/**
+ * Current-events that move a player's value (the "market reaction to news").
+ * Awards (mvp/all_nba/all_star/champion/scoring_title) apply a PERMANENT premium;
+ * signature games (big_game/triple_double) apply a DECAYING spike.
+ */
+export type PlayerEventKind =
+  | "mvp"
+  | "all_nba"
+  | "all_star"
+  | "champion"
+  | "scoring_title"
+  | "big_game"
+  | "triple_double";
+
+export interface PlayerEvent {
+  id: string;
+  player_id: string;
+  kind: PlayerEventKind;
+  label: string;
+  occurred_at: string; // ISO 8601
+}
+
 export type FriendshipStatus = "pending" | "accepted";
 
 export interface User {
@@ -127,5 +149,20 @@ export interface ValueConfig {
   slot_cap: number;
   /** Leaderboard bonus added per milestone earned since pick (placeholder). */
   trajectory_bonus_per_milestone: number;
+  /**
+   * Value bump per current-event (the "market reaction"). Awards are permanent; signature
+   * games decay over `signature_decay_days`. All placeholder magnitudes — founder game-balance.
+   */
+  event_premiums: {
+    mvp: number;
+    all_nba: number;
+    all_star: number;
+    champion: number;
+    scoring_title: number;
+    big_game: number;
+    triple_double: number;
+  };
+  /** Decay half-life (days) for signature-game premiums (big_game / triple_double). */
+  signature_decay_days: number;
   is_placeholder: boolean;
 }

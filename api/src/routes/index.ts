@@ -30,6 +30,7 @@ import {
   getClaimsForUser,
   getMilestonesForPlayer,
   getPlayer,
+  getPlayerEvents,
   getUser,
   getValueHistory,
   insertClaim,
@@ -184,13 +185,14 @@ api.get("/players/:player_id/value", async (c) => {
 
   const history = await getValueHistory(c.env.DB, playerId);
   const milestones = await getMilestonesForPlayer(c.env.DB, playerId);
+  const events = await getPlayerEvents(c.env.DB, playerId);
   const claims = await getClaimsForPlayer(c.env.DB, playerId);
   const also_claimed_by: GetPlayerValueResponse["also_claimed_by"] = [];
   for (const claim of claims) {
     const u = await getUser(c.env.DB, claim.user_id);
     if (u) also_claimed_by.push({ id: u.id, handle: u.handle });
   }
-  return c.json<GetPlayerValueResponse>({ player, history, milestones, also_claimed_by });
+  return c.json<GetPlayerValueResponse>({ player, history, milestones, events, also_claimed_by });
 });
 
 api.get("/users/:id", async (c) => {

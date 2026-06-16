@@ -9,6 +9,7 @@ import type {
   ConvictionTrajectory,
   Milestone,
   Player,
+  PlayerEvent,
   User,
   ValueConfig,
   ValueSnapshot,
@@ -154,6 +155,14 @@ export async function getMilestonesForPlayer(
         .prepare("SELECT * FROM milestones WHERE player_id = ? ORDER BY achieved_at")
         .bind(playerId)
         .all<Milestone>();
+  return res.results ?? [];
+}
+
+export async function getPlayerEvents(db: D1Database, playerId: string): Promise<PlayerEvent[]> {
+  const res = await db
+    .prepare("SELECT * FROM player_events WHERE player_id = ? ORDER BY occurred_at")
+    .bind(playerId)
+    .all<PlayerEvent>();
   return res.results ?? [];
 }
 

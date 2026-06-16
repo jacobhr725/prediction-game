@@ -1,166 +1,269 @@
 import { useMemo, useState } from "react";
-import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { useRouter } from "expo-router";
-import type { Player } from "@draft/shared";
+import type { Player, PlayerEventKind } from "@draft/shared";
 import { useApi, usePolledResource } from "@/api/useApi";
 import { Body, ErrorState, H1, Loading } from "@/components/ui";
+import { StockChart, type ChartEvent, type ChartLine } from "@/components/StockChart";
 import { MarketChart } from "@/components/MarketChart";
-import { averageSeries, draftClassLabel, seriesDeltaPct, valueSeries } from "@/markets";
+import {
+  draftClassLabel,
+  eventMarkers,
+  eventsForPlayer,
+  marketSeries,
+  SEASON_MONTHS,
+  seriesDeltaPct,
+} from "@/markets";
 import { colors, font, radius, spacing, trajectoryColor } from "@/theme";
 
-type Mode = "players" | "classes" | "teams";
+type Mode = "player" | "class" | "team";
 const MODES: { key: Mode; label: string }[] = [
-  { key: "players", label: "Players" },
-  { key: "classes", label: "Draft Classes" },
-  { key: "teams", label: "Teams" },
+  { key: "player", label: "Player" },
+  { key: "class", label: "Draft Class" },
+  { key: "team", label: "Team" },
 ];
-const PLAYER_LIMIT = 50; // cap rendered rows in players mode for performance
-
-interface Row {
-  id: string;
-  title: string;
-  subtitle: string;
-  value: number;
-  series: number[];
-  delta: number;
-  navPlayerId?: string;
-}
+const LINE_COLORS = ["#1BA672", "#3B82F6", "#8B5CF6", "#EC4899", "#F59E0B", "#EF4444", "#06B6D4", "#6366F1"];
+const MAX_LINES = 8;
+const MAX_LIST = 24;
+const EVENT_COLOR: Record<PlayerEventKind, string> = {
+  mvp: "#DFAE43",
+  all_nba: "#1BA672",
+  all_star: "#DFAE43",
+  champion: "#C9A24C",
+  scoring_title: "#0E7A51",
+  big_game: "#42D9FF",
+  triple_double: "#8B5CF6",
+};
 
 export default function MarketsScreen() {
   const api = useApi();
   const router = useRouter();
   const all = usePolledResource(() => api.getPlayers(undefined, undefined, 600), [], false);
-  const [mode, setMode] = useState<Mode>("players");
-  const [movers, setMovers] = useState(true);
+  const [mode, setMode] = useState<Mode>("player");
+  const [selected, setSelected] = useState<Record<Mode, string | null>>({ player: null, class: null, team: null });
+  const [query, setQuery] = useState("");
 
   const players = all.data?.players ?? [];
 
-  const enriched = useMemo(
-    () =>
-      players.map((p) => {
-        const series = valueSeries(p.id, p.current_value ?? 8);
-        return { player: p, series, delta: seriesDeltaPct(series) };
-      }),
-    [players],
-  );
-
-  const rows: Row[] = useMemo(() => {
-    if (mode === "players") {
-      const sorted = [...enriched].sort((a, b) =>
-        movers
-          ? Math.abs(b.delta) - Math.abs(a.delta)
-          : (b.player.current_value ?? 0) - (a.player.current_value ?? 0),
-      );
-      return sorted.slice(0, PLAYER_LIMIT).map(({ player, series, delta }) => ({
-        id: player.id,
-        title: player.name,
-        subtitle: `${player.team ?? "Free agent"} · ${player.position ?? "—"}`,
-        value: player.current_value ?? 0,
-        series,
-        delta,
-        navPlayerId: player.id,
-      }));
+  // Group option lists (sorted by aggregate value so the strongest surface first).
+  const { classOptions, teamOptions } = useMemo(() => {
+    const byClass = new Map<string, Player[]>();
+    const byTeam = new Map<string, Player[]>();
+    for (const p of players) {
+      const c = draftClassLabel(p);
+      (byClass.get(c) ?? byClass.set(c, []).get(c)!).push(p);
+      const t = p.team ?? "Free agents";
+      (byTeam.get(t) ?? byTeam.set(t, []).get(t)!).push(p);
     }
+    const rank = (m: Map<string, Player[]>) =>
+      [...m.entries()]
+        .map(([k, v]) => ({ key: k, members: v, avg: v.reduce((s, p) => s + (p.current_value ?? 0), 0) / v.length }))
+        .sort((a, b) => b.avg - a.avg);
+    return { classOptions: rank(byClass), teamOptions: rank(byTeam) };
+  }, [players]);
 
-    const keyOf = (p: Player) => (mode === "classes" ? draftClassLabel(p) : p.team ?? "Free agents");
-    const groups = new Map<string, typeof enriched>();
-    for (const e of enriched) {
-      const k = keyOf(e.player);
-      const list = groups.get(k);
-      if (list) list.push(e);
-      else groups.set(k, [e]);
+  const selKey =
+    mode === "player"
+      ? selected.player ?? players[0]?.id ?? null
+      : mode === "class"
+        ? selected.class ?? classOptions[0]?.key ?? null
+        : selected.team ?? teamOptions[0]?.key ?? null;
+
+  // Members + chart for the current selection.
+  const view = useMemo(() => {
+    if (!selKey) return null;
+    if (mode === "player") {
+      const player = players.find((p) => p.id === selKey);
+      if (!player) return null;
+      const series = marketSeries(player);
+      const lines: ChartLine[] = [
+        { id: player.id, name: player.name, color: trajectoryColor(seriesDeltaPct(series)), values: series },
+      ];
+      const events: ChartEvent[] = eventMarkers(player).map((m) => ({ index: m.index, label: m.label, color: EVENT_COLOR[m.kind] }));
+      return { player, members: [player], lines, events, single: true as const, series };
     }
-    const out: Row[] = [];
-    groups.forEach((members, k) => {
-      const series = averageSeries(members.map((m) => m.series));
-      const value =
-        Math.round((members.reduce((s, m) => s + (m.player.current_value ?? 0), 0) / members.length) * 10) / 10;
-      out.push({ id: k, title: k, subtitle: `${members.length} players`, value, series, delta: seriesDeltaPct(series) });
-    });
-    return out.sort((a, b) => b.value - a.value);
-  }, [enriched, mode, movers]);
+    const group = (mode === "class" ? classOptions : teamOptions).find((g) => g.key === selKey);
+    if (!group) return null;
+    const members = [...group.members].sort((a, b) => (b.current_value ?? 0) - (a.current_value ?? 0));
+    const lines: ChartLine[] = members.slice(0, MAX_LINES).map((p, i) => ({
+      id: p.id,
+      name: p.name,
+      color: LINE_COLORS[i % LINE_COLORS.length]!,
+      values: marketSeries(p),
+    }));
+    return { player: null, members, lines, events: [] as ChartEvent[], single: false as const, series: [] as number[] };
+  }, [selKey, mode, players, classOptions, teamOptions]);
+
+  const headline = useMemo(() => {
+    if (!view) return { title: "", value: 0, delta: 0, sub: "" };
+    if (view.single && view.player) {
+      return {
+        title: view.player.name,
+        value: view.player.current_value ?? 0,
+        delta: seriesDeltaPct(view.series),
+        sub: `${view.player.team ?? "Free agent"} · ${view.player.position ?? "—"}`,
+      };
+    }
+    const members = view.members;
+    const avg = members.reduce((s, p) => s + (p.current_value ?? 0), 0) / members.length;
+    const deltas = members.map((p) => seriesDeltaPct(marketSeries(p)));
+    const avgDelta = deltas.reduce((s, d) => s + d, 0) / deltas.length;
+    return { title: selKey ?? "", value: Math.round(avg * 10) / 10, delta: Math.round(avgDelta * 10) / 10, sub: `${members.length} players · avg value` };
+  }, [view, selKey]);
+
+  const playerResults = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const list = q ? players.filter((p) => p.name.toLowerCase().includes(q) || (p.team ?? "").toLowerCase().includes(q)) : players;
+    return list.slice(0, 8);
+  }, [players, query]);
+
+  const pick = (key: string) => setSelected((s) => ({ ...s, [mode]: key }));
 
   return (
     <ScrollView
       style={styles.screen}
       contentContainerStyle={styles.content}
+      keyboardShouldPersistTaps="handled"
       refreshControl={<RefreshControl refreshing={all.loading} onRefresh={all.refresh} tintColor={colors.accent} />}
     >
       <Text style={styles.eyebrow}>Conviction Markets</Text>
-      <H1>The Board, as a Market</H1>
-      <Body muted>
-        Every player's value charted like a stock. Track individual players, whole draft classes, or
-        teams — green is trending up, red is cooling.
-      </Body>
+      <H1>The Market</H1>
+      <Body muted>Chart any player, a whole draft class, or a team. Value reacts to current events — awards step it up, big games spike then settle.</Body>
 
       <View style={styles.segmentRow}>
         {MODES.map((m) => {
           const active = m.key === mode;
           return (
-            <Pressable
-              key={m.key}
-              onPress={() => setMode(m.key)}
-              style={[styles.segment, active && styles.segmentActive]}
-            >
+            <Pressable key={m.key} onPress={() => setMode(m.key)} style={[styles.segment, active && styles.segmentActive]}>
               <Text style={[styles.segmentText, active && styles.segmentTextActive]}>{m.label}</Text>
             </Pressable>
           );
         })}
       </View>
 
-      {mode === "players" ? (
-        <View style={styles.sortRow}>
-          <Text style={styles.sortLabel}>Sort</Text>
-          {[
-            { k: true, label: "Top Movers" },
-            { k: false, label: "Highest Value" },
-          ].map((opt) => (
-            <Pressable
-              key={String(opt.k)}
-              onPress={() => setMovers(opt.k)}
-              style={[styles.sortChip, movers === opt.k && styles.sortChipActive]}
-            >
-              <Text style={[styles.sortChipText, movers === opt.k && styles.sortChipTextActive]}>
-                {opt.label}
-              </Text>
+      {/* Picker */}
+      {mode === "player" ? (
+        <View style={styles.pickerWrap}>
+          <TextInput
+            value={query}
+            onChangeText={setQuery}
+            placeholder="Search a player…"
+            placeholderTextColor={colors.textFaint}
+            autoCapitalize="none"
+            autoCorrect={false}
+            style={styles.search}
+          />
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chipRow}>
+            {playerResults.map((p) => (
+              <Pressable key={p.id} onPress={() => pick(p.id)} style={[styles.chip, selKey === p.id && styles.chipActive]}>
+                <Text style={[styles.chipText, selKey === p.id && styles.chipTextActive]} numberOfLines={1}>{p.name}</Text>
+              </Pressable>
+            ))}
+          </ScrollView>
+        </View>
+      ) : (
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chipRow}>
+          {(mode === "class" ? classOptions : teamOptions).map((g) => (
+            <Pressable key={g.key} onPress={() => pick(g.key)} style={[styles.chip, selKey === g.key && styles.chipActive]}>
+              <Text style={[styles.chipText, selKey === g.key && styles.chipTextActive]} numberOfLines={1}>{g.key}</Text>
             </Pressable>
           ))}
-        </View>
-      ) : null}
+        </ScrollView>
+      )}
 
       {all.loading && players.length === 0 ? (
         <Loading />
       ) : all.error && players.length === 0 ? (
         <ErrorState message={all.error} />
+      ) : !view ? (
+        <Body muted>Pick something to chart.</Body>
       ) : (
-        <View style={styles.list}>
-          {mode === "players" ? (
-            <Text style={styles.count}>Top {Math.min(PLAYER_LIMIT, rows.length)} of {players.length} players</Text>
-          ) : (
-            <Text style={styles.count}>{rows.length} {mode === "classes" ? "draft classes" : "teams"}</Text>
-          )}
-          {rows.map((row) => (
-            <Pressable
-              key={row.id}
-              onPress={() => row.navPlayerId && router.push(`/player/${row.navPlayerId}`)}
-              style={styles.row}
-            >
-              <View style={styles.rowTop}>
-                <View style={{ flex: 1 }}>
-                  <Text style={styles.rowTitle} numberOfLines={1}>{row.title}</Text>
-                  <Text style={styles.rowSub} numberOfLines={1}>{row.subtitle}</Text>
-                </View>
-                <View style={styles.rowRight}>
-                  <Text style={styles.rowValue}>{row.value.toFixed(1)}</Text>
-                  <Text style={[styles.rowDelta, { color: trajectoryColor(row.delta) }]}>
-                    {row.delta >= 0 ? "▲" : "▼"} {Math.abs(row.delta).toFixed(1)}%
-                  </Text>
-                </View>
+        <>
+          {/* Headline + chart */}
+          <View style={styles.chartCard}>
+            <View style={styles.headRow}>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.headTitle} numberOfLines={1}>{headline.title}</Text>
+                <Text style={styles.headSub}>{headline.sub}</Text>
               </View>
-              <MarketChart series={row.series} up={row.delta >= 0} height={56} />
-            </Pressable>
-          ))}
-        </View>
+              <View style={{ alignItems: "flex-end" }}>
+                <Text style={styles.headValue}>{headline.value.toFixed(1)}</Text>
+                <Text style={[styles.headDelta, { color: trajectoryColor(headline.delta) }]}>
+                  {headline.delta >= 0 ? "▲" : "▼"} {Math.abs(headline.delta).toFixed(1)}% season
+                </Text>
+              </View>
+            </View>
+
+            <StockChart lines={view.lines} events={view.events} fill={view.single} height={248} xLabels={SEASON_MONTHS} />
+
+            {!view.single ? (
+              <View style={styles.legend}>
+                {view.lines.map((l) => (
+                  <View key={l.id} style={styles.legendItem}>
+                    <View style={[styles.legendDot, { backgroundColor: l.color }]} />
+                    <Text style={styles.legendText} numberOfLines={1}>{l.name}</Text>
+                  </View>
+                ))}
+                {view.members.length > MAX_LINES ? (
+                  <Text style={styles.legendMore}>+{view.members.length - MAX_LINES} more below</Text>
+                ) : null}
+              </View>
+            ) : null}
+          </View>
+
+          {/* Player events legend */}
+          {view.single && view.player ? (
+            <View style={styles.card}>
+              <Text style={styles.cardLabel}>Value-moving events</Text>
+              {eventsForPlayer(view.player.id).length === 0 ? (
+                <Body muted>No tracked events yet — value is pure production.</Body>
+              ) : (
+                eventsForPlayer(view.player.id).map((e) => (
+                  <View key={e.id} style={styles.eventRow}>
+                    <View style={[styles.legendDot, { backgroundColor: EVENT_COLOR[e.kind] }]} />
+                    <Text style={styles.eventLabel}>{e.label}</Text>
+                    <Text style={styles.eventMeta}>
+                      {e.kind === "big_game" || e.kind === "triple_double" ? "spike" : "permanent"}
+                    </Text>
+                  </View>
+                ))
+              )}
+              <Pressable onPress={() => router.push(`/player/${view.player!.id}`)} style={styles.openBtn}>
+                <Text style={styles.openBtnText}>Open full card →</Text>
+              </Pressable>
+            </View>
+          ) : null}
+
+          {/* Group member list */}
+          {!view.single ? (
+            <View style={styles.list}>
+              {view.members.slice(0, MAX_LIST).map((p) => {
+                const s = marketSeries(p);
+                const d = seriesDeltaPct(s);
+                return (
+                  <Pressable key={p.id} onPress={() => router.push(`/player/${p.id}`)} style={styles.memberRow}>
+                    <View style={{ flex: 1 }}>
+                      <Text style={styles.memberName} numberOfLines={1}>{p.name}</Text>
+                      <Text style={styles.memberSub} numberOfLines={1}>{p.position ?? "—"}</Text>
+                    </View>
+                    <View style={styles.spark}>
+                      <MarketChart series={s} up={d >= 0} height={28} />
+                    </View>
+                    <View style={{ alignItems: "flex-end", width: 64 }}>
+                      <Text style={styles.memberValue}>{(p.current_value ?? 0).toFixed(1)}</Text>
+                      <Text style={[styles.memberDelta, { color: trajectoryColor(d) }]}>
+                        {d >= 0 ? "+" : ""}{d.toFixed(1)}%
+                      </Text>
+                    </View>
+                  </Pressable>
+                );
+              })}
+              {view.members.length > MAX_LIST ? (
+                <Text style={styles.legendMore}>+{view.members.length - MAX_LIST} more</Text>
+              ) : null}
+            </View>
+          ) : null}
+        </>
       )}
     </ScrollView>
   );
@@ -183,22 +286,31 @@ const styles = StyleSheet.create({
   segmentActive: { backgroundColor: colors.softGreen, borderColor: colors.marketGreenLine },
   segmentText: { ...font.label, color: colors.textMuted, textTransform: "none" },
   segmentTextActive: { color: colors.marketGreenDark },
-  sortRow: { flexDirection: "row", alignItems: "center", gap: spacing.sm },
-  sortLabel: { ...font.micro, color: colors.textFaint, textTransform: "uppercase" },
-  sortChip: {
+  pickerWrap: { gap: spacing.sm },
+  search: {
+    ...font.body,
+    color: colors.text,
+    height: 48,
+    borderRadius: radius.md,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.paperPure,
+    paddingHorizontal: spacing.lg,
+  },
+  chipRow: { gap: spacing.sm, paddingVertical: 2 },
+  chip: {
     borderRadius: radius.pill,
     borderWidth: 1,
     borderColor: colors.border,
-    paddingHorizontal: spacing.md,
-    paddingVertical: 5,
     backgroundColor: colors.paperPure,
+    paddingHorizontal: spacing.md,
+    paddingVertical: 7,
+    maxWidth: 200,
   },
-  sortChipActive: { borderColor: colors.ink, backgroundColor: colors.ink },
-  sortChipText: { ...font.micro, color: colors.textMuted, textTransform: "none" },
-  sortChipTextActive: { color: colors.paperPure },
-  list: { gap: spacing.sm },
-  count: { ...font.micro, color: colors.textFaint, textTransform: "uppercase", letterSpacing: 0.8 },
-  row: {
+  chipActive: { backgroundColor: colors.ink, borderColor: colors.ink },
+  chipText: { ...font.label, color: colors.textMuted, textTransform: "none" },
+  chipTextActive: { color: colors.paperPure },
+  chartCard: {
     borderRadius: radius.lg,
     borderWidth: 1,
     borderColor: colors.border,
@@ -206,10 +318,44 @@ const styles = StyleSheet.create({
     padding: spacing.md,
     gap: spacing.sm,
   },
-  rowTop: { flexDirection: "row", alignItems: "center", gap: spacing.md },
-  rowTitle: { ...font.heading, color: colors.text },
-  rowSub: { ...font.body, color: colors.textMuted },
-  rowRight: { alignItems: "flex-end" },
-  rowValue: { ...font.heading, color: colors.text },
-  rowDelta: { ...font.label, textTransform: "none" },
+  headRow: { flexDirection: "row", alignItems: "flex-start", gap: spacing.md },
+  headTitle: { ...font.title, color: colors.text },
+  headSub: { ...font.body, color: colors.textMuted },
+  headValue: { ...font.display, color: colors.text },
+  headDelta: { ...font.label, textTransform: "none" },
+  legend: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm, paddingTop: spacing.xs },
+  legendItem: { flexDirection: "row", alignItems: "center", gap: 5, maxWidth: 150 },
+  legendDot: { width: 8, height: 8, borderRadius: 4 },
+  legendText: { ...font.micro, color: colors.textMuted, textTransform: "none" },
+  legendMore: { ...font.micro, color: colors.textFaint, textTransform: "none" },
+  card: {
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.paperPure,
+    padding: spacing.lg,
+    gap: spacing.sm,
+  },
+  cardLabel: { ...font.micro, color: colors.textMuted, textTransform: "uppercase" },
+  eventRow: { flexDirection: "row", alignItems: "center", gap: spacing.sm },
+  eventLabel: { ...font.body, color: colors.text, flex: 1 },
+  eventMeta: { ...font.micro, color: colors.textFaint, textTransform: "uppercase" },
+  openBtn: { paddingTop: spacing.xs },
+  openBtnText: { ...font.label, color: colors.marketGreenDark, textTransform: "none" },
+  list: { gap: spacing.sm },
+  memberRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: spacing.md,
+    padding: spacing.md,
+    borderRadius: radius.md,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.paperPure,
+  },
+  memberName: { ...font.label, color: colors.text, textTransform: "none" },
+  memberSub: { ...font.micro, color: colors.textFaint, textTransform: "none" },
+  spark: { width: 72, height: 28 },
+  memberValue: { ...font.heading, color: colors.text },
+  memberDelta: { ...font.micro, textTransform: "none" },
 });
