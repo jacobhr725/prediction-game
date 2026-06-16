@@ -278,16 +278,17 @@ export const mockApiClient: ApiClient = {
     return delay<PatchMeResponse>({ user: ME });
   },
 
-  getPlayers: (query?: string, cursor?: string) => {
+  getPlayers: (query?: string, cursor?: string, limit?: number) => {
     const q = (query ?? "").trim().toLowerCase();
     const matched = q
       ? PLAYERS.filter(
           (p) => p.name.toLowerCase().includes(q) || (p.team ?? "").toLowerCase().includes(q),
         )
       : PLAYERS;
+    const size = limit && limit > 0 ? Math.min(limit, 1000) : PAGE_SIZE;
     const offset = cursor ? parseInt(cursor, 10) || 0 : 0;
-    const page = matched.slice(offset, offset + PAGE_SIZE);
-    const nextOffset = offset + PAGE_SIZE;
+    const page = matched.slice(offset, offset + size);
+    const nextOffset = offset + size;
     return delay<GetPlayersResponse>({
       query: query ?? null,
       players: page,

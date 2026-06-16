@@ -71,7 +71,9 @@ api.patch("/me", async (c) => {
 api.get("/players", async (c) => {
   const query = c.req.query("query") ?? null;
   const cursor = c.req.query("cursor") ?? null;
-  const { players, next_cursor } = await searchPlayers(c.env.DB, query, cursor);
+  const limitParam = c.req.query("limit");
+  const limit = limitParam ? Math.min(Math.max(1, parseInt(limitParam, 10) || 20), 1000) : 20;
+  const { players, next_cursor } = await searchPlayers(c.env.DB, query, cursor, limit);
   return c.json<GetPlayersResponse>({ query, players, next_cursor });
 });
 

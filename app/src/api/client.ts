@@ -56,10 +56,11 @@ export function createApiClient(getToken: TokenGetter, devUser?: string) {
   return {
     getMe: () => request<GetMeResponse>("GET", "/me"),
     patchMe: (b: PatchMeRequest) => request<PatchMeResponse>("PATCH", "/me", b),
-    getPlayers: (query?: string, cursor?: string) => {
+    getPlayers: (query?: string, cursor?: string, limit?: number) => {
       const params = new URLSearchParams();
       if (query) params.set("query", query);
       if (cursor) params.set("cursor", cursor);
+      if (limit) params.set("limit", String(limit));
       const qs = params.toString();
       return request<GetPlayersResponse>("GET", `/players${qs ? `?${qs}` : ""}`);
     },

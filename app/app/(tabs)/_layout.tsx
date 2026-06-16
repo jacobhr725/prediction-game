@@ -30,6 +30,10 @@ export default function TabsLayout() {
         options={{ title: "Cards", tabBarIcon: ({ color }) => <TabGlyph glyph="▣" color={color} /> }}
       />
       <Tabs.Screen
+        name="markets"
+        options={{ title: "Markets", tabBarIcon: ({ color }) => <TabGlyph glyph="〽" color={color} /> }}
+      />
+      <Tabs.Screen
         name="leaderboard"
         options={{ title: "Leaderboard", tabBarIcon: ({ color }) => <TabGlyph glyph="▲" color={color} /> }}
       />
